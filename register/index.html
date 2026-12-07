@@ -36,7 +36,7 @@ button:disabled{opacity:.62}
 </header>
 <form id="registration" method="post" action="https://human-robin-velvet-cases.trycloudflare.com/register">
 <h2>報名資料</h2>
-<p>除標示選填外，皆為必填。</p>
+<p>所有欄位皆為必填。</p>
 <label for="name">姓名</label>
 <input id="name" name="name" autocomplete="name" maxlength="80" required>
 <label for="email">電子郵件</label>
@@ -46,13 +46,9 @@ button:disabled{opacity:.62}
 <select id="experience" name="experience" required>
 <option value="">請選擇</option><option value="new">還沒用過</option><option value="basic">問問題或整理文字</option><option value="build">做過小工具或自動化</option>
 </select>
-<label for="role">和隊友一起做小工具，你最想負責什麼？</label>
-<select id="role" name="role" required>
-<option value="">請選擇</option><option value="idea">想點子、整理需求</option><option value="build">動手做、把點子變成作品</option><option value="review">試用與查核、找出哪裡要改</option><option value="any">都可以</option>
-</select>
-<label for="idea">有哪件重複的工作，想交給 AI 幫忙？（選填）</label>
-<small id="idea-note">例如整理會議重點或彙整表格。請不要填入他人姓名、客戶資料或內部機密。</small>
-<textarea id="idea" name="idea" aria-describedby="idea-note" maxlength="600" rows="3"></textarea>
+<label for="idea">最想解決的事情（生活上或工作上皆可）</label>
+<small id="idea-note">例如安排家庭行程、整理會議重點或彙整表格。請不要填入他人姓名、客戶資料或內部機密。</small>
+<textarea id="idea" name="idea" aria-describedby="idea-note" maxlength="600" rows="3" required></textarea>
 <p>資料只用於本次工作坊的報名聯絡、出席確認與分組。</p>
 <button type="submit">送出報名</button>
 </form>
