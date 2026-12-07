@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin">
+<title>黎明 VibeCoding 工作坊｜第四梯次報名</title>
+<style>
+:root{--ink:#131a26;--muted:#394454;--bg:#f3f6fa;--line:#d2dbe6;--accent:#2f4a9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,"Microsoft JhengHei",sans-serif}
+main{width:min(100% - 2rem,43rem);margin:clamp(1.25rem,6vw,4rem) auto}
+header,form{padding:clamp(1rem,5vw,2rem);background:white;border:1px solid var(--line);border-radius:14px}
+header{border-top:5px solid var(--accent);margin-bottom:1rem}
+h1{font:700 clamp(1.75rem,5vw,2.5rem)/1.25 Georgia,"Noto Serif TC",serif;margin:0;text-wrap:balance}
+h2{font-size:1.3rem;margin:0}
+p{color:var(--muted)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;margin-bottom:0}
+dt,label{font-weight:650}
+dd{margin:0}
+label{display:block;margin-top:1.1rem}
+small{display:block;color:var(--muted)}
+input,textarea,select,button{font:inherit}
+input,textarea,select{width:100%;padding:.6rem .75rem;margin-top:.25rem;border:1px solid #8a9ab1;border-radius:7px;background:white;color:var(--ink)}
+:focus-visible{outline:3px solid #4c6cce;outline-offset:3px}
+textarea{resize:vertical}
+button{min-height:44px;padding:.6rem 1rem;background:var(--accent);color:white;border:0;border-radius:8px;font-weight:700}
+button:disabled{opacity:.62}
+#status{margin-bottom:0}
+</style>
+<main>
+<header>
+<h1>黎明 VibeCoding 工作坊</h1>
+<p>第四梯次｜兩天 AI Agent 入門實作</p>
+<p>不需要會寫程式。第一天跟隊友用 AI 做小作品；第二天挑一個自己的工作情境，做出能試用的小工具。</p>
+<dl><dt>課程時間</dt><dd>待公布</dd><dt>上課地點</dt><dd>待公布</dd><dt>報名截止</dt><dd>待公布</dd></dl>
+</header>
+<form id="registration" onSubmit="return false">
+<h2>報名資料</h2>
+<p>除標示選填外，皆為必填。</p>
+<label for="name">姓名</label>
+<input id="name" name="name" autocomplete="name" maxlength="80" required>
+<label for="email">電子郵件</label>
+<small id="email-note">課程通知會寄到這個信箱，不限公司信箱。</small>
+<input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-note" maxlength="254" required>
+<label for="organization">公司／組織（選填）</label>
+<input id="organization" name="organization" autocomplete="organization" maxlength="120">
+<label for="experience">你用過 AI 工具到什麼程度？</label>
+<select id="experience" name="experience" required>
+<option value="">請選擇</option><option value="new">還沒用過</option><option value="basic">問問題或整理文字</option><option value="build">做過小工具或自動化</option>
+</select>
+<label for="role">和隊友一起做小工具，你最想負責什麼？</label>
+<select id="role" name="role" required>
+<option value="">請選擇</option><option value="idea">想點子、整理需求</option><option value="build">動手做、把點子變成作品</option><option value="review">試用與查核、找出哪裡要改</option><option value="any">都可以</option>
+</select>
+<label for="idea">有哪件重複的工作，想交給 AI 幫忙？（選填）</label>
+<small id="idea-note">例如整理會議重點或彙整表格。請不要填入他人姓名、客戶資料或內部機密。</small>
+<textarea id="idea" name="idea" aria-describedby="idea-note" maxlength="600" rows="3"></textarea>
+<p>資料只用於本次工作坊的報名聯絡、出席確認與分組。</p>
+<button type="submit" disabled>尚未開放報名</button>
+</form>
+</main>
+</html>
