@@ -720,8 +720,8 @@ body.idle .nav{opacity:0}
   <div class="tg f" style="margin-top:14px">
     <p class="bub me">我想讓同事一起玩、有一個排行榜，要多做什麼？畫出前端、後端、資料庫各放什麼</p>
   </div>
-  <div class="f" style="margin-top:12px;display:flex;align-items:center;gap:28px;flex-wrap:wrap"><a href="https://arnold-leyan.github.io/vibecoding-workshop/batch3/board-v3.html" target="_blank" rel="noopener" style="display:inline-block;font:700 30px/1 var(--f-display);color:#FBFAF6;background:var(--seal);padding:16px 30px;border-radius:6px;text-decoration:none;letter-spacing:.06em">▶ 第三版：大家一起比（Google 試算表）</a><a href="../demo-game.html" target="_blank" rel="noopener" style="font-size:22px;color:var(--indigo);text-decoration:underline;text-underline-offset:4px">回去看第一版：排行榜只在自己手機</a></div>
-  <aside class="notes">一格一格按出來，對應早上的餐廳比喻：前端是外場、後端是廚房、資料庫是倉庫。請大家把最下面那句丟給龍蝦，看它怎麼畫。重點不是今天做出排行榜，是知道：只有自己用＝前端就夠；大家要看到同一份東西＝要有後端和資料庫。接著示範第三版：點這頁的「第三版」連結打開大螢幕排行榜（board-v3），旁邊並排打開 Google 試算表「龍蝦衝衝衝 排行榜」的「分數」工作表。大家掃排行榜上的 QR code 用手機玩、輸入暱稱送出分數，排行榜和試算表會同時多一筆。對照講：前端＝GitHub Pages 上的遊戲網頁，後端＝Google Apps Script（收分數、擋作弊），資料庫＝這張試算表。故意講一下：有人改程式送 9999 分，後端會擋下來（玩的秒數對不上）。示範前先清空「分數」工作表第 2 列以後的資料。沒網路或 Google 出狀況時的備案：主講電腦雙擊「現場網站／排行榜遊戲／開排行榜遊戲.bat」開第二版（後端在主講電腦，資料庫是 data/scores.json）。最後一句帶到回頭看：你昨天的工作流，資料存在哪、誰看得到？</aside>
+  <div class="f" style="margin-top:12px;display:flex;align-items:center;gap:28px;flex-wrap:wrap"><a href="https://arnold-leyan.github.io/vibecoding-workshop/batch4/board-v3.html" target="_blank" rel="noopener" style="display:inline-block;font:700 30px/1 var(--f-display);color:#FBFAF6;background:var(--seal);padding:16px 30px;border-radius:6px;text-decoration:none;letter-spacing:.06em">▶ 第三版：大家一起比（Google 試算表）</a><a href="../demo-game.html" target="_blank" rel="noopener" style="font-size:22px;color:var(--indigo);text-decoration:underline;text-underline-offset:4px">回去看第一版：排行榜只在自己手機</a></div>
+  <aside class="notes">對應早上的餐廳比喻：前端是外場、後端是廚房、資料庫是倉庫。請大家把最下面那句丟給龍蝦，看它怎麼畫。重點不是今天做出排行榜，是知道：只有自己用＝前端就夠；大家要看到同一份東西＝要有後端和資料庫。接著示範第三版：點這頁的「第三版」連結打開大螢幕排行榜（board-v3），旁邊並排打開 Google 試算表「龍蝦衝衝衝 排行榜」的「分數」工作表。大家掃排行榜上的 QR code 用手機玩、輸入暱稱送出分數，排行榜和試算表會同時多一筆。對照講：前端＝GitHub Pages 上的遊戲網頁，後端＝Google Apps Script（收分數、擋作弊），資料庫＝這張試算表。故意講一下：有人改程式送 9999 分，後端會擋下來（玩的秒數對不上）。示範前先清空「分數」工作表第 2 列以後的資料。沒網路或 Google 出狀況時的備案：主講電腦雙擊「現場網站／排行榜遊戲／開排行榜遊戲.bat」開第二版（後端在主講電腦，資料庫是 data/scores.json）。最後一句帶到回頭看：你昨天的工作流，資料存在哪、誰看得到？</aside>
 </section>
 
 <!-- ============ 08 龍蝦也是 ============ -->
@@ -740,7 +740,7 @@ body.idle .nav{opacity:0}
     <div class="pcard f" style="grid-column:3 / span 3;grid-row:3;border-color:var(--indigo)"><span class="when" style="color:var(--indigo)">資料庫</span><h3>主機上的資料夾</h3><p>你的對話紀錄、SKILL 檔、龍蝦的記憶、排程設定，都存在這裡。</p></div>
   </div>
   <p class="lede f">所以你的手機關機，龍蝦照樣在做事、也記得你：<em>後端和資料庫都不在你身上</em>。</p>
-  <aside class="notes">一格一格按出來。資料庫不一定是很複雜的系統：龍蝦的資料庫，就是主機上的一個資料夾（工作區），裡面放對話紀錄、SKILL 檔、記憶、排程設定。所以傳 /new 只是開新對話，SKILL 和記憶還在；換手機、換電腦登入 Telegram，龍蝦也一樣認得你。對照前面的排行榜：第三版的資料庫是 Google 試算表，龍蝦的資料庫是主機上的資料夾，都是「大家看得到同一份」的那個地方。後端還可以再去叫別的後端，這就是為什麼一個服務要用到好幾把金鑰：每一把都代表「可以去叫某個服務」。</aside>
+  <aside class="notes">資料庫不一定是很複雜的系統：龍蝦的資料庫，就是主機上的一個資料夾（工作區），裡面放對話紀錄、SKILL 檔、記憶、排程設定。所以傳 /new 只是開新對話，SKILL 和記憶還在；換手機、換電腦登入 Telegram，龍蝦也一樣認得你。對照前面的排行榜：第三版的資料庫是 Google 試算表，龍蝦的資料庫是主機上的資料夾，都是「大家看得到同一份」的那個地方。後端還可以再去叫別的後端，這就是為什麼一個服務要用到好幾把金鑰：每一把都代表「可以去叫某個服務」。</aside>
 </section>
 
 <!-- ============ 11 金鑰不放前端 ============ -->
