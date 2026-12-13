@@ -602,7 +602,7 @@ body.idle .nav{opacity:0}
     <h1 class="a" style="--d:1">指令</h1>
     <svg class="under a" style="--d:2" viewBox="0 0 620 30" aria-hidden="true"><path class="draw" pathLength="1" d="M4 18 C 140 6, 270 26, 400 14 S 560 8, 616 18"/></svg>
     <p class="sub a" style="--d:3">④ 龍蝦基本指令＋模型差異<br>斜線開頭的那幾個，和各家 AI 差在哪<small>commands and models</small></p>
-    <p class="meta a" style="--d:4">每個指令打一次，自己下一次提示詞</p>
+    <p class="meta a" style="--d:4">每個指令打一次，再認識各家模型</p>
   </div>
   <div class="cover-side">
     <div class="manuscript a" style="--d:2" data-rows="9" aria-label="打一個斜線，它就聽懂。"><span class="col" data-text="打一個斜線，"></span><span class="col sub" data-text="它就聽懂。"></span></div>
@@ -679,7 +679,7 @@ body.idle .nav{opacity:0}
     .brand .co{display:flex;flex-direction:column;justify-content:center}
     .brand .co b{font:600 42px/1.15 var(--f-display)}
     .brand .co small{font-size:23px;color:var(--pencil)}
-    .brand .m{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:16px 20px;border-radius:10px;background:#FBFAF6;border:1.5px solid var(--rule);font:600 32px/1.25 var(--f-display)}
+    .brand .m{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:16px 14px;border-radius:10px;background:#FBFAF6;border:1.5px solid var(--rule);font:600 30px/1.25 var(--f-display);white-space:nowrap}
     .brand .m small{font:400 22px/1.35 var(--f-hand,inherit);color:var(--pencil)}
     .brand .m.top{background:#FCEDE8;border-color:var(--seal)}
     .brand .m.no{background:transparent;border-style:dashed;color:var(--pencil);font-weight:400;font-size:25px}
@@ -693,160 +693,12 @@ body.idle .nav{opacity:0}
   </header>
   <div class="brand">
     <div class="r hdr a" style="--d:2"><span>你付錢給</span><span>高：最強，難的事</span><span>中：日常的事</span><span>低：最快最省</span></div>
-    <div class="r f" data-step="0"><span class="co"><b>OpenAI</b><small>ChatGPT</small></span><span class="m top">GPT-6.2 Astra</span><span class="m">GPT-6.2 Sol</span><span class="m">GPT-6 Luna</span></div>
+    <div class="r f" data-step="0"><span class="co"><b>OpenAI</b><small>ChatGPT</small></span><span class="m top">GPT-6.3 Astra</span><span class="m">GPT-6.2 Sol</span><span class="m">GPT-6 Luna</span></div>
     <div class="r f" data-step="1"><span class="co"><b>Anthropic</b><small>Claude</small></span><span class="m top">Fable 5.2<small>Opus 5.5</small></span><span class="m">Sonnet 5.5</span><span class="m">Haiku 5.5</span></div>
-    <div class="r f" data-step="2"><span class="co"><b>Google</b><small>Gemini</small></span><span class="m top">Gemini 4 Carbon</span><span class="m">Gemini 4 Argon</span><span class="m">Gemini 3.5 Flash-Lite</span></div>
-    <div class="tip"><p class="f" data-step="3">同一家，<b>高和低差很多</b>：難的用高的，每天自動跑的用低的。</p><p class="small a" style="--d:3"><a href="https://www.youtube.com/shorts/FnIHFGNlg8s" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline;text-underline-offset:3px;font-size:28px;font-weight:600">▶ 短片：GPT-6.2 Astra 和 Sol 怎麼挑</a><br>2026/11 查的；以 /models 列出來的為準</p></div>
+    <div class="r f" data-step="2"><span class="co"><b>Google</b><small>Gemini</small></span><span class="m top">Gemini 4 Carbon</span><span class="m">Gemini 4 Neon</span><span class="m">Gemini 4 Hydrogen</span></div>
+    <div class="tip"><p class="f" data-step="3">同一家，<b>高和低差很多</b>：難的用高的，每天自動跑的用低的。</p><p class="small a" style="--d:3"><a href="https://www.youtube.com/shorts/yyfIQ93bOZo" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:underline;text-underline-offset:3px;font-size:28px;font-weight:600">▶ 短片：Astra 和 Sol 怎麼挑</a><br>2026/12 查的；以 /models 列出來的為準</p></div>
   </div>
-  <aside class="notes">重點不是記品牌，是知道「我付錢給誰、實際用的是哪個等級的模型」。很多人不知道自己用的是哪一版：先請大家打 /status 看一眼。一列一列按出來。各家常常改名、出新版，Google 這一代的命名特別亂（Gemini 4 用 Carbon、Argon 這種名字，不再叫 Pro、Flash），課前在主機打 /models 對一次，沒有的就跳過。生圖、做影片放在下一頁講。右下角的短片（YouTube Shorts，約 1 分鐘）講同一家高、中兩級怎麼挑，按完三列後點開播。</aside>
-</section>
-
-<!-- ============ 各家怎麼做 ============ -->
-<section class="sheet" data-row="1">
-  <style>
-    .how{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;justify-content:center}
-    .how .r{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
-    .how .hdr span{font:600 34px/1.15 var(--f-display);text-align:center;padding-bottom:6px;border-bottom:3px solid var(--ink)}
-    .how .hdr span:first-child{text-align:left;font-size:20px;color:var(--pencil);border-bottom-color:transparent}
-    .how .task{display:flex;align-items:center;gap:12px}
-    .how .task i{font-style:normal;font-size:42px;line-height:1}
-    .how .task b{font:600 34px/1.2 var(--f-display)}
-    .how .c{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:10px;font-size:27px;line-height:1.25;border:1.5px solid var(--rule);background:#FBFAF6}
-    .how .c i{font-style:normal;font:700 32px/1 "Segoe UI Symbol","Noto Sans TC",sans-serif;width:26px;text-align:center;flex:none}
-    .how .c.yes i{color:var(--moss)}
-    .how .c.no{background:transparent;border-style:dashed;color:var(--pencil)}
-    .how .lede{margin-top:8px}
-  </style>
-  <header class="hd">
-    <p class="eyebrow a" style="--d:0"><i>Same task, different way</i><span>只看做不做得到，不排哪家比較好</span></p>
-    <h2 class="a" style="--d:1">同一件事，各家怎麼做</h2>
-  </header>
-  <div class="how">
-    <div class="r hdr a" style="--d:2"><span>做得到嗎？</span><span>GPT</span><span>Claude</span><span>Gemini</span></div>
-<div class="r f" data-step="0"><span class="task"><i>🎨</i><b>直接生一張圖</b></span><span class="c yes"><i>✓</i>GPT Image</span><span class="c no"><i>✕</i>用程式碼畫（SVG）</span><span class="c yes"><i>✓</i>Nano Banana</span></div>
-<div class="r f" data-step="1"><span class="task"><i>🎬</i><b>直接做一段影片</b></span><span class="c no"><i>✕</i>Sora 已停止服務</span><span class="c no"><i>✕</i>寫程式做動畫</span><span class="c yes"><i>✓</i>Veo／Omni</span></div>
-<div class="r f" data-step="2"><span class="task"><i>💻</i><b>寫程式、做網頁</b></span><span class="c yes"><i>✓</i>可以</span><span class="c yes"><i>✓</i>可以</span><span class="c yes"><i>✓</i>可以</span></div>
-<div class="r f" data-step="3"><span class="task"><i>📎</i><b>看圖、讀檔案</b></span><span class="c yes"><i>✓</i>可以</span><span class="c yes"><i>✓</i>可以</span><span class="c yes"><i>✓</i>也能看影片</span></div>
-    <p class="lede f" data-step="4">GPT、Gemini 用<em>擴散模型</em>直接生圖；Claude 是<em>寫程式碼把圖畫出來</em>，字最清楚，但不像照片。</p>
-  </div>
-  <aside class="notes">一列一列按出來，只講做不做得到，不講誰比較好：誰用哪家用得順，是個人習慣。最後一句是 iPAS 會考的：生成式 AI 裡，生圖用的是擴散模型（從一團雜訊一步步還原成圖）；ChatGPT、Gemini 是把語言模型和生圖模型混在一起用。Claude 不會生圖，它是寫 SVG 程式碼畫，所以下一頁 Claude 那張海報字最清楚、但看起來像向量插畫。</aside>
-</section>
-
-<!-- ============ 同一句提示詞 ============ -->
-<section class="sheet" data-row="1">
-  <style>
-    .pp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;flex:1;min-height:0;align-items:start}
-    .pp pre{margin:0;white-space:pre-wrap;font:400 21px/1.5 var(--f-hand,inherit);background:#FBFAF6;border:1.5px solid var(--rule);border-left:6px solid var(--seal);
-      padding:18px 24px;border-radius:0 10px 10px 0;color:var(--ink)}
-    .pp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
-    .pp li{border-top:2px solid var(--ink);padding-top:10px}
-    .pp li b{display:block;font:600 30px/1.3 var(--f-display)}
-    .pp li small{display:block;font-size:22px;line-height:1.45;color:var(--pencil)}
-  </style>
-  <header class="hd">
-    <p class="eyebrow a" style="--d:0"><i>Same prompt</i><span>實際試一次：同一句話，丟給三家</span></p>
-    <h2 class="a" style="--d:1">同一句提示詞，請三家畫海報</h2>
-  </header>
-  <div class="pp">
-    <pre class="a" style="--d:2">請幫我產生一張直式活動海報（比例 3:4）。
-
-主題：AI 工作坊「VibeCoding 第四梯次」
-主角：一隻可愛的紅色卡通龍蝦，戴著耳機，坐在筆電前面打字，旁邊漂著幾個對話框
-風格：溫暖的扁平插畫，米白色背景，主色是磚紅色和深藍色，留白多、乾淨
-
-海報上要有這些文字，字要清楚、不能有錯字：
-- 大標題：「用說的，做出你的工作流」
-- 副標題：「兩天，一隻 AI 龍蝦」
-- 日期：「12/14（一）– 12/15（二）」
-
-文字放在海報上半部，龍蝦在下半部置中。不要放任何公司 logo、不要放其他文字。</pre>
-    <ul>
-      <li class="f"><b>考中文字</b><small>三行字有沒有錯字、缺字、變亂碼</small></li>
-      <li class="f"><b>考聽不聽話</b><small>直式、字在上半部、龍蝦戴耳機打筆電、不要多加文字</small></li>
-      <li class="f"><b>考風格</b><small>米白底、磚紅和深藍、乾不乾淨</small></li>
-    </ul>
-  </div>
-  <aside class="notes">先唸一下提示詞的重點：直式、龍蝦戴耳機打筆電、三行字、不要其他文字。再問全場：你猜哪一家畫得最好？下一頁揭曉三家的結果。</aside>
-</section>
-
-<!-- ============ 三家畫出來 ============ -->
-<section class="sheet" data-row="1">
-  <style>
-    .p3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;flex:none}
-    .p3 .pc{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0}
-    .p3 .im{height:310px;flex:none;display:flex;align-items:center;justify-content:center;background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;padding:8px}
-    .p3 img{max-width:100%;max-height:294px;object-fit:contain;display:block;box-shadow:0 10px 22px -14px rgba(50,42,28,.6)}
-    .p3 figcaption{display:flex;flex-direction:column;gap:2px;font-size:20px;line-height:1.4}
-    .p3 figcaption b{font:600 30px/1.2 var(--f-display)}
-    .p3 .by{font-size:17px;color:var(--pencil)}
-    .p3 .ok{color:var(--moss)} .p3 .ng{color:var(--seal)}
-  </style>
-  <header class="hd">
-    <p class="eyebrow a" style="--d:0"><i>Results</i><span>同一句提示詞，三家畫出來</span></p>
-    <h2 class="a" style="--d:1">同一句話，三種結果</h2>
-  </header>
-  <div class="p3">
-<figure class="pc f" data-step="0"><div class="im"><img src="slides-img/models/claude.webp" alt="Claude 依同一句提示詞畫的海報"></div><figcaption><b>Claude</b><span class="by">用程式碼（SVG）畫出來</span><span class="ok">＋ 字最清楚、配色照做</span><span class="ng">－ 標題斷行怪，日期被擋住</span></figcaption></figure>
-<figure class="pc f" data-step="1"><div class="im"><img src="slides-img/models/chatgpt.webp" alt="ChatGPT 依同一句提示詞畫的海報"></div><figcaption><b>ChatGPT</b><span class="by">GPT 產圖</span><span class="ok">＋ 字全對，龍蝦最可愛、版面最乾淨</span><span class="ng">－ 對話框沒有內容，比較普通</span></figcaption></figure>
-<figure class="pc f" data-step="2"><div class="im"><img src="slides-img/models/gemini.jpg" alt="Gemini 依同一句提示詞畫的海報"></div><figcaption><b>Gemini</b><span class="by">Gemini 產圖</span><span class="ok">＋ 字全對，細節最多</span><span class="ng">－ 自己多加了字，沒照「不要其他文字」</span></figcaption></figure>
-  </div>
-  <div class="f" data-step="3" style="display:flex;justify-content:space-between;align-items:baseline;gap:24px"><p class="lede" style="font-size:28px;margin:0">產圖找 GPT、Gemini；<em>Claude 不會畫圖，只能用程式碼「畫」</em>。</p><a href="https://www.youtube.com/shorts/NQ5uOXHZMlo" target="_blank" rel="noopener" style="flex:none;font-size:26px;font-weight:600;color:var(--indigo);text-decoration:underline;text-underline-offset:4px">▶ 短片：AI 怎麼畫圖？（擴散模型）</a></div>
-  <aside class="notes">一張一張按出來，先讓大家猜是哪一家。三張都揭曉後，點右下角短片「AI 怎麼畫圖？」（YouTube Shorts，講擴散模型），補充 GPT、Gemini 為什麼能直接生圖，也是 iPAS 考點。Claude：本身不能產圖，是用程式碼（SVG）畫的，字最清楚，但標題斷行怪、日期被對話框和觸角擋住。ChatGPT：字全對、版面最乾淨、龍蝦最可愛。Gemini：字全對、細節最多，但自己多加了「VibeCoding 第四梯次」和「想法、對話」等字，沒完全照「不要其他文字」。重點：同一句話，各家強項不同；要產圖就找會產圖的。</aside>
-</section>
-
-<!-- ============ 影片：三種做法 ============ -->
-<section class="sheet" data-row="1">
-  <style>
-    .vid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;flex:1;min-height:0;align-content:start}
-    .vid3 li{list-style:none;border-top:3px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:16px}
-    .vid3 b{font:600 48px/1.2 var(--f-display)}
-    .vid3 .how2{font:600 32px/1.35 var(--f-display);color:var(--seal)}
-    .vid3 small{font-size:28px;line-height:1.5;color:var(--pencil)}
-    .vid3 a{font-size:26px;color:var(--indigo);text-decoration:underline;text-underline-offset:3px;word-break:break-all}
-  </style>
-  <header class="hd">
-    <p class="eyebrow a" style="--d:0"><i>Video</i><span>同一個要求：做一段影片</span></p>
-    <h2 class="a" style="--d:1">影片也一樣：一家直接生成，兩家間接做</h2>
-  </header>
-  <ul class="vid3" style="margin:0;padding:0">
-    <li class="f"><b>Gemini</b><span class="how2">直接生成影片</span><small>Veo／Omni：打一段描述，就生出有畫面、有聲音的短片</small><a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener">看官方範例 ↗</a></li>
-    <li class="f"><b>Claude</b><span class="how2">間接：寫程式做動畫</span><small>不能生影片也不能生圖，但會寫網頁動畫，可以錄成影片。適合流程、圖表、文字動畫，像 ③ 那張「訊息跑一圈」</small><a href="https://www.youtube.com/shorts/87r833Y2a4Q" target="_blank" rel="noopener">▶ 短片：Claude 自己做出一支影片 ↗</a></li>
-    <li class="f"><b>GPT</b><span class="how2">間接：生分鏡圖，再交給影片工具</span><small>Sora 在 2026/4 停止服務。寫腳本、分鏡，每一格直接生一張圖，再丟進「圖生影片」工具。適合有畫面感的短片</small><a href="https://www.youtube.com/shorts/NQ7bn9S6cVw" target="_blank" rel="noopener">▶ 短片：ChatGPT 會做 GIF 了 ↗</a></li>
-  </ul>
-  <p class="lede f">不管哪一家，<em>影片卡</em>都是：先寫腳本和分鏡，再拿去影片工具生成。</p>
-  <aside class="notes">連結在主講電腦先開好，播一段官方範例就好，不用全看。Claude 那張下面的短片「不裝外掛，Claude Code 能自己做出一支影片嗎？」示範它怎麼用程式做出影片，講到 Claude 時點開。Claude 和 GPT 都不能直接做影片，差在前一步：Claude 用程式碼「做動畫」（字和線條最清楚，但像動態圖表），可以切回 ③ 的訊息旅程那頁讓大家看；GPT 能「畫分鏡圖」，這些圖可以當 Veo、可靈這類圖生影片工具的起始畫面。GPT 那張下面的短片「ChatGPT 會做 GIF 了！3 分鐘看懂 GPT Image 2.6 的 4 個重點」，講到 GPT 時點開：它現在能做會動的 GIF，但還不是真正的影片。帶出下一段 SKILL 的影片卡：不管用哪家，先有腳本和分鏡，生成才不會亂。</aside>
-</section>
-
-<!-- ============ 換你：同一句提示詞 ============ -->
-<section class="sheet" data-row="1">
-  <header class="hd">
-    <p class="eyebrow a" style="--d:0"><i>Your turn</i><span>你的龍蝦用的是哪一個模型？</span></p>
-    <h2 class="a" style="--d:1">換你：同一句，丟給你的龍蝦</h2>
-  </header>
-  <div class="split">
-    <div class="txt-col">
-      <ol class="steps">
-        <li class="f">打 <span class="mono red">/status</span>，看你現在用的是哪個模型</li>
-        <li class="f">按右邊「複製全文」，貼給龍蝦</li>
-        <li class="f">跟剛剛三張比一比：字對不對、聽不聽話、風格對不對</li>
-        <li class="f">畫好的貼到群組，看看大家的差在哪</li>
-      </ol>
-      <div class="see f"><span class="seal ring">判準</span><span>說得出：我用的是＿＿，它是生圖還是畫圖。</span></div>
-    </div>
-    <div class="code prompt f msg"><span class="txt">請幫我產生一張直式活動海報（比例 3:4）。
-
-主題：AI 工作坊「VibeCoding 第四梯次」
-主角：一隻可愛的紅色卡通龍蝦，戴著耳機，坐在筆電前面打字，旁邊漂著幾個對話框
-風格：溫暖的扁平插畫，米白色背景，主色是磚紅色和深藍色，留白多、乾淨
-
-海報上要有這些文字，字要清楚、不能有錯字：
-- 大標題：「用說的，做出你的工作流」
-- 副標題：「兩天，一隻 AI 龍蝦」
-- 日期：「12/14（一）– 12/15（二）」
-
-文字放在海報上半部，龍蝦在下半部置中。不要放任何公司 logo、不要放其他文字。</span><button class="copy" type="button">複製全文</button></div>
-  </div>
-  <aside class="notes">共用帳號的龍蝦能不能生圖，看主機有沒有接生圖工具：課前先試。不能生圖的龍蝦會說做不到，或改用程式碼畫——這正好就是上一頁講的差別。不用三家都試，用自己手上的那一個就好。</aside>
+  <aside class="notes">重點不是記品牌，是知道「我付錢給誰、實際用的是哪個等級的模型」。很多人不知道自己用的是哪一版：先請大家打 /status 看一眼。一列一列按出來。各家常常改名、出新版，Google 這一代的命名特別亂（Gemini 4 用 Carbon、Neon、Hydrogen 這種名字，不再叫 Pro、Flash），課前在主機打 /models 對一次，沒有的就跳過。右下角的短片（YouTube Shorts，約 2 分半）講同一家高、中兩級怎麼挑（片裡是上一版的 GPT-6.2 Astra，挑法一樣），按完三列後點開播。</aside>
 </section>
 
 <!-- ============ 為什麼教 OpenClaw ============ -->
@@ -869,6 +721,77 @@ body.idle .nav{opacity:0}
     <li class="f"><span class="n">肆</span><b>跑在自己的主機</b><small>24 小時開著、排程每天自己跑；記憶和 SKILL 留在我們這台，愈用愈懂你</small></li>
   </ol>
   <aside class="notes">一條一條按出來，每條講一句就好。補充給主講（不一定要講）：OpenClaw 是開源軟體（MIT 授權），裝在自己的主機上，可以接 Telegram、WhatsApp、Discord 等通訊軟體；它本身不是 AI 模型，要接模型商，費用主要花在模型上。也因為是開源、社群分享 SKILL，所以 ⑤ 裝 SKILL 前一定要看掃描結果。</aside>
+</section>
+
+<!-- ============ 認識 Hermes ============ -->
+<section class="sheet" data-row="1">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Meet Hermes</i><span>認識另一個裝在自己主機上的 personal agent</span></p>
+    <h2 class="a" style="--d:1">Hermes：另一個本地端的個人助理</h2>
+  </header>
+  <ol class="why4">
+    <li class="f"><span class="n">壹</span><b>會自己整理 SKILL</b><small>做完比較複雜的事，它會把做法寫成 SKILL，之後邊用邊改</small></li>
+    <li class="f"><span class="n">貳</span><b>開源、免費</b><small>Nous Research 做的，原始碼公開；費用一樣花在用到的模型上</small></li>
+    <li class="f"><span class="n">參</span><b>用法很像龍蝦</b><small>能接 Telegram 等聊天軟體、可以排程、打 /model 換模型</small></li>
+    <li class="f"><span class="n">肆</span><b>龍蝦搬得過去</b><small>有匯入指令，記憶和 SKILL 可以帶著走</small></li>
+  </ol>
+  <p class="lede f">這兩天先把龍蝦用熟；<em>交代事情的方法，換一隻一樣用得上</em>。</p>
+  <aside class="notes">只是介紹，課堂上不安裝。一條一條按出來。重點是讓大家知道本地端不只有龍蝦。不要說「只有 Hermes 會自己學」：OpenClaw 也有類似功能（Skill Workshop），差別是 Hermes 把這件事當成主打。有人問安全：Hermes 遇到危險指令預設會先評估風險、需要時問你，沒人回就不執行。有人問怎麼搬：匯入指令是 hermes import-agent openclaw，要先裝匯入外掛；龍蝦的排程不會直接搬過去，要重新設。</aside>
+</section>
+
+<!-- ============ 使用 速度 管理 ============ -->
+<section class="sheet" data-row="1">
+  <style>
+    .use{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;justify-content:center}
+    .use .r{display:grid;grid-template-columns:minmax(0,.8fr) repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+    .use .hdr span{font:600 30px/1.15 var(--f-display);text-align:center;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+    .use .hdr span:first-child{border-bottom-color:transparent}
+    .use .k{display:flex;align-items:center;font:600 32px/1.25 var(--f-display)}
+    .use .c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:11px 16px;border-radius:10px;border:1.5px solid var(--rule);background:#FBFAF6;font:600 32px/1.3 var(--f-display)}
+    .use .c small{font:400 23px/1.4 var(--f-hand,inherit);color:var(--pencil)}
+    .use .both{grid-column:span 2}
+    .use .foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:8px}
+    .use .foot p{margin:0;font-size:28px}
+    .use .foot .small{font-size:19px;color:var(--pencil)}
+  </style>
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Day to day</i><span>老實說，這幾件事差不多</span></p>
+    <h2 class="a" style="--d:1">使用、速度、管理，差多少？</h2>
+  </header>
+  <div class="use">
+    <div class="r hdr a" style="--d:2"><span></span><span>龍蝦（OpenClaw）</span><span>Hermes</span></div>
+    <div class="r f" data-step="0"><span class="k">日常使用</span><span class="c both">一樣<small>都在 Telegram 講話、看得到它做到哪、打 /stop 喊停</small></span></div>
+    <div class="r f" data-step="1"><span class="k">回覆速度</span><span class="c both">看模型，不看哪一隻<small>快慢主要看用哪個模型、事情多複雜</small></span></div>
+    <div class="r f" data-step="2"><span class="k">多人共用一台</span><span class="c both">都可以<small>一人一個 bot、一個工作區；龍蝦叫 agent，Hermes 叫 profile</small></span></div>
+    <div class="r f" data-step="3"><span class="k">管理畫面</span><span class="c">內建網頁控制台<small>開瀏覽器就能看對話和排程</small></span><span class="c">網頁介面改版中<small>舊版即將淘汰，換新介面</small></span></div>
+    <div class="foot"><p class="f" data-step="4">讓我們選龍蝦的，是<b>下一頁那三點</b>。</p><p class="small a" style="--d:3">2026/12 查官方文件</p></div>
+  </div>
+  <aside class="notes">這頁的重點是老實講：平常用起來感覺不出差別。速度沒有查到可信的實測比較，不要說誰比較快；同一個模型、同一件事，差別主要在模型。管理上兩邊都能一台主機帶很多人的 bot。管理畫面：龍蝦的控制台是內建的；Hermes 舊的網頁儀表板官方標示即將移除，改用新的 Webapp 或桌面版。</aside>
+</section>
+
+<!-- ============ 和 Hermes 比 ============ -->
+<section class="sheet" data-row="1">
+  <style>
+    .why3h{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;flex:1;min-height:0;align-content:center}
+    .why3h li{border-top:4px solid var(--seal);padding-top:18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+    .why3h b{font:900 64px/1.1 var(--f-display);color:var(--seal)}
+    .why3h .say{font:600 34px/1.45 var(--f-display);min-height:3em}
+    .why3h small{font-size:23px;line-height:1.5;color:var(--pencil);border-top:1.5px dashed var(--rule);padding-top:12px}
+    .why3foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+    .why3foot p{margin:0;font-size:26px}
+    .why3foot .src{font-size:19px;color:var(--pencil)}
+  </style>
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Why not Hermes</i><span>兩隻平常用起來差不多，差在好不好管</span></p>
+    <h2 class="a" style="--d:1">和 Hermes 比，我們為什麼選龍蝦</h2>
+  </header>
+  <ul class="why3h">
+    <li class="f" data-step="0"><b>好管</b><span class="say">一個設定檔<br>管好整台主機的人</span><small>Hermes：每個人各一份設定</small></li>
+    <li class="f" data-step="1"><b>好分享</b><span class="say">一個人做好的 SKILL<br>整個部門馬上能用</span><small>Hermes：每個人的設定都要加一次</small></li>
+    <li class="f" data-step="2"><b>好查</b><span class="say">用的人多<br>問題比較找得到解法</span><small>GitHub 星數：龍蝦約 40 萬<br>Hermes 約 27 萬</small></li>
+  </ul>
+  <div class="why3foot"><p class="f" data-step="3">龍蝦要注意的一點：原廠設定刪東西不會先問，<b>收不回來的事，先叫它問你</b>。</p><p class="src a" style="--d:3">2026/12 查的</p></div>
+  <aside class="notes">前面「為什麼選 OpenClaw」那張的四點，Hermes 也做得到；那四點是跟各家自己的 Agent 比。這張才是跟 Hermes 比。老實講：同事平常聊天做事感覺不出差別，差在管理。好管：每個人的模型、能用的工具和 SKILL、要不要沙箱，都在同一個 openclaw.json 裡。好分享：SKILL 放進 ~/.openclaw/skills，那台主機每個工作區都能用。有人問 Hermes 有沒有比較好的地方：有，管理者可以把某些設定鎖住（例如固定用哪個模型），使用者改不掉。星數是 GitHub 收藏數，代表關注的人多。</aside>
 </section>
 
 <!-- ============ 下一段 ============ -->
@@ -947,7 +870,7 @@ body.idle .nav{opacity:0}
     s.style.left=(p.x-W0/2)+'px'; s.style.top=(p.y-H0/2)+'px';
     s.style.transform='rotate('+p.r+'deg)';
     var f=document.createElement('div'); f.className='folio';
-    f.innerHTML='<span>'+(i<4?'④ 龍蝦基本指令':(i<11?'④ 模型差異':'接下來'))+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
+    f.innerHTML='<span>'+(i<4?'④ 龍蝦基本指令':(i<9?'④ 模型差異':'接下來'))+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
     s.appendChild(f);
     if(i%3!==1){var t=document.createElement('div');t.className='tape'+(i%2?' blue':'');
       t.style.setProperty('--tx',(240+(i*97)%980)+'px');t.style.setProperty('--tr',(((i*41)%11)-5)+'deg');s.appendChild(t);}
