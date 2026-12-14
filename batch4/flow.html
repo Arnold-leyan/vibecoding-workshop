@@ -190,7 +190,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
   </dl>
   <p class="d" style="margin-top:12px;font-size:13.5px;color:var(--ink-2)">標記：<span class="tag g">新增</span> 第四梯次起新加的段落　<span class="tag w">調整</span> 跟第二梯次比改過時間或內容</p>
 </header>
-<nav class="decknav" aria-label="教材"><span>教材</span><a href="day1/">Day 1 簡報</a><a href="day2/">Day 2 簡報</a><a href="bot.html">建 Telegram Bot 教學影片</a><a href="game.html">前後端小遊戲（大螢幕）</a><a href="skills.html">SKILL 安裝頁</a><a href="github.html">GitHub 介紹</a><a href="tailscale.html">Tailscale 串接教學</a></nav>
+<nav class="decknav" aria-label="教材"><span>教材</span><a href="day1/">Day 1 簡報</a><a href="day2/">Day 2 簡報</a><a href="bot.html">建 Telegram Bot 教學影片</a><a href="skills.html">SKILL 安裝頁</a><a href="github.html">GitHub 介紹</a><a href="tailscale.html">Tailscale 串接教學</a></nav>
 
 
 <div class="tabs">
@@ -443,20 +443,19 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
         <p class="d">第二梯次學員回饋想多聽系統的前端、後端。這次不只是問答：<strong>每個人先做一個自己的小遊戲</strong>，再問「想給朋友玩、想要排行榜，要怎麼做？」——自然就講到後端和資料庫。整個工作坊的主軸不變：<strong>每一段硬的內容，手上都要有一個自己做出來的東西</strong>。</p>
         <ol>
           <li><strong>先看「兩天怎麼走」</strong> <span class="tag g">新增</span>：昨天開場那張，打勾到第三格（昨天分組 ✓、昨晚試做 ✓、現在：你自己的工作流）。點出昨天學的四樣今天都會再用：小遊戲卡、排程、黎明三條、工作流卡</li>
-          <li><strong>餐廳比喻（3 min）</strong>：前端＝外場和菜單，客人看得到；後端＝廚房，真正做事的地方；資料庫＝倉庫；API＝點菜單，把外場的需求送進廚房</li>
-          <li><strong>大螢幕小遊戲「前端後端大挑戰」（8 min）</strong>：主講電腦打開、投影全班一起玩（<a href="game.html">打開小遊戲</a>）。第一關「它放在哪裡？」12 題、第二關「駭客來了」8 題，全班喊答案、主講按多數人的</li>
-          <li><strong>網路三件事（15 min）</strong> <span class="tag g">新增</span>：① <strong>區域網路 vs 網際網路</strong>：用電話比喻，localhost＝只有這台電腦、區域網路＝公司內線（同一個 Wi-Fi）、網際網路＝外線（知道網址都打得開），所以電腦上做的網頁手機一出公司就打不開。② <strong>做好的網頁要給誰看</strong>：給所有人看放 GitHub；只給自己人用 Tailscale。③ <strong>GitHub</strong>：有網址、有版本、能一起改；放上去＝公開（<a href="github.html">GitHub 介紹頁</a>）。④ <strong>Tailscale</strong>：手機電腦登同一個帳號，像在同一個區網，外人進不來；今天只介紹不安裝（<a href="tailscale.html">串接教學</a>）</li>
-          <li><strong>動手：做你自己的小遊戲（10 min）</strong> <span class="tag g">新增</span>：先在大螢幕玩一局主講做的範例「龍蝦衝衝衝」（<a href="demo-game.html">打開範例</a>，只有前端，排行榜只存在自己的手機）。再跟龍蝦說「幫我做一個網頁小遊戲：＿＿＿（賽車、接水果、猜數字都可以），手機可以玩，做好放上 GitHub，給我網址」——學員的工作區已經連上自己的 GitHub，先從安裝頁裝「GitHub 小幫手」。手機打得開、玩得動就好——<strong>這就是前端</strong></li>
+          <li><strong>第一段 · 前後端介紹（9 min）</strong> <span class="tag g">新增</span>：① 餐廳比喻：前端＝外場和菜單，客人看得到；後端＝廚房，真正做事的地方；資料庫＝倉庫；API＝點菜單，把外場的需求送進廚房。② 日常例子：網購、請假系統、外送 App，各拆成前端／後端／資料庫。③ 按下送出走一趟：請假單的請求 → API → 後端檢查、寫進資料庫 → 回應。④ 放哪裡問三個問題：看得到→前端；要檢查、計算、保密、排程→後端；要記住、大家看同一份→資料庫</li>
+          <li><strong>第一段 · 龍蝦的前端、後端、資料庫＋資安（5 min）</strong>：前端＝Telegram，後端＝主機上的 OpenClaw（再去叫 AI 模型），資料庫＝主機上的資料夾（對話紀錄、SKILL、記憶、排程）。所以傳 /new 只是開新對話，SKILL 和記憶還在。再講一次「前端的東西誰都看得到」：金鑰、密碼、客戶資料、員工個資一律不放前端、不貼給龍蝦。訊息怎麼從 Telegram 跑到模型商再回來，Day 1 ③ 已經講過，這裡不重講</li>
+          <li><strong>第二段 · 網路三件事（15 min）</strong>（和前後端分開講） <span class="tag g">新增</span>：① <strong>區域網路 vs 網際網路</strong>：用電話比喻，localhost＝只有這台電腦、區域網路＝公司內線（同一個 Wi-Fi）、網際網路＝外線（知道網址都打得開），所以電腦上做的網頁手機一出公司就打不開。② <strong>做好的網頁要給誰看</strong>：給所有人看放 GitHub；只給自己人用 Tailscale。③ <strong>GitHub</strong>：有網址、有版本、能一起改；放上去＝公開（<a href="github.html">GitHub 介紹頁</a>）。④ <strong>Tailscale</strong>：手機電腦登同一個帳號，像在同一個區網，外人進不來；今天只介紹不安裝（<a href="tailscale.html">串接教學</a>）。⑤ <strong>Tailscale 原理</strong>：像幫自己的裝置拉一條私人內線——登入＝領卡（拿到 100 開頭的私人號碼）→ Tailscale 認人、牽線 → 兩台直接連（連不上才走中繼站）→ 全程加密</li>
+          <li><strong>第三段 · 動手：做你自己的小遊戲（13 min）</strong> <span class="tag g">新增</span>：先在大螢幕玩一局主講做的範例「龍蝦衝衝衝」（<a href="demo-game.html">打開範例</a>，只有前端，排行榜只存在自己的手機）。再跟龍蝦說「幫我做一個網頁小遊戲：＿＿＿（賽車、接水果、猜數字都可以），手機可以玩，做好放上 GitHub，給我網址」——學員的工作區已經連上自己的 GitHub，先從安裝頁裝「GitHub 小幫手」。手機打得開、玩得動就好——<strong>這就是前端</strong></li>
           <li><strong>想給朋友玩、要排行榜？（9 min）</strong> <span class="tag g">新增</span>：再問龍蝦「我想讓同事一起玩、有一個排行榜，要多做什麼？畫出前端、後端、資料庫各放什麼」。重點：分數只存在自己手機＝只有前端；大家看得到同一張排行榜＝要有後端收分數、資料庫存分數。<strong>接著示範第三版</strong>：打開 <a href="board-v3.html">大螢幕排行榜</a>，旁邊並排 Google 試算表「龍蝦衝衝衝 排行榜」，全班掃 QR code 一起玩、送出分數，排行榜和試算表同時多一筆——前端是 GitHub Pages、後端是 Google Apps Script（擋掉不合理的分數）、資料庫是試算表。示範前清空「分數」工作表第 2 列以後的資料。備案：主講電腦雙擊「現場網站／排行榜遊戲／開排行榜遊戲.bat」開第二版</li>
-          <li><strong>龍蝦的前端、後端、資料庫＋資安（6 min）</strong>：前端＝Telegram，後端＝主機上的 OpenClaw（再去叫 AI 模型），資料庫＝主機上的資料夾（對話紀錄、SKILL、記憶、排程）。所以傳 /new 只是開新對話，SKILL 和記憶還在。再講一次「前端的東西誰都看得到」：金鑰、密碼、客戶資料、員工個資一律不放前端、不貼給龍蝦。訊息怎麼從 Telegram 跑到模型商再回來，Day 1 ③ 已經講過，這裡不重講</li>
-          <li><strong>回頭看昨天的工作流（4 min）</strong>：問龍蝦「我的工作流哪一格是前端、哪一格是後端、資料存在哪、會經過哪些外部服務」，請它畫成一張簡單的圖。<strong>缺了哪一塊，等一下衝刺就補上</strong>；這張圖也直接放進操作文件，就是交件檢查表第 7 項「資料去哪」</li>
+          <li><strong>回頭看昨天的工作流（4 min）</strong>：問龍蝦「我的工作流哪一格是前端、哪一格是後端、資料存在哪、會經過哪些外部服務」，請它畫成一張簡單的圖。<strong>缺了哪一塊，等一下衝刺就補上</strong>；這張圖就是下午交件那張工作流圖片的底稿</li>
         </ol>
         <div class="meta"><span class="own">主講</span><span class="out">每人一個自己的小遊戲＋一張自己工作流的前後端圖</span></div>
       </div></div>
 
     <div class="blk"><div class="t"><span class="hm">09:55</span><span class="dur">55 min</span></div>
       <div class="b"><h4>衝刺 · 補上缺的那一塊，讓 AI 那一格跑對、排程跑一次 <span class="tag w">調整</span></h4>
-        <p class="d">大家昨晚已經自己試著做過一版：<strong>先拿出來跑一次，看還缺什麼</strong>。個人作品在上午做完、寫好文件，<strong>下午才發表</strong>。</p>
+        <p class="d">大家昨晚已經自己試著做過一版：<strong>先拿出來跑一次，看還缺什麼</strong>。個人作品在上午做完、畫好工作流圖、做好影片，<strong>下午才發表</strong>。</p>
         <ol>
           <li><strong>先補洞</strong>：看剛剛那張前後端圖，昨天做的東西缺了哪一塊（資料存哪、誰看得到、要不要後端），請龍蝦補上</li>
           <li><strong>AI 那一格跑對</strong>：準備一份樣本（客戶姓名改代號），跟龍蝦講結果和欄位，不要教它怎麼做；對得上了存成 SKILL，換第二份樣本再跑——<strong>兩份都對才算會跑</strong></li>
@@ -475,33 +474,25 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
       <div class="b"><h4>休息 10 min</h4></div></div>
 
     <div class="blk"><div class="t"><span class="hm">11:00</span><span class="dur">60 min</span></div>
-      <div class="b"><h4>規格化：請 AI 寫文件、照檢查表交件 <span class="tag w">調整</span></h4>
-        <p class="d">往前移到發表之前：<strong>請龍蝦回頭看你寫的東西，整理成一頁操作文件</strong>（規格化），再把下面這張表貼給它，叫它逐條檢查、缺的補上。文件好了才上台分享；寫完還有時間，每人對著龍蝦把 3 分鐘講稿練一遍。</p>
-        <div class="tw"><table>
-          <thead><tr><th>#</th><th>檢查項目</th><th>怎樣算過</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>操作文件第一行</td><td>「這是給＿＿在＿＿時候用的。」</td></tr>
-            <tr><td>2</td><td>省時數字</td><td>原本幾分鐘、現在幾分鐘（實測），不是只寫「省 80%」</td></tr>
-            <tr><td>3</td><td>排程試跑證據</td><td>自動跑一次的截圖（時間、產出）</td></tr>
-            <tr><td>4</td><td>SKILL</td><td>名稱＋一句話怎麼再跑，而且跟這個工作流有關</td></tr>
-            <tr><td>5</td><td>黎明三條</td><td>金鑰不給陌生人、隱私資料改代號、錢和正式帳號自己來，三條都勾</td></tr>
-            <tr><td>6</td><td>分享前清理</td><td>沒有內網 IP、本機路徑、金鑰、真實姓名</td></tr>
-            <tr><td>7</td><td>資料去哪</td><td>寫出資料從哪來、存在哪、傳給誰（就是早上那張前後端圖）</td></tr>
-          </tbody>
-        </table></div>
+      <div class="b"><h4>交件：工作流圖片＋2 分鐘介紹影片＋能展示的作品 <span class="tag w">調整</span></h4>
+        <p class="d">交件交三樣，不另外寫操作文件、專案卡。<strong>圖片讓人一眼看懂工作流，影片讓人 2 分鐘看懂，作品讓大家看到它真的會動。</strong>下午發表先播影片，再當場跑一次作品。</p>
+        <ol>
+          <li><strong>畫工作流圖（11:00–11:20）</strong>：請龍蝦畫一張直式圖片，內容有四樣：題目／五格（觸發 → 取得資料 → AI 處理 → 產出 → 交給誰）／原本幾分鐘 → 實測幾分鐘／資料走去哪。內容來自昨天的工作流卡、衝刺的實測數字、早上 ① 的前後端圖。給的是網頁檔就截圖。</li>
+          <li><strong>請 AI 做 2 分鐘介紹影片（11:20–11:50）</strong>：不用自己錄、自己剪。把工作流圖片和排程結果截圖傳給龍蝦，用昨天裝的影片卡直接做，分五段（解決什麼／原本怎麼做／現在怎麼跑／省幾分鐘和資料走去哪／誰也用得到），有旁白和字幕、2 分鐘內。素材裡不能有真名、金鑰。AI 做不出來或額度用完：先交工作流圖片，再找主講。</li>
+          <li><strong>交件（11:50–12:00）</strong>：工作流圖片、影片、作品（網址、檔案，或一句「怎麼叫它跑」）都傳到「黎明交件」群組，訊息寫名字和題目。上台前自己先跑一次作品，確定會動；影片來不及的午餐時補傳。</li>
+        </ol>
         <ul>
-          <li>成品與專案卡請龍蝦傳給你，再轉傳交件群組。<strong>產出是文件、表格、LINE 訊息的人</strong>不用硬做網頁：交 Google 試算表連結，或「龍蝦傳到群組的產出截圖＋操作文件」都可以</li>
-          <li>評審在發表前先看交件群組裡的操作文件</li>
+          <li>評審在發表前先看交件群組裡的工作流圖片</li>
         </ul>
-        <div class="meta"><span class="own">同組互查</span><span class="out">四件交齊＋檢查表 7 項都過</span></div>
+        <div class="meta"><span class="own">主講巡場</span><span class="out">每人一張工作流圖片＋一支 2 分鐘介紹影片＋能展示的作品</span></div>
       </div></div>
 
     <div class="blk brk"><div class="t"><span class="hm">12:00</span></div>
       <div class="b"><h4>午餐 60 min · 13:00 回座</h4></div></div>
 
     <div class="blk"><div class="t"><span class="hm">13:00</span><span class="dur">55 min</span></div>
-      <div class="b"><h4>成果發表：每人 3＋2 分鐘 <span class="tag w">調整</span></h4>
-        <p class="d">7 人一輪（約 35 分鐘），每人 <strong>3 分鐘＋回應 2 分鐘</strong>，計時器硬切。必講四件：<strong>原本怎麼做／現在怎麼做／省下幾分鐘（實測）／資料走去哪</strong>，最後加一句：<strong>「我做的這個，誰也用得到？我還需要誰？」</strong>——下午連連看就從這句開始。</p>
+      <div class="b"><h4>成果發表：先播 2 分鐘影片，再當場展示 1 分鐘 <span class="tag w">調整</span></h4>
+        <p class="d">7 人一輪（約 35 分鐘），每人 <strong>先播上午做好的 2 分鐘介紹影片，再當場跑一次作品（1 分鐘），台下回應 2 分鐘</strong>；影片＋展示共 3 分鐘，計時器硬切。影片要講到四件：<strong>原本怎麼做／現在怎麼做／省下幾分鐘（實測）／資料走去哪</strong>。展示時學員用自己的手機叫龍蝦跑一次，把結果轉傳到交件群組，主機投影的群組畫面就看得到；最後一句：<strong>「我做的這個，誰也用得到？我還需要誰？」</strong>。場控從交件群組點開影片，按「開始」同時播放。</p>
         <ul>
           <li>台下每人拿一張便利貼（或手機記事），聽到「我想跟他接起來」的人就記下名字</li>
         </ul>
@@ -510,7 +501,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
 
     <div class="blk"><div class="t"><span class="hm">13:55</span><span class="dur">5 min</span></div>
       <div class="b"><h4>手機評分 <span class="tag a">評分關卡</span></h4>
-        <p class="d">發表一結束馬上評，趁記憶還新。學員和評審都用手機替每個人的作品打兩項分數：<strong>可用性</strong>、<strong>AI 使用程度</strong>，學員不評自己。<strong>評審分數佔 50%、全體學員佔 50%</strong>，評分網站會自動算好。判準一句話：可用性就是「你明天就想拿去用嗎？」</p>
+        <p class="d">發表一結束馬上評，趁記憶還新。學員用手機在評分網站互評，替每個人的作品打兩項分數：<strong>可用性</strong>、<strong>AI 使用程度</strong>，不評自己。<strong>評審另外評分，不上評分網站</strong>：主講在評分網站主講畫面按「評審分數」，一位評審一張表輸入兩項分數，網站自動合計（<strong>評審 50%、全體 50%</strong>），揭曉畫面直接用合計後的名次。判準一句話：可用性就是「你明天就想拿去用嗎？」</p>
         <div class="meta"><span class="own">場控＋評審</span><span class="out">評審 50%＋全體 50% → 名次</span></div>
       </div></div>
 
@@ -547,7 +538,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
         <ul>
           <li><strong>助理規格（5 min）</strong>：在職期間都有、費用公司付；第一個月不設上限，之後依用量訂每月上限。<strong>連公司帳號要主管核准</strong>，核准前只連測試與個人帳號；出事找誰，主講的聯絡方式寫進每隻龍蝦的自我介紹</li>
           <li><strong>回饋問卷（5 min）</strong>：學員手機填；大螢幕放全場摘要（省下的總時數，實測加總）</li>
-          <li><strong>後續共學（10 min）</strong>：共學時每人要能展示、講「原本／現在／省幾分鐘」；連連看接起來的組，下次共學報告「第二個人用得怎麼樣」。邀請 1–2 位有意願的人當下一梯次助教</li>
+          <li><strong>後續共學（10 min）</strong>：共學時每人要能展示、講「原本／現在／省幾分鐘」；連連看接起來的組，下次共學報告「第二個人用得怎麼樣」</li>
         </ul>
         <div class="meta"><span class="own">主講＋場控</span><span class="out">7 隻助理開通</span></div>
       </div></div>
@@ -574,12 +565,12 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
 </section>
 
 <div class="rules">
-  <div><b>計時</b>Day 1 各組發表 6 分鐘、工作流卡每人 3＋2 分鐘、Day 2 個人發表 3＋2 分鐘，計時器<strong>硬性切斷</strong>。</div>
-  <div><b>課前盤點</b>11/25 前確認：誰還沒交 Bot token，名單交給報到桌；GitHub 帳號 Day 2 中午前確認就好。前後端小遊戲在主講電腦先打開測一次投影。<strong>SKILL 安裝頁的每一張卡都用測試龍蝦裝過、跑過一次</strong>。</div>
+  <div><b>計時</b>Day 1 各組發表 6 分鐘、工作流卡每人 3＋2 分鐘、Day 2 個人發表「影片 2＋展示 1」共 3 分鐘＋回應 2 分鐘，計時器<strong>硬性切斷</strong>。</div>
+  <div><b>課前盤點</b>11/25 前確認：誰還沒交 Bot token，名單交給報到桌；GitHub 帳號 Day 2 中午前確認就好。<strong>SKILL 安裝頁的每一張卡都用測試龍蝦裝過、跑過一次</strong>。</div>
   <div><b>Bot token</b>token <strong>只私訊給主講</strong>，不貼群組、不截圖外傳。</div>
   <div><b>龍蝦</b>② 的 <strong>09:30 收斂</strong>：還沒串好的人先跟隊友共用，主講在主機處理，不要卡在原地。</div>
   <div><b>資料</b>不碰客戶真實資料，也不碰薪資、身分證字號、銀行帳號等員工個資。工作坊兩天只連自己建的 bot 與測試帳號；結業後連公司帳號要主管核准。</div>
-  <div><b>沒有助教</b>主講一人帶全場。卡住的順序：<strong>先問龍蝦 → 再問同組隊友 → 最後舉手找主講</strong>。交件前同組三人互相照檢查表看一遍。</div>
+  <div><b>沒有助教</b>主講一人帶全場。卡住的順序：<strong>先問龍蝦 → 再問同組隊友 → 最後舉手找主講</strong>。交件前同組互相看一遍工作流圖片和影片。</div>
   <div><b>影片</b>AI 影片生成失敗或額度用完，立刻改手機拍＋剪輯 App，不要等。</div>
 </div>
 
