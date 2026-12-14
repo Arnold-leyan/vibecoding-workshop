@@ -736,7 +736,7 @@ body.idle .nav{opacity:0}
     <h2 class="a" style="--d:1">每月一場共學，每人上台</h2>
   </header>
   <div class="flow3">
-    <div class="slip f"><span class="when">第一場</span><h3>兩週內</h3><p>12 月中前。趁熱辦，拖過一個月就有人的工作流停了自己也不知道。</p></div>
+    <div class="slip f"><span class="when">第一場</span><h3>兩週內</h3><p>年底前。趁熱辦，拖過一個月就有人的工作流停了自己也不知道。</p></div>
     <div class="slip f"><span class="when">之後</span><h3>每月固定一天</h3><p>今天就敲進大家的行事曆。60–90 分鐘，一定要看得到螢幕。</p></div>
     <div class="slip f"><span class="when">要講的</span><h3>跟今天一樣</h3><p>原本為什麼做不了／現在怎麼做／省下幾分鐘，<b>當場跑一次</b>。</p></div>
   </div>
@@ -786,7 +786,7 @@ body.idle .nav{opacity:0}
   <div class="split">
     <div class="tg big">
       <div class="bar">黎明交件<small>例</small></div>
-      <p class="bub me f">下個月我要用「維護紀錄」，把每天下班前那 40 分鐘拿回來，並教會同事也用它。</p>
+      <p class="bub me f">下個月我要用「飲食紀錄」，把每天查熱量的 15 分鐘拿回來，並教會一起運動的同事也用它。</p>
     </div>
     <div class="qr-card f">
       <span class="lab">掃這個，加入</span>
@@ -796,6 +796,21 @@ body.idle .nav{opacity:0}
     </div>
   </div>
   <aside class="notes">每人一句，傳到交件群組。第一場共學開頭就對照這一句。主辦方同時把追蹤表建好：姓名、專案名、最近一場展示了什麼、現在卡在哪、第二使用者、狀態。</aside>
+</section>
+
+<!-- ============ 兩天前說的三件事（呼應 Day 1 開場） ============ -->
+<section class="sheet" data-row="2">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Promised</i><span>昨天開場說的三件事</span></p>
+    <h2 class="a" style="--d:1">兩天前說的三件事，帶走了嗎？</h2>
+  </header>
+  <ol class="three">
+    <li class="f"><span class="num">壹</span><h3>看得到的成品</h3><p>昨天一組一個網頁：影片、網頁、小遊戲。今天一個自己的小遊戲，和你自己的工作流。</p></li>
+    <li class="f"><span class="num">貳</span><h3>幫你工作的 Agent</h3><p>你的龍蝦：四張必備卡、你自己的 SKILL、每天自己跑的排程。結業後不收回。</p></li>
+    <li class="f"><span class="num">參</span><h3>原本做不了的事</h3><p>原本＿＿分鐘的事，現在實測＿＿分鐘。下個月，再做掉一件。</p></li>
+  </ol>
+  <p class="lede f">昨天說「兩天後帶走」的，<em>現在都在你手上</em>。</p>
+  <aside class="notes">這張接回 Day 1 開場「兩天後，你會帶走三件事」。一件一件問：做出成品的舉手；龍蝦有自己的排程在跑的舉手；有實測數字的舉手。第三件就是剛剛大家在群組寫的「下個月，我要用它做掉＿＿＿」。講完直接合照。</aside>
 </section>
 
 <!-- ============ 12 合照 ============ -->
@@ -914,7 +929,7 @@ body.idle .nav{opacity:0}
     s.style.left=(p.x-W0/2)+'px'; s.style.top=(p.y-H0/2)+'px';
     s.style.transform='rotate('+p.r+'deg)';
     var f=document.createElement('div'); f.className='folio';
-    f.innerHTML='<span>'+(i<6?'Day 2 · 頒獎':(i<8?'Day 2 · 帶得走':'Day 2 · 共學'))+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
+    f.innerHTML='<span>'+(i<6?'Day 2 · 頒獎':(i<8?'Day 2 · 帶得走':(i<12?'Day 2 · 共學':'Day 2 · 收尾')))+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
     s.appendChild(f);
     if(i%3!==1){var t=document.createElement('div');t.className='tape'+(i%2?' blue':'');
       t.style.setProperty('--tx',(240+(i*97)%980)+'px');t.style.setProperty('--tr',(((i*41)%11)-5)+'deg');s.appendChild(t);}

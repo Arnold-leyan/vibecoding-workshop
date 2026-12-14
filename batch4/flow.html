@@ -434,16 +434,18 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
 <div class="daybar">
     <span class="dnum">DAY 2</span>
     <span class="dttl">12/15（二）· 個人專案：一個屬於你自己的工作流優化</span>
-    <span class="dmeta">上午 前端後端資料庫（自己的小遊戲＋排行榜）→ 衝刺 → 規格化交件 · 午餐 · 下午 發表＋評分 → 連連看 → 頒獎 → 共學 · 16:05 合照</span>
+    <span class="dmeta">上午 前端後端資料庫（區網／網際網路・GitHub・Tailscale＋自己的小遊戲＋排行榜）→ 衝刺 → 規格化交件 · 午餐 · 下午 發表＋評分 → 連連看 → 頒獎 → 共學 · 16:05 合照</span>
   </div>
 
   <div class="run">
-    <div class="blk"><div class="t"><span class="hm">09:00</span><span class="dur">40 min</span></div>
+    <div class="blk"><div class="t"><span class="hm">09:00</span><span class="dur">55 min</span></div>
       <div class="b"><h4>前端、後端、資料庫：從你自己的小遊戲講起 <span class="tag w">調整</span></h4>
         <p class="d">第二梯次學員回饋想多聽系統的前端、後端。這次不只是問答：<strong>每個人先做一個自己的小遊戲</strong>，再問「想給朋友玩、想要排行榜，要怎麼做？」——自然就講到後端和資料庫。整個工作坊的主軸不變：<strong>每一段硬的內容，手上都要有一個自己做出來的東西</strong>。</p>
         <ol>
+          <li><strong>先看「兩天怎麼走」</strong> <span class="tag g">新增</span>：昨天開場那張，打勾到第三格（昨天分組 ✓、昨晚試做 ✓、現在：你自己的工作流）。點出昨天學的四樣今天都會再用：小遊戲卡、排程、黎明三條、工作流卡</li>
           <li><strong>餐廳比喻（3 min）</strong>：前端＝外場和菜單，客人看得到；後端＝廚房，真正做事的地方；資料庫＝倉庫；API＝點菜單，把外場的需求送進廚房</li>
           <li><strong>大螢幕小遊戲「前端後端大挑戰」（8 min）</strong>：主講電腦打開、投影全班一起玩（<a href="game.html">打開小遊戲</a>）。第一關「它放在哪裡？」12 題、第二關「駭客來了」8 題，全班喊答案、主講按多數人的</li>
+          <li><strong>網路三件事（15 min）</strong> <span class="tag g">新增</span>：① <strong>區域網路 vs 網際網路</strong>：用電話比喻，localhost＝只有這台電腦、區域網路＝公司內線（同一個 Wi-Fi）、網際網路＝外線（知道網址都打得開），所以電腦上做的網頁手機一出公司就打不開。② <strong>做好的網頁要給誰看</strong>：給所有人看放 GitHub；只給自己人用 Tailscale。③ <strong>GitHub</strong>：有網址、有版本、能一起改；放上去＝公開（<a href="github.html">GitHub 介紹頁</a>）。④ <strong>Tailscale</strong>：手機電腦登同一個帳號，像在同一個區網，外人進不來；今天只介紹不安裝（<a href="tailscale.html">串接教學</a>）</li>
           <li><strong>動手：做你自己的小遊戲（10 min）</strong> <span class="tag g">新增</span>：先在大螢幕玩一局主講做的範例「龍蝦衝衝衝」（<a href="demo-game.html">打開範例</a>，只有前端，排行榜只存在自己的手機）。再跟龍蝦說「幫我做一個網頁小遊戲：＿＿＿（賽車、接水果、猜數字都可以），手機可以玩，做好放上 GitHub，給我網址」——學員的工作區已經連上自己的 GitHub，先從安裝頁裝「GitHub 小幫手」。手機打得開、玩得動就好——<strong>這就是前端</strong></li>
           <li><strong>想給朋友玩、要排行榜？（9 min）</strong> <span class="tag g">新增</span>：再問龍蝦「我想讓同事一起玩、有一個排行榜，要多做什麼？畫出前端、後端、資料庫各放什麼」。重點：分數只存在自己手機＝只有前端；大家看得到同一張排行榜＝要有後端收分數、資料庫存分數。<strong>接著示範第三版</strong>：打開 <a href="board-v3.html">大螢幕排行榜</a>，旁邊並排 Google 試算表「龍蝦衝衝衝 排行榜」，全班掃 QR code 一起玩、送出分數，排行榜和試算表同時多一筆——前端是 GitHub Pages、後端是 Google Apps Script（擋掉不合理的分數）、資料庫是試算表。示範前清空「分數」工作表第 2 列以後的資料。備案：主講電腦雙擊「現場網站／排行榜遊戲／開排行榜遊戲.bat」開第二版</li>
           <li><strong>龍蝦的前端、後端、資料庫＋資安（6 min）</strong>：前端＝Telegram，後端＝主機上的 OpenClaw（再去叫 AI 模型），資料庫＝主機上的資料夾（對話紀錄、SKILL、記憶、排程）。所以傳 /new 只是開新對話，SKILL 和記憶還在。再講一次「前端的東西誰都看得到」：金鑰、密碼、客戶資料、員工個資一律不放前端、不貼給龍蝦。訊息怎麼從 Telegram 跑到模型商再回來，Day 1 ③ 已經講過，這裡不重講</li>
@@ -452,7 +454,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
         <div class="meta"><span class="own">主講</span><span class="out">每人一個自己的小遊戲＋一張自己工作流的前後端圖</span></div>
       </div></div>
 
-    <div class="blk"><div class="t"><span class="hm">09:40</span><span class="dur">70 min</span></div>
+    <div class="blk"><div class="t"><span class="hm">09:55</span><span class="dur">55 min</span></div>
       <div class="b"><h4>衝刺 · 補上缺的那一塊，讓 AI 那一格跑對、排程跑一次 <span class="tag w">調整</span></h4>
         <p class="d">大家昨晚已經自己試著做過一版：<strong>先拿出來跑一次，看還缺什麼</strong>。個人作品在上午做完、寫好文件，<strong>下午才發表</strong>。</p>
         <ol>
@@ -462,7 +464,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
           <li><strong>實測時間</strong>：用新做法實際跑一次、計時。原本幾分鐘用昨天工作流卡上的數字，現在幾分鐘用實測的</li>
         </ol>
         <ul>
-          <li>10:10 巡場：兩份樣本跑對了嗎？跑不動就把題目縮小</li>
+          <li>10:20 巡場：兩份樣本跑對了嗎？跑不動就把題目縮小</li>
           <li>10:40 巡場：排程跑過一次了嗎？</li>
           <li><strong>10:50 一定停手</strong></li>
         </ul>
@@ -482,7 +484,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
             <tr><td>2</td><td>省時數字</td><td>原本幾分鐘、現在幾分鐘（實測），不是只寫「省 80%」</td></tr>
             <tr><td>3</td><td>排程試跑證據</td><td>自動跑一次的截圖（時間、產出）</td></tr>
             <tr><td>4</td><td>SKILL</td><td>名稱＋一句話怎麼再跑，而且跟這個工作流有關</td></tr>
-            <tr><td>5</td><td>資安三條</td><td>客戶資料、金鑰、連的是不是測試帳號，三條都勾</td></tr>
+            <tr><td>5</td><td>黎明三條</td><td>金鑰不給陌生人、隱私資料改代號、錢和正式帳號自己來，三條都勾</td></tr>
             <tr><td>6</td><td>分享前清理</td><td>沒有內網 IP、本機路徑、金鑰、真實姓名</td></tr>
             <tr><td>7</td><td>資料去哪</td><td>寫出資料從哪來、存在哪、傳給誰（就是早上那張前後端圖）</td></tr>
           </tbody>
@@ -526,7 +528,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
           <li><strong>14:30 動手接起來（45 min，中間自由休息）</strong>：三種接法挑一種——
             <ul>
               <li><strong>交換用</strong>：裝對方的 SKILL，用在自己的工作上，改成適合自己的版本</li>
-              <li><strong>串起來</strong>：A 的產出，變成 B 的輸入（例：維護紀錄整理好 → 自動變成給業務的週報）</li>
+              <li><strong>串起來</strong>：A 的產出，變成 B 的輸入（例：A 的飲食紀錄 → 接到 B 的「今天吃什麼」，昨天吃太多，今天推清淡的）</li>
               <li><strong>合成一個</strong>：兩個人做的是同一類事，合成一個大家都能用的版本</li>
             </ul></li>
           <li><strong>15:15 每組 2 分鐘分享（15 min）</strong>：我們接了什麼、現在誰可以用</li>
@@ -552,7 +554,7 @@ footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
 
     <div class="blk"><div class="t"><span class="hm">16:05</span><span class="dur">30 min</span></div>
       <div class="b"><h4>合照</h4>
-        <p class="d">合照有完整 30 分鐘。</p>
+        <p class="d">合照前最後一頁「兩天前說的三件事，帶走了嗎？」：接回 Day 1 開場的三件事（成品、Agent、原本做不了的事），一件一件舉手對過，再合照。合照有完整 30 分鐘。</p>
         <div class="meta"><span class="own">場控</span></div>
       </div></div>
 
