@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GitHub 介紹</title>
+<style>
+:root{--bg:#FFF6EC;--card:#fff;--ink:#1E1A17;--ink-2:#5C534C;--red:#D9482B;--line:#EADBC8;--soft:#FCEDE8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1512;--card:#26201C;--ink:#F5EDE6;--ink-2:#BFB3A8;--red:#F07A5E;--line:#3A312B;--soft:#33231F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(26px,5.5vw,36px);margin:0 0 4px}
+h2{font-size:20px;margin:34px 0 6px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.sub{color:var(--ink-2);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.card.big{border-left:5px solid var(--red);font-size:18px}
+.card.warn{background:var(--soft);border-color:var(--red)}
+.card h3{font-size:18px;margin:0 0 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.card h3 small{font-size:13px;color:var(--ink-2);font-weight:400}
+.card p{margin:0 0 6px}
+.like{font-size:14px;color:var(--ink-2)}
+.url{font:600 15px ui-monospace,Consolas,monospace;word-break:break-all;color:var(--red)}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.say{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:600}
+button.cp{font:600 14px/1 inherit;padding:9px 14px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.cp.ok{background:#2E7D5B}
+a{color:var(--red)}
+ul{padding-left:1.2em;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>🐙 GitHub 介紹</h1>
+<p class="sub">黎明 VibeCoding 工作坊 · 第四梯次　　<a href="./">← 回教材</a></p>
+
+<div class="card big"><b>GitHub 是「放作品的網站」。</b>像雲端硬碟，但多了三樣：每次改的版本都有紀錄、能變成手機打得開的網址、能邀請別人一起改。</div>
+
+<h2>四個名詞</h2>
+<div class="card"><h3>GitHub <small>放作品的網站</small></h3><p>你課前辦的帳號，就是在這裡。</p><p class="like">比喻：一棟放作品的大樓。</p></div>
+<div class="card"><h3>repo <small>repository，儲存庫</small></h3><p>一個作品一個 repo，就是放在 GitHub 上的資料夾。網頁、遊戲、SKILL 都可以放。</p><p class="like">比喻：大樓裡的一間房。</p></div>
+<div class="card"><h3>GitHub Pages <small>公開網頁</small></h3><p>把 repo 裡的網頁變成一個公開網址，手機、電腦都打得開，傳給別人就能看：</p><p class="url">https://你的帳號.github.io/作品名/</p></div>
+<div class="card"><h3>協作者 <small>collaborator</small></h3><p>你邀請的夥伴。對方收到邀請信、按「接受」之後，就能一起改這個 repo。只想給別人看的話，給網址就好，不用邀請。</p></div>
+
+<h2>這兩天怎麼用</h2>
+<p class="sub">你的龍蝦工作區已經連上你自己的 GitHub 帳號：不用登入、不用給任何密碼。</p>
+
+<div class="card step"><span class="n">1</span><div><p><b>先裝「GitHub 小幫手」</b></p><p>到 <a href="skills.html">SKILL 安裝頁</a>，找「GitHub 小幫手」，複製安裝訊息貼給龍蝦，再傳 <b>/new</b>。</p></div></div>
+
+<div class="card step"><span class="n">2</span><div><p><b>放上去</b></p><div class="say" id="s1">放上 GitHub，給我網址</div><button type="button" class="cp" data-t="s1">複製這句</button><p style="margin-top:8px">龍蝦會先跟你確認帳號，列出要上傳的檔案，並提醒你「這會公開」。你說好，它才上傳。約 1 分鐘後，網址就打得開。</p></div></div>
+
+<div class="card step"><span class="n">3</span><div><p><b>改了，再放一次</b></p><div class="say" id="s2">再放一次</div><button type="button" class="cp" data-t="s2">複製這句</button><p style="margin-top:8px">網址不變，約 1 分鐘後內容更新。</p></div></div>
+
+<div class="card step"><span class="n">4</span><div><p><b>邀請夥伴一起改</b></p><div class="say" id="s3">把這個 repo 加我隊友＿＿當協作者</div><button type="button" class="cp" data-t="s3">複製這句</button><p style="margin-top:8px">＿＿填對方的 GitHub 帳號。對方會收到邀請信，按「接受」才算數。</p></div></div>
+
+<div class="card step"><span class="n">5</span><div><p><b>改壞了，回到上一版</b></p><div class="say" id="s4">回到上一版</div><button type="button" class="cp" data-t="s4">複製這句</button><p style="margin-top:8px">每次放上去都會存成一版，它會列出最近幾版，你選要回到哪一版。</p></div></div>
+
+<h2>放上網之前，看一眼</h2>
+<div class="card warn">
+<p><b>放上 GitHub = 公開，任何人都看得到。</b></p>
+<ul>
+<li>客戶資料、個資、真實姓名、金鑰、密碼：<b>不放</b>。</li>
+<li>龍蝦會先列出要上傳的檔案，<b>看清楚再說好</b>。</li>
+<li>GitHub 的密碼和 token，不要貼給龍蝦，也不要貼到群組。</li>
+</ul>
+</div>
+
+<h2>卡住了</h2>
+<div class="card">
+<ul>
+<li>龍蝦說 GitHub 還沒登入或帳號不對：先不要自己處理，<b>請找主講</b>。</li>
+<li>網址打不開：再等 1 分鐘，重新整理。</li>
+<li>夥伴推不上去：多半是邀請信還沒按「接受」。</li>
+</ul>
+</div>
+</main>
+<script>
+document.querySelectorAll('button.cp').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-t')),v=el.textContent.trim();
+    function done(){b.textContent='已複製';b.classList.add('ok');setTimeout(function(){b.textContent='複製這句';b.classList.remove('ok');},1600);}
+    function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，請長按複製';}
+    try{navigator.clipboard.writeText(v).then(done,fb);}catch(e){fb();}
+  });
+});
+</script>
+</body>
+</html>
