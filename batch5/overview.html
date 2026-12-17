@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>黎明 VibeCoding 工作坊｜第五梯次活動資訊</title>
+<title>黎明 VibeCoding 工作坊｜第五梯次報名</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f5ec;color:#123f36;font:16px/1.6 system-ui,sans-serif}
@@ -41,7 +41,7 @@ button:disabled{opacity:.6}
 #error:empty{display:none}
 @media(max-width:800px){main{display:block;max-width:560px;padding-top:22px}aside{margin-top:30px}header{padding:15px 0;font-size:14px}.hero{padding-top:24px}.hero p{font-size:15px}.info{gap:12px}strong{font-size:16px}h1{font-size:12vw}}
 </style>
-<header><div><span class="logo">&gt;_</span>黎明工作坊</div><a href="#signup">報名資訊 ↘</a></header>
+<header><div><span class="logo">&gt;_</span>黎明工作坊</div><a href="#signup">前往報名 ↘</a></header>
 <main>
 <section>
 <div class="hero">
@@ -62,4 +62,42 @@ button:disabled{opacity:.6}
 <div class="day"><b>DAY 01</b><div><strong>分組做出第一版</strong><p>練習把需求說給 AI 聽，和隊友一起做出能操作的作品。</p></div></div>
 <div class="day"><b>DAY 02</b><div><strong>打造自己的工作小工具</strong><p>挑一件重複的工作，做成工具，再請同學試用、一起改進。</p></div></div>
 </section>
-<aside id="signup"><h2>報名資訊</h2><p>本梯次開放外部學員參加，請預留兩天全程出席。</p><p>線上報名尚未開放，開放後請在此頁填寫報名表。</p></aside></main></html>
+<aside id="signup">
+<div id="entry"><div class="line"><h2>報名第五梯次</h2><b>● 開放報名</b></div>
+<small>一次報名兩天，每個信箱限報名一次。</small>
+<form method="post">
+<label>姓名<input name="name" required autocomplete="name" maxlength="60" placeholder="請填寫真實姓名" pattern=".*\S.*"></label>
+<label>電子郵件<input name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
+<label>部門或單位 <small>（選填）</small><input name="team" autocomplete="organization" maxlength="80" placeholder="例如：行銷部"></label>
+<label>想做什麼工具？ <small>（選填）</small><textarea rows="3" name="idea" maxlength="400" placeholder="例如：把每週的銷售清單整理成報表"></textarea></label>
+<label class="check"><input type="checkbox" name="consent" required>我同意主辦單位將以上資料用於本次報名、課程安排及聯繫。</label>
+<button>送出報名　→</button><p id="error" role="alert"></p>
+<noscript>請開啟 JavaScript 後再報名。</noscript>
+</form></div>
+<div id="done" hidden tabindex="-1"><h2>報名成功！</h2><p>報名編號：<b id="ref"></b></p>請保留此編號。12/28、12/29 每天 09:00–17:00，干城街辦公室見！</div>
+</aside>
+</main>
+<script>
+const endpoint=location.origin==='https://arnold-leyan.github.io'
+  ? 'https://agent-1.tail6d8223.ts.net:8443/api/register'
+  : './api/register';
+const form=document.querySelector('form'), btn=form.querySelector('button'),
+err=document.querySelector('#error');
+form.onsubmit=async event=>{
+  event.preventDefault();
+  if(btn.disabled)return;
+  btn.disabled=true; btn.textContent='送出中…'; err.textContent='';
+  try{
+    const data=Object.fromEntries(new FormData(form));
+    data.consent=form.elements.consent.checked;
+    const response=await fetch(endpoint,{redirect:'error',credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const result=await response.json();
+    if(response.status!==201||!result.ref){err.textContent=result.error||'送出失敗，請稍後再試。';return}
+    document.querySelector('#ref').textContent=result.ref;
+    form.reset(); document.querySelector('#entry').hidden=true;
+    const done=document.querySelector('#done'); done.hidden=false; done.focus();
+  }catch{err.textContent='無法確認報名結果，請檢查網路後再試。'}
+  finally{btn.disabled=false;btn.textContent='送出報名　→'}
+};
+</script>
+</html>
