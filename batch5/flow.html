@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="黎明 VibeCoding 工作坊第五梯次兩日現場流程表">
+<style>
+:root{color-scheme:light dark}
+body{margin:0}
+[hidden]{display:none!important}
+.decknav{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;margin:0 0 12px}
+.decknav span{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--ink-3)}
+.decknav a{color:var(--accent);font-weight:700}
+.blk .b code{font-family:var(--mono);font-size:.9em}
+</style>
+<title>黎明兩日流程表 · 第五梯次</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#131A26; --ink-2:#394454; --ink-3:#6A7688;
+  --ground:#F3F6FA; --surface:#FFFFFF; --surface-2:#E7EDF5;
+  --line:#D2DBE6; --line-strong:#AEBBCB;
+  --accent:#2F4A9C; --accent-soft:#E2E9F8;
+  --warn:#8C5A0B; --warn-soft:#F9EDD5;
+  --good:#0E5B4E; --good-soft:#D6EAE5;
+  --risk:#932F1A; --risk-soft:#F8DFD9;
+  --bar-bg:#131A26; --bar-fg:#F3F6FA;
+  --serif:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --sans:"Noto Sans TC",-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --rail:118px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#E8EDF4; --ink-2:#B0BCCB; --ink-3:#7D8B9D;
+    --ground:#0D131C; --surface:#151D28; --surface-2:#1F2937;
+    --line:#293544; --line-strong:#3B4A5C;
+    --accent:#95ACEC; --accent-soft:#1B2740;
+    --warn:#E3B664; --warn-soft:#302610;
+    --good:#6BC8B4; --good-soft:#0D2924;
+    --risk:#E48D75; --risk-soft:#311610;
+    --bar-bg:#1F2937; --bar-fg:#E8EDF4;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E8EDF4; --ink-2:#B0BCCB; --ink-3:#7D8B9D;
+  --ground:#0D131C; --surface:#151D28; --surface-2:#1F2937;
+  --line:#293544; --line-strong:#3B4A5C;
+  --accent:#95ACEC; --accent-soft:#1B2740;
+  --warn:#E3B664; --warn-soft:#302610;
+  --good:#6BC8B4; --good-soft:#0D2924;
+  --risk:#E48D75; --risk-soft:#311610;
+  --bar-bg:#1F2937; --bar-fg:#E8EDF4;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3,h4{font-family:var(--serif);margin:0;text-wrap:balance}
+p{margin:0}
+
+/* masthead */
+.mast{padding:34px 0 20px}
+.kick{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.mast h1{font-size:clamp(27px,4.6vw,40px);font-weight:900;line-height:1.14;letter-spacing:-.01em}
+.strip{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border:1px solid var(--line);
+  background:var(--line)}
+.strip div{background:var(--surface);padding:9px 14px;flex:1 1 148px;min-width:0}
+.strip dt{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3)}
+.strip dd{margin:2px 0 0;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:var(--ground);
+  padding:10px 0 9px;margin-bottom:4px;border-bottom:1px solid var(--line);
+  display:flex;gap:7px;flex-wrap:wrap}
+.tabs button{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;
+  padding:7px 16px;border:1px solid var(--line-strong);background:var(--surface);
+  color:var(--ink-2);cursor:pointer;border-radius:2px}
+.tabs button:hover{border-color:var(--accent);color:var(--accent)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--ground);
+  border-color:var(--ink)}
+:root[data-theme="dark"] .tabs button[aria-pressed="true"],
+.tabs button[aria-pressed="true"]{background:var(--bar-bg);color:var(--bar-fg);border-color:var(--bar-bg)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* daybar */
+.daybar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  background:var(--bar-bg);color:var(--bar-fg);padding:13px 18px;margin-top:22px}
+.daybar .dnum{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.16em;opacity:.72}
+.daybar .dttl{font-family:var(--serif);font-size:19px;font-weight:700}
+.daybar .dmeta{margin-left:auto;font-family:var(--mono);font-size:11.5px;opacity:.72;
+  max-width:56ch;line-height:1.5}
+
+/* run rows */
+.run{border-top:2px solid var(--ink)}
+.blk{display:grid;grid-template-columns:var(--rail) 1fr;gap:0 22px;
+  border-bottom:1px solid var(--line);padding:16px 0 16px 2px;position:relative}
+.blk:hover{background:var(--surface)}
+.blk .t{border-right:1px solid var(--line);padding-right:16px;text-align:right}
+.blk .t .hm{display:block;font-family:var(--mono);font-size:21px;font-weight:700;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.blk .t .dur{display:block;font-family:var(--mono);font-size:11.5px;font-weight:500;
+  color:var(--ink-3);margin-top:3px;font-variant-numeric:tabular-nums}
+.blk .b h4{font-size:17px;font-weight:700;font-family:var(--sans);margin-bottom:6px;
+  line-height:1.4}
+.blk .b .d{font-size:14px;color:var(--ink-2)}
+.blk .b ul{font-size:14px;color:var(--ink-2);margin:5px 0 0;padding-left:1.25em}
+.blk .b ol{font-size:14px;color:var(--ink-2);margin:6px 0 0;padding-left:1.55em}
+.blk .b ol li{margin:5px 0}
+.blk .b ol li::marker{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.blk .b li{margin:3px 0}
+.blk .b li::marker{color:var(--ink-3)}
+.blk .b strong{font-weight:700;color:var(--ink)}
+
+/* tables inside blocks */
+.blk .b .tw{overflow-x:auto;border:1px solid var(--line);background:var(--surface);margin-top:8px}
+.blk .b table{border-collapse:collapse;width:100%;font-size:13px;min-width:400px}
+.blk .b th{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;text-align:left;color:var(--ink-3);padding:7px 10px;
+  border-bottom:1px solid var(--line-strong);white-space:nowrap;background:var(--surface-2)}
+.blk .b td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.blk .b tbody tr:last-child td{border-bottom:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{font-family:var(--mono);font-size:11px;padding:2px 8px;
+  border:1px solid var(--line-strong);color:var(--ink-2);background:var(--surface)}
+.meta span.out{border-color:var(--good);color:var(--good);background:var(--good-soft);font-weight:500}
+.meta span.own{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.blk.brk{padding:8px 0 8px 2px;background:var(--surface-2)}
+.blk.brk .t .hm{font-size:14px;font-weight:500;color:var(--ink-3)}
+.blk.brk .t .dur{display:none}
+.blk.brk .b h4{font-family:var(--mono);font-size:12.5px;font-weight:500;
+  letter-spacing:.05em;color:var(--ink-3);margin:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;vertical-align:2px}
+.tag.w{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
+.tag.g{background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+.tag.r{background:var(--risk-soft);color:var(--risk);border:1px solid var(--risk)}
+.tag.a{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:16px}
+.rules div{background:var(--surface);padding:12px 15px;font-size:13.5px;color:var(--ink-2)}
+.rules b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+
+footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media (max-width:620px){
+  :root{--rail:74px}
+  .blk{gap:0 13px}
+  .blk .t{padding-right:10px}
+  .blk .t .hm{font-size:16px}
+  .daybar .dmeta{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .tabs{display:none}
+  .day{display:block!important}
+  .day[hidden]{display:block!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .blk{break-inside:avoid;page-break-inside:avoid}
+  table{break-inside:avoid;page-break-inside:avoid}
+  .daybar{break-before:page;page-break-before:always;background:#000;color:#fff;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .day:first-of-type .daybar{break-before:auto;page-break-before:auto}
+  .mast{padding-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kick">當日流程 · 現場用</div>
+  <h1>黎明兩日流程表 · 第五梯次</h1>
+  <dl class="strip">
+    <div><dt>日期</dt><dd>12/28（一）–12/29（二）</dd></div>
+    <div><dt>時間</dt><dd>D1 09:00–18:00 · D2 09:00–18:00</dd></div>
+    <div><dt>地點</dt><dd>辦公室一樓</dd></div>
+    <div><dt>人數</dt><dd>7 人 · 3 組（3／2／2） · 顧問部、工程部、客服部、系統部</dd></div>
+    <div><dt>主工具</dt><dd>手機 · 龍蝦（Telegram）</dd></div>
+    <div><dt>佈場完成</dt><dd>D1 08:30 · D2 08:45</dd></div>
+  </dl>
+  <p class="d" style="margin-top:12px;font-size:13.5px;color:var(--ink-2)">標記：<span class="tag g">新增</span> 第五梯次起新加的段落　<span class="tag w">調整</span> 跟第二梯次比改過時間或內容</p>
+</header>
+<nav class="decknav" aria-label="教材"><span>教材</span><a href="day1/">Day 1 簡報</a><a href="day2/">Day 2 簡報</a><a href="https://youtu.be/CoNYlr3SpVY">建 Telegram Bot 教學影片</a><a href="../batch4/skills.html">SKILL 安裝頁</a><a href="../batch4/github.html">GitHub 介紹</a><a href="../batch4/tailscale.html">Tailscale 串接教學</a></nav>
+
+
+<div class="tabs">
+  <button type="button" data-day="1" aria-pressed="true">DAY 1 · 12/28</button>
+  <button type="button" data-day="2" aria-pressed="false">DAY 2 · 12/29</button>
+  <button type="button" data-day="all" aria-pressed="false">兩天都看</button>
+</div>
+
+<section class="day" data-day="1">
+<div class="daybar">
+    <span class="dnum">DAY 1</span>
+    <span class="dttl">12/28（一）· 學會怎麼做＋團隊專案</span>
+    <span class="dmeta">上午 龍蝦點名 → AI Agent → 基本指令＋模型 → SKILL → 排程 → 分組 · 中午 外拍＋午餐 · 下午 團隊製作 → 發表 → 工作流拆解＋龍蝦訪談</span>
+  </div>
+
+  <div class="run">
+    <div class="blk"><div class="t"><span class="hm">08:40</span><span class="dur">20 min</span></div>
+      <div class="b"><h4>報到 <span class="tag w">調整</span></h4>
+        <ul>
+          <li>自由入座。報到桌放 TG 群組的 QR code，先到的人先掃。</li>
+          <li><strong>椅子先排好、桌上不放筆電</strong> <span class="tag g">新增</span>：一開始只要手機。筆電一打開就進入工作狀態，等 ④ 動手時再開</li>
+          <li>報到桌拿一份<strong>前一天盤點好的名單</strong>：誰還沒交 Bot token。只有名單上的人在報到時段當場補，其他人不用排隊。<strong>GitHub 留到 Day 2 下午才用</strong>，Day 1 不登入。</li>
+        </ul>
+        <div class="meta"><span class="own">主講</span><span class="out">缺 token 的人補完</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">09:00</span><span class="dur">15 min</span></div>
+      <div class="b"><h4>① 工作新想像 · 加入 TG 群組 <span class="tag w">調整</span></h4>
+        <ul>
+          <li>播放 Gary Chen 影片 5:04–6:35，留 30 秒寫下困擾、理想情境與檢查方法。請一人分享後再掃碼，<strong>全員進群組</strong>才往下走——之後交件、發連結都在這個群組</li>
+          <li>兩天帶走什麼、獎品（第一名 AI 服務帳號＋每人一支 24hr AI 工作助理）</li>
+          <li><strong>評分規則一次講清楚</strong>：<strong>Day 2 的個人作品會被評分</strong>：<strong>評審評分佔 50%、全體學員評分佔 50%</strong>，兩邊都看兩項：
+            <ul>
+              <li><strong>可用性</strong>：真的能跑、別人照文件也能用——「你明天就想拿去用嗎？」第一天就先講，讓大家選題時就有方向</li>
+              <li><strong>AI 使用程度</strong>：AI 用在開發和驗證也算；為了資安刻意不讓系統呼叫外部 AI，不扣分</li>
+            </ul></li>
+        </ul>
+        <div class="meta"><span class="own">主講</span><span class="out">7 人在群組</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">09:15</span><span class="dur">20 min</span></div>
+      <div class="b"><h4>② 龍蝦點名 <span class="tag w">調整</span></h4>
+        <p class="d">Bot 已經在課前建好、token 也私訊交給主講了，現場不用重教。從第二梯次的 45 分鐘縮成 20 分鐘。</p>
+        <ol>
+          <li>主講確認 11 隻龍蝦都接上主機</li>
+          <li>每人傳第一句話給自己的龍蝦，<strong>有回就舉手</strong></li>
+          <li>沒回的人：主講看是 token 錯還是 Bot 沒建好，當場在 @BotFather 重拿</li>
+        </ol>
+        <ul>
+          <li><strong>09:30 收斂</strong>：還沒好的人先跟隊友共用，主講在主機處理，不要卡在原地</li>
+        </ul>
+        <div class="meta"><span class="own">主講</span><span class="out">11 隻龍蝦會回話</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">09:35</span><span class="dur">20 min</span></div>
+      <div class="b"><h4>③ AI Agent 基礎知識</h4>
+        <ul>
+          <li>聊天 AI 和 Agent 差在哪：Agent 會自己拆步驟、動手做、做完回報</li>
+          <li><strong>Agent 也分兩種</strong> <span class="tag g">新增</span>：personal agent（住在聊天軟體、24 小時開著、越用越懂你：OpenClaw 龍蝦、Hermes、Claude Duet、ChatGPT Dots）vs working agent（開在電腦專案資料夾、一次做一件大工作：Claude Code、Codex）；personal agent 又分雲端（Claude Duet、ChatGPT Dots、Meta Muse、Gemini Spark：廠商架好、登入就用、資料在廠商那邊）和本地端（OpenClaw、Hermes：裝在自己主機，我們的龍蝦就是，資料留在主機但想事情仍會問雲端模型商）</li>
+          <li>怎麼跟 Agent 講話（依 2026 年 Anthropic、OpenAI 官方指南整理成三個習慣）：像交代新同事講清楚要什麼、為什麼、怎樣算做完並請它自己檢查；會收不回來的事先叫它問你、看完再回饋「它做了 X，我要的是 Y」；一定自己驗 <span class="tag w">調整</span></li>
+          <li><strong>資安三條</strong>：金鑰不給陌生人、隱私資料改代號再送（會經過 Telegram 和模型商）、錢和正式帳號自己來（付款自己按、只連測試帳號）。Day 2 交件檢查表的「客戶資料、金鑰、測試帳號」就是這三條 <span class="tag w">調整</span></li>
+          <li><strong>這次特別注意</strong> <span class="tag w">調整</span>：大家想做的事會碰到診所進度、客服值班和排班資料，還有自己的錄音、飲食和健康紀錄（錄音裡也可能有別人講的話）——<strong>真實資料絕對不能貼給龍蝦</strong>。要練習就用假資料</li>
+        </ul>
+        <div class="meta"><span class="own">主講</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">09:55</span></div>
+      <div class="b"><h4>休息 10 min</h4></div></div>
+
+    <div class="blk"><div class="t"><span class="hm">10:05</span><span class="dur">30 min</span></div>
+      <div class="b"><h4>④ 龍蝦基本指令＋模型差異 <span class="tag g">新增</span></h4>
+        <p class="d">在 Telegram 打「/」會跳出指令清單，點一下就好，不用背。先學這幾個，下午做專案、明天衝刺都用得到。簡報分兩頁：每天用的 /new、/stop、/btw、/status，和進階的 /model、/think、/compact、/skill。排程的 /loop、重新啟動、匯出是管理者指令，學員不用學；課前在主講的龍蝦把每個指令打一次，確認這一版的行為。</p>
+        <div class="tw"><table>
+          <thead><tr><th>什麼時候用</th><th>指令</th><th>做什麼</th></tr></thead>
+          <tbody>
+            <tr><td>換一件事做、越聊越亂</td><td><strong>/new</strong></td><td>開新對話，前面聊的不會混進來；裝了新 SKILL 也要 /new 才認得</td></tr>
+            <tr><td>想知道有哪些模型</td><td><strong>/models</strong></td><td>列出可以選的模型；換模型用 /model 加名字，只影響這個對話</td></tr>
+            <tr><td>它正在做事，想順便問一句</td><td><strong>/btw</strong></td><td>插一個旁邊的問題，不打斷它手上的工作，也不會記進對話</td></tr>
+            <tr><td>跑太久、跑錯方向</td><td><strong>/stop</strong></td><td>先停下來，再重新講一次</td></tr>
+            <tr><td>它現在怎麼樣</td><td><strong>/status</strong></td><td>看在用哪個模型、用了多少</td></tr>
+            <tr><td>難的事，讓它想久一點</td><td><strong>/think</strong></td><td>選思考等級，越高越仔細也越慢 <span class="tag g">新增</span></td></tr>
+            <tr><td>聊很久，它開始忘前面</td><td><strong>/compact</strong></td><td>把前面的對話濃縮成重點接著做；要換題目還是用 /new <span class="tag g">新增</span></td></tr>
+            <tr><td>直接叫出一張 SKILL</td><td><strong>/skill</strong></td><td>/skill 加名字，照那張卡做 <span class="tag g">新增</span></td></tr>
+            <tr><td>忘了指令</td><td><strong>/help</strong>、<strong>/commands</strong></td><td>看說明、看全部指令 <span class="tag g">新增</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="d" style="margin-top:10px"><strong>模型差異（5 min）</strong> <span class="tag w">調整</span>：不排「哪家比較好」，只講一件客觀的事。</p>
+        <ul>
+          <li><strong>你付錢給哪一家，跟你用的是哪個模型，是兩回事</strong>：同一家有好幾個等級，差很多。先打 /status 看自己現在用的是哪一個</li>
+        </ul>
+        <div class="tw"><table>
+          <thead><tr><th>付錢給</th><th>高：最強（難的事）</th><th>中：日常</th><th>低：最快最省（排程、簡單重複）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>OpenAI</strong>（ChatGPT）</td><td>GPT-6.3 Astra</td><td>GPT-6.2 Sol</td><td>GPT-6 Luna</td></tr>
+            <tr><td><strong>Anthropic</strong>（Claude）</td><td>Fable 5.2、Opus 5.5</td><td>Sonnet 5.5</td><td>Haiku 5.5</td></tr>
+            <tr><td><strong>Google</strong>（Gemini）</td><td>Gemini 4 Carbon</td><td>Gemini 4 Neon</td><td>Gemini 4 Hydrogen</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>播一支短片：<a href="https://www.youtube.com/shorts/yyfIQ93bOZo" target="_blank" rel="noopener">GPT-6.2 成績單｜Astra 會做 3D、會抓錯，為什麼寫作被嫌？</a>（YouTube Shorts），看同一家高、中兩級怎麼選</li>
+          <li>模型名稱以課前在主機打 <strong>/models</strong> 看到的為準（2026/12 查的，各家常常改名）</li>
+          <li>為什麼選 OpenClaw，再認識另一個本地端的 personal agent：<strong>Hermes</strong>（只介紹，不安裝），附「和 Hermes 比，為什麼選龍蝦」對照表</li>
+        </ul>
+        <ol>
+          <li>主講示範指令一輪（8 min）</li>
+          <li>每人照順序打一次：/status → /models → /new → 叫它做一件事，跑到一半 /btw 問一句 → 再 /stop</li>
+        </ol>
+        <div class="meta"><span class="own">主講示範 → 同組互相確認</span><span class="out">每人每個指令都打過</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">10:35</span><span class="dur">35 min</span></div>
+      <div class="b"><h4>⑤ SKILL：直接裝好四張必備卡 <span class="tag w">調整</span></h4>
+        <p class="d">第二梯次讓大家自己去 ClawHub 找，效果不好。這次<strong>觀念講 5 分鐘，其他時間直接裝、直接跑</strong>：大家原本覺得很難的簡報、生圖、影片，15 分鐘就做得出來。</p>
+        <ol>
+          <li><strong>觀念（5 min）</strong>：SKILL 是一張寫好的工作卡，講過一次的做法存起來，下次一句話再跑</li>
+          <li><strong>體驗差別</strong>：裝卡前先跟龍蝦說「請你自我介紹」（每個人格式不一樣），裝卡後傳 /new 再說一次（格式固定），比較兩次</li>
+          <li><strong>裝卡（5 min）</strong>：掃投影片上的 QR，或開群組置頂的網址（<a href="../batch4/skills.html">SKILL 安裝頁</a>），複製「一次裝好」那則訊息貼給龍蝦；裝不起來就一張一張貼。裝好傳 /new</li>
+          <li><strong>命題（20 min）</strong>：每人做出三樣東西
+            <div class="tw"><table>
+              <thead><tr><th>SKILL</th><th>做什麼</th><th>命題</th></tr></thead>
+              <tbody>
+                <tr><td>簡報卡</td><td>華麗的網頁簡報：大字、換頁有動畫</td><td>介紹你的部門，5 頁</td></tr>
+                <tr><td>生圖卡</td><td>先整理成六欄提示詞再畫</td><td>你部門的歡迎海報，直式</td></tr>
+                <tr><td>影片卡</td><td>腳本、分鏡、每個鏡頭的 AI 影片提示詞</td><td>15 秒介紹黎明辦公室附近景點，直式</td></tr>
+                <tr><td>小遊戲卡</td><td>什麼類型都可以；先一題一題問清楚，問完才做成手機能玩的網頁</td><td>做得快的人：你部門的 5 題問答遊戲（下午 ⑨、明天早上也會用）</td></tr>
+              </tbody>
+            </table></div></li>
+          <li><strong>收斂（5 min）</strong>：每組挑一個最好的放大螢幕；「自己去 ClawHub 找」「叫龍蝦學起來」留到回家再試（安裝頁和簡報裡都有）</li>
+        </ol>
+        <ul>
+          <li><strong>課前必做</strong>：在主機上用一隻測試龍蝦把四張卡實際裝過、跑過一次；確認主機有沒有生圖工具（沒有的話，生圖卡會改用程式碼畫或給提示詞）</li>
+        </ul>
+        <div class="meta"><span class="own">主講示範 → 同組互相確認</span><span class="out">每人一份簡報＋一張圖＋一份影片腳本</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">11:10</span><span class="dur">15 min</span></div>
+      <div class="b"><h4>⑥ 排程：讓龍蝦固定時間自己做事 <span class="tag g">新增</span></h4>
+        <p class="d">SKILL 是「一句話再跑一次」，排程是「時間到了自己跑」。兩個合起來，就是明天要做的<strong>每天自動跑的工作流</strong>。第一天就先練起來。</p>
+        <ul>
+          <li>怎麼設：直接用講的——「每天早上 9 點，用剛剛那個 SKILL 整理＿＿，傳給我」</li>
+          <li>設好之後問它「我現在有哪些排程」確認；不要了就說「取消＿＿那個排程」</li>
+          <li>時間要講清楚：<strong>每天／每週幾／每月幾號、幾點</strong>，講不清楚它會猜</li>
+          <li>不要設太頻繁（例如每分鐘），每跑一次都會用到額度</li>
+        </ul>
+        <ol>
+          <li>主講示範一個（3 min）：例如「每天下午 5 點提醒我寫今天的工作日誌」</li>
+          <li>每人設一個<strong>2 分鐘後</strong>就會跑的排程，等它真的傳訊息來</li>
+          <li>跑到了就問「我有哪些排程」，再把它取消</li>
+        </ol>
+        <div class="meta"><span class="own">主講示範 → 同組互相確認</span><span class="out">每人收到 1 則排程訊息</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">11:25</span><span class="dur">15 min</span></div>
+      <div class="b"><h4>⑦ 分組 <span class="tag w">調整</span></h4>
+        <p class="d">依報名表的小測驗事先分好（創意／實作／查核角色互補、跨部門），現場公布、換座位。7 人分 <strong>3 組：3／2／2</strong>，2 人的兩組由主講多照顧一點，網頁負責人兼做遊戲。同組隊友就是彼此的「助教」：卡住先問隊友。各組決定誰做<strong>影片、網頁、遊戲</strong>。迪士尼策略（夢想家／實踐家／評論家）這次<strong>不刻意帶</strong>，留到之後的專案課程。</p>
+        <div class="meta"><span class="own">主講</span><span class="out">3 組＋分工</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">11:40</span><span class="dur">85 min</span></div>
+      <div class="b"><h4>⑧ 抽景點＋外拍＋午餐</h4>
+        <p class="d">各組抽一個辦公室周邊景點，出發闖關（十關，每關傳一張照片，不用錄影片），在附近吃午餐。素材當場傳給龍蝦。<span class="tag w">調整</span><strong>13:05 回座。</strong></p>
+        <div class="meta"><span class="own">各組自主</span><span class="out">各組素材</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">13:05</span><span class="dur">115 min</span></div>
+      <div class="b"><h4>⑨ 團隊製作：一個景點、三種成品 <span class="tag w">調整</span></h4>
+        <p class="d">第二梯次的挑戰卡沒用到，這次拿掉；多出的時間一部分給這裡把成品做完整，一部分給 ⑫ 想工作流。</p>
+        <ul>
+          <li>13:05 主講 5 分鐘示範：一句話 → 影片／網頁／小遊戲各一個</li>
+          <li>13:10 各自做自己負責的媒材。影片用 AI 生成，失敗就改手機拍＋剪輯</li>
+          <li>14:20 巡場：三件都有第一版了嗎？沒有的組當場縮小範圍</li>
+          <li>14:20–15:00 網頁負責人把影片和遊戲放進網頁，<strong>壓縮成一個檔案傳到交件群組，一個網頁看完整組成果</strong>（今天不放上 GitHub，Day 2 下午再教）</li>
+        </ul>
+        <div class="meta"><span class="own">主講巡場</span><span class="out">各組一個網頁檔</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">15:00</span></div>
+      <div class="b"><h4>休息 10 min</h4></div></div>
+
+    <div class="blk"><div class="t"><span class="hm">15:10</span><span class="dur">35 min</span></div>
+      <div class="b"><h4>⑩ 各組發表＋投票</h4>
+        <p class="d">每組 6 分鐘：打開成品網頁、組員各講 1 分鐘「我怎麼跟 AI 對話」、<strong>一件最驚喜的事</strong> <span class="tag w">調整</span>（前兩梯次幾乎沒人卡住，AI 都幫忙解掉了，所以不再問「最卡的事」，改問「它做到什麼讓你意外」）。3 組發完立刻手機投票（不投自己組）。</p>
+        <div class="meta"><span class="own">主講＋場控計時</span><span class="out">Day 1 得票</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">15:45</span></div>
+      <div class="b"><h4>休息 10 min</h4></div></div>
+
+    <div class="blk"><div class="t"><span class="hm">15:55</span><span class="dur">25 min</span></div>
+      <div class="b"><h4>⑪ 示範工作流程拆解 <span class="tag w">調整</span></h4>
+        <p class="d">先講清楚最重要的一件事：<strong>這個工作流要達到什麼、要解決什麼</strong>——很多人卡在這裡，不是卡在 AI。再拆成五格：<strong>觸發 → 取得資料 → AI 處理 → 產出 → 交給誰</strong>。不是叫 AI 做完整件事，是讓它做中間最花時間的那一格。</p>
+        <ul>
+          <li><strong>示範飲食紀錄</strong>：這梯次最多人寫到吃的題目（吃飯選擇、用照片估熱量、飲食控制，共 3 人）。示範「把三餐照片丟給龍蝦 → 估每餐吃了什麼、幾大卡，加總成今天的飲食紀錄」，再設成每天晚上 8 點自動整理。課前準備三張自己拍的餐點照片；熱量是估的，不是醫療建議</li>
+          <li><strong>再舉一兩個前兩梯次同事的例子</strong> <span class="tag g">新增</span>：講他的「目的 → 想改變 → 做到了什麼」，讓大家看到身邊的人做得到（舉例前先問過本人）</li>
+          <li>示範裡的「觸發」<strong>一定用排程</strong>（每天幾點自動跑），不要用手動</li>
+          <li>最後 2 分鐘預告明天的<strong>交件檢查表</strong>（見 Day 2），讓大家知道終點長什麼樣</li>
+        </ul>
+        <div class="meta"><span class="own">主講</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">16:20</span><span class="dur">80 min</span></div>
+      <div class="b"><h4>⑫ 讓龍蝦訪談你的工作流＋每人 3 分鐘 <span class="tag w">調整</span></h4>
+        <p class="d">上次一人 10 分鐘、主講聽每個人說，11 人太久。這次把五格做成「工作流訪談」SKILL：<strong>龍蝦一題一題問你，整理成一張工作流卡</strong>，再照卡片講，一人 3 分鐘＋回應 2 分鐘。</p>
+        <ol>
+          <li><strong>16:20 裝 SKILL（5 min）</strong>：安裝頁的「工作流訪談」貼給龍蝦，傳 /new，再說「工作流訪談：我想整理＿＿這件事」</li>
+          <li><strong>16:25 龍蝦訪談（15 min）</strong>：它會依序問——這件事多久做一次、幾分鐘；<strong>目的</strong>（為了誰、讓他得到什麼）；<strong>想改變</strong>什麼；<strong>想達到</strong>什麼效果；資料從哪來、交給誰。最後拆成五格、圈出交給 AI 的一格、縮到明天做得完，輸出工作流卡</li>
+          <li><strong>16:40 每人 3 分鐘＋回應 2 分鐘（55 min）</strong>：照工作流卡講，主講和全場回應，當場把關題目。標準只有一條：<strong>明天上午能讓「AI 處理」那一格跑通、兩份樣本都對</strong>。做不到的當場縮小（例：「整套派工系統」→「把 LINE 報修訊息整理成派工單」）</li>
+          <li><strong>17:35 收卡（5 min）</strong>：工作流卡轉傳到交件群組。卡上「誰也用得到」那一行，明天下午連連看會用到</li>
+        </ol>
+        <ul>
+          <li><strong>想不到題目的人，對照「大家的煩事」挑一類</strong>（整理自這梯次報名表，大多不用做網站，兩小時內比較容易跑通；生活題目也可以，一樣要能排程跑）：
+            <div class="tw"><table>
+              <thead><tr><th>類型</th><th>報名表裡的煩事</th><th>可以交給 AI 的那一格</th></tr></thead>
+              <tbody>
+                <tr><td>吃什麼、熱量、運動（3 人）</td><td>解決吃飯選擇、用照片估算餐點熱量、運動規劃和飲食控制</td><td>從口袋名單挑一家；看照片估這餐熱量；每週排出運動和飲食計畫</td></tr>
+                <tr><td>整理資料、剪影片、自用工具（2 人）</td><td>整理資料、剪影片、建立製作自用工具的流程</td><td>把原始資料整理成固定格式的表；寫影片腳本和分鏡；把重複的步驟做成 SKILL</td></tr>
+                <tr><td>進度彙整、報表（1 人）</td><td>彙整診所進度，一鍵產生甘特圖</td><td>把各方回報整理成進度表，再畫成甘特圖</td></tr>
+                <tr><td>值班、排班（1 人）</td><td>值班客服、維護系統資料統整、排班</td><td>先排出班表草稿、標出衝突，人只調有問題的那幾格</td></tr>
+                <tr><td>錄音變助理（1 人）</td><td>把隨身錄音設備變成生活與工作助理</td><td>錄音轉文字後整理成重點和待辦，排程每天傳給自己</td></tr>
+              </tbody>
+            </table></div></li>
+          <li>煩事寫得比較大或比較模糊的（例如「建立製作自用工具的工作流程」「把隨身錄音變成生活與工作助理」），訪談時主講先過去陪他縮小成一格</li>
+          <li>這梯次報名表沒有寫花多少時間，訪談時讓龍蝦問清楚「原本幾分鐘」，明天再實測</li>
+          <li>今晚功課：準備兩份樣本（客戶名、員工名改代號）</li>
+        </ul>
+        <div class="meta"><span class="own">主講把關＋全場回應</span><span class="out">11 張工作流卡＋題目定案</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">17:40</span><span class="dur">20 min</span></div>
+      <div class="b"><h4>收尾</h4>
+        <p class="d">公布 Day 1 得票第一的組。提醒明天 <strong>09:00 開始</strong>。今晚功課：<strong>準備兩份樣本，拿著工作流卡自己試著讓龍蝦把 AI 那一格做出來</strong>（做不完也沒關係），明天下午發表。</p>
+        <div class="meta"><span class="own">主講</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">18:00</span></div>
+      <div class="b"><h4>Day 1 結束</h4></div></div>
+  </div>
+</section>
+
+<section class="day" data-day="2" hidden>
+<div class="daybar">
+    <span class="dnum">DAY 2</span>
+    <span class="dttl">12/29（二）· 個人專案：一個屬於你自己的工作流優化</span>
+    <span class="dmeta">上午 前端後端資料庫（區網／網際網路・GitHub・Tailscale＋自己的小遊戲＋排行榜）→ 衝刺 → 規格化交件 · 午餐 · 下午 發表＋評分 → 連連看 → 進階三題（成本、分工、接 Google）→ 頒獎 → 共學 · 17:50 合照</span>
+  </div>
+
+  <div class="run">
+    <div class="blk"><div class="t"><span class="hm">09:00</span><span class="dur">55 min</span></div>
+      <div class="b"><h4>前端、後端、資料庫：從你自己的小遊戲講起 <span class="tag w">調整</span></h4>
+        <p class="d">第二梯次學員回饋想多聽系統的前端、後端。這次不只是問答：<strong>每個人先做一個自己的小遊戲</strong>，再問「想給朋友玩、想要排行榜，要怎麼做？」——自然就講到後端和資料庫。整個工作坊的主軸不變：<strong>每一段硬的內容，手上都要有一個自己做出來的東西</strong>。</p>
+        <ol>
+          <li><strong>先看「兩天怎麼走」</strong> <span class="tag g">新增</span>：昨天開場那張，打勾到第三格（昨天分組 ✓、昨晚試做 ✓、現在：你自己的工作流）。點出昨天學的四樣今天都會再用：小遊戲卡、排程、黎明三條、工作流卡</li>
+          <li><strong>第一段 · 前後端介紹（9 min）</strong> <span class="tag g">新增</span>：① 餐廳比喻：前端＝外場和菜單，客人看得到；後端＝廚房，真正做事的地方；資料庫＝倉庫；API＝點菜單，把外場的需求送進廚房。② 日常例子：網購、請假系統、外送 App，各拆成前端／後端／資料庫。③ 按下送出走一趟：請假單的請求 → API → 後端檢查、寫進資料庫 → 回應。④ 放哪裡問三個問題：看得到→前端；要檢查、計算、保密、排程→後端；要記住、大家看同一份→資料庫</li>
+          <li><strong>第一段 · 龍蝦的前端、後端、資料庫＋資安（5 min）</strong>：前端＝Telegram，後端＝主機上的 OpenClaw（再去叫 AI 模型），資料庫＝主機上的資料夾（對話紀錄、SKILL、記憶、排程）。所以傳 /new 只是開新對話，SKILL 和記憶還在。再講一次「前端的東西誰都看得到」：金鑰、密碼、客戶資料、員工個資一律不放前端、不貼給龍蝦。訊息怎麼從 Telegram 跑到模型商再回來，Day 1 ③ 已經講過，這裡不重講</li>
+          <li><strong>第二段 · 網路三件事（15 min）</strong>（和前後端分開講） <span class="tag g">新增</span>：① <strong>區域網路 vs 網際網路</strong>：用電話比喻，localhost＝只有這台電腦、區域網路＝公司內線（同一個 Wi-Fi）、網際網路＝外線（知道網址都打得開），所以電腦上做的網頁手機一出公司就打不開。② <strong>做好的網頁要給誰看</strong>：給所有人看放 GitHub；只給自己人用 Tailscale。③ <strong>GitHub</strong>：有網址、有版本、能一起改；放上去＝公開（<a href="../batch4/github.html">GitHub 介紹頁</a>）。④ <strong>Tailscale</strong>：手機電腦登同一個帳號，像在同一個區網，外人進不來；今天只介紹不安裝（<a href="../batch4/tailscale.html">串接教學</a>）。⑤ <strong>Tailscale 原理</strong>：像幫自己的裝置拉一條私人內線——登入＝領卡（拿到 100 開頭的私人號碼）→ Tailscale 認人、牽線 → 兩台直接連（連不上才走中繼站）→ 全程加密</li>
+          <li><strong>第三段 · 動手：做你自己的小遊戲（13 min）</strong> <span class="tag g">新增</span>：先在大螢幕玩一局主講做的範例「龍蝦衝衝衝」（<a href="demo-game.html">打開範例</a>，只有前端，排行榜只存在自己的手機）。再跟龍蝦說「幫我做一個網頁小遊戲：＿＿＿（賽車、接水果、猜數字都可以），手機可以玩，做好放上 GitHub，給我網址」——學員的工作區已經連上自己的 GitHub，先從安裝頁裝「GitHub 小幫手」。手機打得開、玩得動就好——<strong>這就是前端</strong></li>
+          <li><strong>想給朋友玩、要排行榜？（9 min）</strong> <span class="tag g">新增</span>：再問龍蝦「我想讓同事一起玩、有一個排行榜，要多做什麼？畫出前端、後端、資料庫各放什麼」。重點：分數只存在自己手機＝只有前端；大家看得到同一張排行榜＝要有後端收分數、資料庫存分數。<strong>接著示範第三版</strong>：打開 <a href="../batch4/board-v3.html">大螢幕排行榜</a>，旁邊並排 Google 試算表「龍蝦衝衝衝 排行榜」，全班掃 QR code 一起玩、送出分數，排行榜和試算表同時多一筆——前端是 GitHub Pages、後端是 Google Apps Script（擋掉不合理的分數）、資料庫是試算表。示範前清空「分數」工作表第 2 列以後的資料。備案：主講電腦雙擊「現場網站／排行榜遊戲／開排行榜遊戲.bat」開第二版</li>
+          <li><strong>回頭看昨天的工作流（4 min）</strong>：問龍蝦「我的工作流哪一格是前端、哪一格是後端、資料存在哪、會經過哪些外部服務」，請它畫成一張簡單的圖。<strong>缺了哪一塊，等一下衝刺就補上</strong>；這張圖就是下午交件那張工作流圖片的底稿</li>
+        </ol>
+        <div class="meta"><span class="own">主講</span><span class="out">每人一個自己的小遊戲＋一張自己工作流的前後端圖</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">09:55</span><span class="dur">55 min</span></div>
+      <div class="b"><h4>衝刺 · 補上缺的那一塊，讓 AI 那一格跑對、排程跑一次 <span class="tag w">調整</span></h4>
+        <p class="d">大家昨晚已經自己試著做過一版：<strong>先拿出來跑一次，看還缺什麼</strong>。個人作品在上午做完、畫好工作流圖、做好影片，<strong>下午才發表</strong>。</p>
+        <ol>
+          <li><strong>先補洞</strong>：看剛剛那張前後端圖，昨天做的東西缺了哪一塊（資料存哪、誰看得到、要不要後端），請龍蝦補上</li>
+          <li><strong>AI 那一格跑對</strong>：準備一份樣本（客戶姓名改代號），跟龍蝦講結果和欄位，不要教它怎麼做；對得上了存成 SKILL，換第二份樣本再跑——<strong>兩份都對才算會跑</strong></li>
+          <li><strong>設排程、跑一次</strong>：設一個固定時間自動跑的排程，時間設在幾分鐘後，<strong>等它真的跑一次</strong>，截圖存證</li>
+          <li><strong>實測時間</strong>：用新做法實際跑一次、計時。原本幾分鐘用昨天工作流卡上的數字，現在幾分鐘用實測的</li>
+        </ol>
+        <ul>
+          <li>10:20 巡場：兩份樣本跑對了嗎？跑不動就把題目縮小</li>
+          <li>10:40 巡場：排程跑過一次了嗎？</li>
+          <li><strong>10:50 一定停手</strong></li>
+        </ul>
+        <div class="meta"><span class="own">主講巡場</span><span class="out">兩份樣本跑對＋排程試跑截圖＋實測分鐘數</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">10:50</span></div>
+      <div class="b"><h4>休息 10 min</h4></div></div>
+
+    <div class="blk"><div class="t"><span class="hm">11:00</span><span class="dur">60 min</span></div>
+      <div class="b"><h4>交件：工作流圖片＋2 分鐘介紹影片＋能展示的作品 <span class="tag w">調整</span></h4>
+        <p class="d">交件交三樣，不另外寫操作文件、專案卡。<strong>圖片讓人一眼看懂工作流，影片讓人 2 分鐘看懂，作品讓大家看到它真的會動。</strong>下午發表先播影片，再當場跑一次作品。</p>
+        <ol>
+          <li><strong>畫工作流圖（11:00–11:20）</strong>：請龍蝦畫一張直式圖片，內容有四樣：題目／五格（觸發 → 取得資料 → AI 處理 → 產出 → 交給誰）／原本幾分鐘 → 實測幾分鐘／資料走去哪。內容來自昨天的工作流卡、衝刺的實測數字、早上 ① 的前後端圖。給的是網頁檔就截圖。</li>
+          <li><strong>請 AI 做 2 分鐘介紹影片（11:20–11:50）</strong>：不用自己錄、自己剪。把工作流圖片和排程結果截圖傳給龍蝦，用昨天裝的影片卡直接做，分五段（解決什麼／原本怎麼做／現在怎麼跑／省幾分鐘和資料走去哪／誰也用得到），有旁白和字幕、2 分鐘內。素材裡不能有真名、金鑰。AI 做不出來或額度用完：先交工作流圖片，再找主講。</li>
+          <li><strong>交件（11:50–12:00）</strong>：工作流圖片、影片、作品（網址、檔案，或一句「怎麼叫它跑」）都傳到「黎明交件」群組，訊息寫名字和題目。上台前自己先跑一次作品，確定會動；影片來不及的午餐時補傳。</li>
+        </ol>
+        <ul>
+          <li>評審在發表前先看交件群組裡的工作流圖片</li>
+        </ul>
+        <div class="meta"><span class="own">主講巡場</span><span class="out">每人一張工作流圖片＋一支 2 分鐘介紹影片＋能展示的作品</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">12:00</span></div>
+      <div class="b"><h4>午餐 60 min · 13:00 回座</h4></div></div>
+
+    <div class="blk"><div class="t"><span class="hm">13:00</span><span class="dur">55 min</span></div>
+      <div class="b"><h4>成果發表：先播 2 分鐘影片，再當場展示 1 分鐘 <span class="tag w">調整</span></h4>
+        <p class="d">7 人一輪（約 35 分鐘），每人 <strong>先播上午做好的 2 分鐘介紹影片，再當場跑一次作品（1 分鐘），台下回應 2 分鐘</strong>；影片＋展示共 3 分鐘，計時器硬切。影片要講到四件：<strong>原本怎麼做／現在怎麼做／省下幾分鐘（實測）／資料走去哪</strong>。展示時學員用自己的手機叫龍蝦跑一次，把結果轉傳到交件群組，主機投影的群組畫面就看得到；最後一句：<strong>「我做的這個，誰也用得到？我還需要誰？」</strong>。場控從交件群組點開影片，按「開始」同時播放。</p>
+        <ul>
+          <li>台下每人拿一張便利貼（或手機記事），聽到「我想跟他接起來」的人就記下名字</li>
+        </ul>
+        <div class="meta"><span class="own">主講＋場控計時</span><span class="out">7 份發表</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">13:55</span><span class="dur">5 min</span></div>
+      <div class="b"><h4>手機評分 <span class="tag a">評分關卡</span></h4>
+        <p class="d">發表一結束馬上評，趁記憶還新。學員用手機在評分網站互評，替每個人的作品打兩項分數：<strong>可用性</strong>、<strong>AI 使用程度</strong>，不評自己。<strong>評審另外評分，不上評分網站</strong>：主講在評分網站主講畫面按「評審分數」，一位評審一張表輸入兩項分數，網站自動合計（<strong>評審 50%、全體 50%</strong>），揭曉畫面直接用合計後的名次。判準一句話：可用性就是「你明天就想拿去用嗎？」</p>
+        <div class="meta"><span class="own">場控＋評審</span><span class="out">評審 50%＋全體 50% → 名次</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">14:00</span><span class="dur">90 min</span></div>
+      <div class="b"><h4>連連看：把你的工作流，接到別人身上 <span class="tag g">新增</span></h4>
+        <p class="d">大家一開始都是先搞定自己，所以做出來的東西大多只有自己能用。下午讓大家<strong>交換作品、把彼此的工作流接起來</strong>，順便學會怎麼把東西交給別人用。</p>
+        <ol>
+          <li><strong>14:00 自己找夥伴（10 min）</strong>：看剛剛發表時記下的名字，自己去找——<strong>我需要誰、誰能幫我、我想偷學誰</strong>。2–3 人一組，同部門、不同部門都可以；主講只幫落單的人牽線</li>
+          <li><strong>14:10 教三件事（20 min）</strong>：
+            <ul>
+              <li><strong>GitHub 名詞補講</strong>：早上小遊戲已經放上去過，這裡講 GitHub、repo、Pages 是什麼；還沒裝的人裝「GitHub 小幫手」（<a href="../batch4/skills.html">SKILL 安裝頁</a>），昨天的團隊網頁也能放上去變成網址</li>
+              <li><strong>把 SKILL 打包給別人</strong>：裝「分享 SKILL」（<a href="../batch4/skills.html">SKILL 安裝頁</a>），說「把我的＿＿ skill 做成可以分享的安裝訊息」，它會先清掉金鑰和真實姓名，再整理成一則別人貼了就能裝的訊息</li>
+              <li><strong>GitHub 邀請協作</strong>：跟龍蝦說「把這個 repo 加我隊友＿＿當協作者」，對方收到邀請信、按接受就能一起改；只要看的人，給公開網址就好</li>
+            </ul></li>
+          <li><strong>14:30 動手接起來（45 min，中間自由休息）</strong>：三種接法挑一種——
+            <ul>
+              <li><strong>交換用</strong>：裝對方的 SKILL，用在自己的工作上，改成適合自己的版本</li>
+              <li><strong>串起來</strong>：A 的產出，變成 B 的輸入（例：A 的飲食紀錄 → 接到 B 的「今天吃什麼」，昨天吃太多，今天推清淡的）</li>
+              <li><strong>合成一個</strong>：兩個人做的是同一類事，合成一個大家都能用的版本</li>
+            </ul></li>
+          <li><strong>15:15 每組 2 分鐘分享（15 min）</strong>：我們接了什麼、現在誰可以用</li>
+        </ol>
+        <div class="meta"><span class="own">主講巡場</span><span class="out">每組一個「別人也能用」的版本（分享訊息或協作 repo）</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">15:30</span></div>
+      <div class="b"><h4>休息 10 min</h4></div></div>
+
+    <div class="blk"><div class="t"><span class="hm">15:40</span><span class="dur">95 min</span></div>
+      <div class="b"><h4>進階三題：成本與額度、多個 AI 分工、接上 Google <span class="tag g">新增</span></h4>
+        <ol>
+          <li><strong>成本與額度（15:40–16:00）</strong>：每一句都是整包送出（你這句＋聊過的＋規則和 SKILL），照 token 計費，聊越久越貴；動手打 <code>/status</code>、<code>/usage full</code>（<code>/usage cost</code> 看累計、<code>/usage off</code> 關掉）。五個省額度習慣：換事就 /new、聊久就 /compact、日常用中低階模型、圖片影片先確認再做、能貼文字不貼截圖</li>
+          <li><strong>多個 AI 分工（16:00–16:40）</strong>：主龍蝦拆工作、派小幫手（sub-agent）同時做、做完回報再彙整。用說的：「同時派三個小幫手⋯⋯」；<code>/subagents list</code>、<code>/subagents log 1</code> 看進度，<code>/stop</code> 全停。角色分工：一個寫、一個挑錯。動手三選一。<strong>課前用測試龍蝦試一次</strong>：主機工具設定要有 sessions_spawn（coding／messaging 設定檔），沒有就改成一隻龍蝦輪流扮演角色</li>
+          <li><strong>接上 Google（16:40–17:15）</strong>：gog SKILL ＋ 一次 Google 授權，能讀試算表、寫一行、排行事曆。三件事：只接測試帳號、寫入前先問你、授權隨時可收回。主講用測試帳號示範；學員先請龍蝦設計「哪一格接 Google」，貼到交件群組，想真的接的課後陪同授權。<strong>課前準備</strong>：主講測試龍蝦裝好 gog、測試帳號授權、建好「飲食紀錄（測試）」試算表</li>
+        </ol>
+        <div class="meta"><span class="own">主講</span><span class="out">每人一張用量截圖＋一份小幫手比較表＋一份接 Google 的設計</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">17:15</span><span class="dur">15 min</span></div>
+      <div class="b"><h4>頒獎（濃縮） <span class="tag w">調整</span></h4>
+        <p class="d">第一名 AI 服務帳號（得獎者自選），<strong>唸出評審分數和全體分數</strong>讓規則透明。評分網站公布結果後，在主講畫面按 → 從第三名、第二名逐一揭曉，第三下暗場鼓聲後揭曉第一名、放煙火（M 鍵開關音效）。接著全員「助理開通證書」。</p>
+        <div class="meta"><span class="own">主講＋主管</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">17:30</span><span class="dur">20 min</span></div>
+      <div class="b"><h4>帶得走：24hr 助理規格＋問卷＋共學說明 <span class="tag w">調整</span></h4>
+        <ul>
+          <li><strong>助理規格（5 min）</strong>：在職期間都有、費用公司付；第一個月不設上限，之後依用量訂每月上限。<strong>連公司帳號要主管核准</strong>，核准前只連測試與個人帳號；出事找誰，主講的聯絡方式寫進每隻龍蝦的自我介紹</li>
+          <li><strong>回饋問卷（5 min）</strong>：學員手機填；大螢幕放全場摘要（省下的總時數，實測加總）</li>
+          <li><strong>後續共學（10 min）</strong>：共學時每人要能展示、講「原本／現在／省幾分鐘」；連連看接起來的組，下次共學報告「第二個人用得怎麼樣」</li>
+        </ul>
+        <div class="meta"><span class="own">主講＋場控</span><span class="out">7 隻助理開通</span></div>
+      </div></div>
+
+    <div class="blk"><div class="t"><span class="hm">17:50</span><span class="dur">10 min</span></div>
+      <div class="b"><h4>合照</h4>
+        <p class="d">合照前最後一頁「兩天前說的三件事，帶走了嗎？」：接回 Day 1 開場的三件事（成品、Agent、原本做不了的事），一件一件舉手對過，再合照。</p>
+        <div class="meta"><span class="own">場控</span></div>
+      </div></div>
+
+    <div class="blk brk"><div class="t"><span class="hm">18:00</span></div>
+      <div class="b"><h4>Day 2 結束 · 之後開放時間（自由參加）</h4>
+        <ul>
+          <li>想把工作流接到公司帳號的人：現場跟主講談申請要準備什麼</li>
+          <li>排程沒跑起來、連連看還沒接完的人：主講陪著補（不影響已打完的分數）</li>
+          <li>其他人可以先走</li>
+        </ul>
+        <div class="meta"><span class="own">主講</span></div>
+      </div></div>
+  </div>
+</section>
+
+<div class="rules">
+  <div><b>計時</b>Day 1 各組發表 6 分鐘、工作流卡每人 3＋2 分鐘、Day 2 個人發表「影片 2＋展示 1」共 3 分鐘＋回應 2 分鐘，計時器<strong>硬性切斷</strong>。</div>
+  <div><b>課前盤點</b>11/25 前確認：誰還沒交 Bot token，名單交給報到桌；GitHub 帳號 Day 2 中午前確認就好。<strong>SKILL 安裝頁的每一張卡都用測試龍蝦裝過、跑過一次</strong>。</div>
+  <div><b>Bot token</b>token <strong>只私訊給主講</strong>，不貼群組、不截圖外傳。</div>
+  <div><b>龍蝦</b>② 的 <strong>09:30 收斂</strong>：還沒串好的人先跟隊友共用，主講在主機處理，不要卡在原地。</div>
+  <div><b>資料</b>不碰客戶真實資料，也不碰薪資、身分證字號、銀行帳號等員工個資。工作坊兩天只連自己建的 bot 與測試帳號；結業後連公司帳號要主管核准。</div>
+  <div><b>沒有助教</b>主講一人帶全場。卡住的順序：<strong>先問龍蝦 → 再問同組隊友 → 最後舉手找主講</strong>。交件前同組互相看一遍工作流圖片和影片。</div>
+  <div><b>影片</b>AI 影片生成失敗或額度用完，立刻改手機拍＋剪輯 App，不要等。</div>
+</div>
+
+<footer>
+  <span>黎明 VibeCoding 工作坊 · 第五梯次</span>
+  <span>依第二梯次經驗調整</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.tabs button');
+  var days = document.querySelectorAll('.day');
+  function show(which){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.day === which)); });
+    days.forEach(function(d){ d.hidden = !(which === 'all' || d.dataset.day === which); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.day); }); });
+})();
+</script>
+</body>
+</html>

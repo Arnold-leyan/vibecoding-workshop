@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>⑤ SKILL 用法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=LXGW+WenKai+TC:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: recycled-paper sheets laid on a desk; a camera glides from sheet to sheet, content builds in per click */
+:root{
+  --desk:#D3CFC5;
+  --paper:#F4F2EC;
+  --ink:#272724;
+  --pencil:#85827A;
+  --rule:#D9D4C8;
+  --seal:#B03A27;
+  --indigo:#2F4C66;
+  --moss:#5B6A45;
+  --code-bg:#2A2A26;
+  --code-fg:#EEEADF;
+  --code-dim:#8F8A7C;
+
+  --f-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-hand:"LXGW WenKai TC","Kaiti TC","DFKai-SB","BiauKai",serif;
+  --f-latin:"Cormorant Garamond","Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .29  0 0 0 0 .24  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--desk) var(--noise);color:var(--ink);font-family:var(--f-hand);-webkit-font-smoothing:antialiased}
+body.idle{cursor:none}
+
+#viewport{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+
+/* ---------- sheet ---------- */
+.sheet{
+  position:absolute;width:1600px;height:900px;box-sizing:border-box;
+  padding:112px 120px 104px;
+  background:var(--paper) var(--noise);
+  box-shadow:0 1px 0 rgba(60,50,30,.05),0 22px 44px -20px rgba(50,42,28,.42),0 2px 6px rgba(50,42,28,.08);
+  display:flex;flex-direction:column;gap:40px;
+  transition:opacity .7s ease;
+  font-size:32px;line-height:1.6;
+}
+body:not(.overview) .sheet:not(.current){opacity:.5}
+body.overview .sheet{cursor:pointer}
+body.overview .sheet:hover{outline:6px solid var(--seal);outline-offset:6px}
+.notes{display:none}
+
+.folio{position:absolute;left:120px;right:120px;top:44px;display:flex;justify-content:space-between;align-items:baseline;
+  font:400 20px/1 var(--f-hand);letter-spacing:.24em;color:var(--pencil);pointer-events:none}
+.folio i{font:italic 500 26px/1 var(--f-latin);letter-spacing:0;color:var(--seal)}
+.tape{position:absolute;top:-20px;left:var(--tx);width:190px;height:46px;transform:rotate(var(--tr));
+  background:rgba(176,58,39,.17);box-shadow:inset 0 0 0 1px rgba(176,58,39,.05);pointer-events:none}
+.tape.blue{background:rgba(47,76,102,.16)}
+
+/* ---------- type ---------- */
+.eyebrow{margin:0;display:flex;align-items:baseline;gap:22px}
+.eyebrow i{font:italic 500 34px/1 var(--f-latin);color:var(--seal)}
+.eyebrow span{font:400 24px/1 var(--f-hand);letter-spacing:.3em;color:var(--pencil)}
+.hd{display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+h2{font-weight:900;font-size:68px;line-height:1.25;letter-spacing:.03em}
+h3{font-weight:600;font-size:40px;line-height:1.35;letter-spacing:.02em}
+p{margin:0}
+.dim{color:var(--pencil)}
+.red{color:var(--seal)}
+.lede{font-size:34px;max-width:30em}
+em{font-style:normal;color:var(--seal)}
+.mono{font-family:var(--f-mono)}
+
+/* ---------- seals ---------- */
+.seal{display:inline-flex;align-items:center;justify-content:center;writing-mode:vertical-rl;
+  font:900 40px/1.05 var(--f-display);letter-spacing:.05em;color:var(--paper);background:var(--seal);
+  padding:16px 12px;border-radius:5px;box-shadow:inset 0 0 0 3px rgba(244,242,236,.22)}
+.seal.ring{background:transparent;color:var(--seal);box-shadow:inset 0 0 0 4px var(--seal);writing-mode:horizontal-tb;padding:10px 18px;font-size:34px}
+.seal.round{border-radius:50%;width:92px;height:92px;padding:0;writing-mode:horizontal-tb;font-size:46px}
+
+/* ---------- build animations ---------- */
+.sheet.pre .a{opacity:0}
+.sheet.enter .a{animation:rise .95s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0) * 130ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(5px)}}
+.sheet.enter .a .draw,.sheet.enter .a.draw{animation:draw 1.4s cubic-bezier(.6,.1,.2,1) backwards;animation-delay:calc(var(--d,0) * 130ms + 380ms)}
+@keyframes draw{from{stroke-dashoffset:1}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.sheet.enter .a.stampin{animation:stampin .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--d,0) * 130ms + 120ms)}
+@keyframes stampin{from{opacity:0;transform:scale(1.9) rotate(-16deg)}}
+
+.f{opacity:0;transform:translateY(22px);filter:blur(4px);
+  transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .7s ease}
+.f.on{opacity:1;transform:none;filter:none}
+.f.ink{opacity:1;transform:none;filter:none;clip-path:inset(-10% 100% -10% 0);transition:clip-path 1.05s cubic-bezier(.6,.1,.2,1)}
+.f.ink.on{clip-path:inset(-10% -2% -10% 0)}
+.f.stamp{filter:none;transform:scale(1.9) rotate(-16deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .18s ease}
+.f.stamp.on{transform:rotate(var(--rot,-7deg));opacity:.93}
+.f .draw{stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.6,.1,.2,1) .25s}
+.f.on .draw{stroke-dashoffset:0}
+body.overview .f{opacity:1;transform:none;filter:none;clip-path:none;transition:none}
+body.overview .f.stamp{transform:rotate(var(--rot,-7deg))}
+body.overview .f .draw{stroke-dashoffset:0}
+
+/* ---------- cover ---------- */
+.cover{flex-direction:row;gap:0;padding-right:96px}
+.cover-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;min-width:0}
+.cover h1{font-weight:900;font-size:230px;line-height:1;letter-spacing:.06em}
+.cover .sub{font:600 60px/1.3 var(--f-display);letter-spacing:.04em}
+.cover .sub small{display:block;font:italic 500 40px/1.2 var(--f-latin);letter-spacing:.02em;color:var(--pencil);margin-top:10px}
+.cover .meta{display:flex;gap:36px;align-items:baseline;font-size:28px;color:var(--pencil);letter-spacing:.12em}
+.cover .meta i{font:italic 500 36px/1 var(--f-latin);color:var(--ink);letter-spacing:0}
+.under{width:620px;height:30px;overflow:visible}
+.under path{fill:none;stroke:var(--seal);stroke-width:5;stroke-linecap:round}
+/* 稿紙: one character per square, columns read right to left */
+.manuscript{display:flex;flex-direction:row-reverse;gap:12px}
+.manuscript .col{display:flex;flex-direction:column;border:2px solid rgba(176,58,39,.45)}
+.manuscript .c{width:54px;height:54px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;font:400 34px/1 var(--f-hand);color:var(--ink)}
+.manuscript .c + .c{border-top:1px solid rgba(176,58,39,.35)}
+.manuscript .col.sub .c{font-size:29px;color:var(--pencil)}
+.cover-side{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:40px;margin-left:72px}
+.cover-side .seal{font-size:52px;padding:18px 14px}
+
+/* ---------- three takeaways ---------- */
+.three{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:64px;flex:1}
+.three li{display:flex;flex-direction:column;gap:20px;border-top:2px solid var(--ink);padding-top:28px;min-width:0}
+.three .num{font:900 64px/1 var(--f-display);color:var(--seal)}
+.three p{font-size:30px;color:var(--ink)}
+
+/* ---------- one sentence ---------- */
+.sentence{font:600 92px/1.55 var(--f-display);letter-spacing:.04em}
+.blank{display:inline-block;position:relative;width:210px;height:1em;vertical-align:-.12em;border-bottom:4px solid var(--ink);margin:0 .2em}
+.blank b{position:absolute;inset:auto 0 .02em 0;text-align:center;font:700 110px/1 var(--f-hand);color:var(--seal)}
+.example{font-size:30px;color:var(--seal);display:flex;gap:14px;align-items:baseline}
+.example i{font:italic 500 34px/1 var(--f-latin)}
+
+/* ---------- projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;flex:1;align-items:start;position:relative}
+.slip{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 32px 36px;background:#FBFAF6;
+  box-shadow:0 10px 22px -14px rgba(50,42,28,.45);min-width:0}
+.slip:nth-child(1){transform:rotate(-1.2deg)}
+.slip:nth-child(2){transform:rotate(.8deg);margin-top:28px}
+.slip:nth-child(3){transform:rotate(-.5deg);background:var(--ink);color:var(--paper)}
+.slip.f.on:nth-child(1){transform:rotate(-1.2deg)}
+.slip.f.on:nth-child(2){transform:rotate(.8deg)}
+.slip.f.on:nth-child(3){transform:rotate(-.5deg)}
+.slip .when{font-size:24px;letter-spacing:.24em;color:var(--pencil)}
+.slip:nth-child(3) .when{color:#B9B4A6}
+.slip p{font-size:28px}
+.slip .kind{font-size:24px;color:var(--pencil);letter-spacing:.12em}
+.slip:nth-child(3) .kind{color:#E7A58F}
+.projects .seal.ring{position:absolute;right:-6px;bottom:-34px;--rot:-9deg;background:var(--paper);font-size:40px;padding:12px 22px}
+
+/* ---------- score ---------- */
+.score{display:grid;grid-template-columns:repeat(10,1fr);border:2px solid rgba(176,58,39,.45)}
+.grp{display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:120px auto;grid-column:span var(--n)}
+.grp + .grp{border-left:2px solid rgba(176,58,39,.45)}
+.cell{position:relative;background:var(--c);box-shadow:inset -1px 0 0 rgba(244,242,236,.35)}
+.cell::after{content:attr(data-k);position:absolute;left:10px;top:6px;font:italic 500 22px/1 var(--f-latin);color:rgba(244,242,236,.75)}
+.grp .lab{grid-column:1/-1;padding:16px 14px 18px;border-top:2px solid rgba(176,58,39,.45);display:flex;flex-direction:column;gap:2px}
+.grp .lab b{font:600 30px/1.3 var(--f-display)}
+.grp .lab span{font:italic 500 40px/1 var(--f-latin);color:var(--c)}
+.score-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;font-size:26px;color:var(--pencil);list-style:none;margin:0;padding:0}
+.legend b{color:var(--ink);font-weight:700;margin-right:12px}
+
+/* ---------- voting ---------- */
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;flex:1;align-items:center}
+.two > *{min-width:0}
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rules li{padding:18px 0;border-bottom:2px dotted var(--rule);font-size:34px}
+.rules li:first-child{border-top:2px dotted var(--rule)}
+.quote{position:relative;padding:92px 72px 64px;background:#FBFAF6;box-shadow:0 12px 26px -16px rgba(50,42,28,.5);transform:rotate(.6deg)}
+.quote.f.on{transform:rotate(.6deg)}
+/* 「」 drawn as corner brackets in the padding, clear of the text */
+.quote::before,.quote::after{content:"";position:absolute;width:30px;height:38px;border:0 solid var(--seal)}
+.quote::before{left:30px;top:30px;border-top-width:5px;border-left-width:5px}
+.quote::after{right:30px;bottom:26px;border-bottom-width:5px;border-right-width:5px}
+.quote p{font:600 50px/1.55 var(--f-display);letter-spacing:.03em}
+.quote small{display:block;margin-top:24px;font-size:24px;color:var(--pencil);letter-spacing:.18em}
+
+/* ---------- prize ---------- */
+.prize{flex:1;display:flex;align-items:center;gap:80px}
+.prize .big{font:900 150px/1 var(--f-display);letter-spacing:.02em;display:flex;align-items:center;gap:40px}
+.prize .big span{font:italic 500 170px/1 var(--f-latin)}
+.prize .big .plus{font:300 110px/1 var(--f-latin);color:var(--seal)}
+
+/* ---------- chapter ---------- */
+.chapter{flex-direction:row;gap:96px;align-items:stretch}
+.chapter .vert{writing-mode:vertical-rl;font:900 150px/1.1 var(--f-display);letter-spacing:.12em;display:flex;gap:24px;align-items:flex-start}
+.chapter .vert small{font:400 40px/1 var(--f-hand);letter-spacing:.3em;color:var(--pencil);margin-top:12px}
+.chapter .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;min-width:0}
+.time{font:italic 500 64px/1 var(--f-latin);color:var(--seal)}
+.time span{font:400 30px/1 var(--f-hand);color:var(--pencil);margin-left:20px;letter-spacing:.2em;font-style:normal}
+.order{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.order li{display:flex;align-items:center;gap:20px;font:600 46px/1.3 var(--f-display)}
+.order li .n{font:italic 500 46px/1 var(--f-latin);color:var(--seal)}
+.order .arrow{font:300 46px/1 var(--f-latin);color:var(--pencil)}
+.judge{font-size:30px;padding:20px 28px;border:2px dashed var(--pencil);align-self:flex-start}
+
+/* ---------- ladder ---------- */
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;align-items:end;flex:1}
+.ladder li{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ladder .blk{height:var(--h);background:var(--c,#CFC9BB);display:flex;align-items:flex-start;padding:14px 18px;
+  font:italic 500 64px/1 var(--f-latin);color:var(--paper)}
+.ladder li p{font-size:26px;line-height:1.45}
+.callouts{display:flex;gap:48px}
+.callouts p{font-size:30px;padding:14px 24px;background:#FBFAF6;box-shadow:0 8px 18px -12px rgba(50,42,28,.45)}
+.callouts p b{color:var(--seal)}
+
+/* ---------- account / steps ---------- */
+.acct{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;flex:1;min-height:0}
+.acct > *{min-width:0}
+.acct .left{display:flex;flex-direction:column;gap:30px}
+.url{font:600 40px/1.2 var(--f-mono);color:var(--indigo);padding-bottom:14px;border-bottom:3px solid var(--indigo);align-self:flex-start;word-break:break-all}
+.why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;font-size:29px}
+.why li{padding-left:34px;position:relative}
+.why li::before{content:"";position:absolute;left:4px;top:.72em;width:14px;height:2px;background:var(--seal)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 62px;border-bottom:2px dotted var(--rule);font-size:30px;line-height:1.45}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:9px;font:italic 500 44px/1 var(--f-latin);color:var(--seal)}
+ol.steps li small{display:block;font-size:24px;color:var(--pencil);line-height:1.4}
+.see{display:flex;align-items:center;gap:26px;padding-top:22px;border-top:2px dashed var(--pencil);font-size:31px}
+.see .seal.ring{font-size:24px;padding:6px 12px;letter-spacing:.1em;--rot:-4deg;flex:none}
+.note-pw{font-size:26px;color:var(--pencil)}
+
+/* ---------- lobster ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:56px;flex:1;align-items:stretch}
+.card{padding:40px 44px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.card.plain{border:2px solid var(--rule)}
+.card.agent{background:var(--ink);color:var(--paper)}
+.card .who{font-size:24px;letter-spacing:.26em;color:var(--pencil)}
+.card.agent .who{color:#B9B4A6}
+.card p.say{font:600 44px/1.45 var(--f-display)}
+.card p.ex{font-size:28px;color:var(--pencil)}
+.card.agent p.ex{color:#CFCABD}
+.lob-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.raise{font-size:30px;align-self:flex-start}
+.raise b{color:var(--seal)}
+
+.only{flex:1;display:flex;align-items:center;gap:90px}
+.only .huge{font:900 170px/1.12 var(--f-display);letter-spacing:.04em;white-space:nowrap}
+.only .huge em{color:var(--seal)}
+.only .side{display:flex;flex-direction:column;gap:26px;font-size:32px;max-width:15em}
+.only .side .skip{padding:18px 24px;background:#FBFAF6;box-shadow:0 8px 18px -12px rgba(50,42,28,.45)}
+
+/* ---------- install ---------- */
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:64px;flex:1;align-content:start}
+.plat > div{display:flex;flex-direction:column;gap:22px;min-width:0}
+.tag{align-self:flex-start;font:600 24px/1 var(--f-display);letter-spacing:.14em;color:var(--paper);background:var(--indigo);padding:9px 16px 10px}
+.tag.mac{background:var(--moss)}
+.plat p{font-size:31px}
+.plat p small{display:block;font-size:24px;color:var(--pencil)}
+kbd{display:inline-block;font:600 24px/1.15 var(--f-mono);padding:3px 9px 4px;border:2px solid var(--ink);border-bottom-width:4px;border-radius:5px;background:#FBFAF6;margin:3px 4px;white-space:nowrap;vertical-align:1px}
+.code{position:relative;background:var(--code-bg);color:var(--code-fg);font:400 25px/1.55 var(--f-mono);
+  padding:22px 112px 22px 26px;border-radius:3px;overflow-wrap:anywhere;white-space:pre-wrap;cursor:text}
+.code .pr{color:var(--code-dim);user-select:none;margin-right:12px}
+.code .type.typing::after{content:"▍";color:#E7A58F;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.copy{position:absolute;right:12px;top:12px;font:400 20px/1 var(--f-hand);letter-spacing:.1em;color:var(--code-fg);
+  background:transparent;border:1px solid #5D5A51;padding:8px 12px;cursor:pointer;border-radius:3px}
+.copy:hover{border-color:var(--code-fg)}
+.copy:focus-visible,.nav button:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.pick{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 48px}
+.pick li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline;padding:16px 0;border-bottom:2px dotted var(--rule)}
+.pick li b{font:600 30px/1.3 var(--f-display);grid-column:2}
+.pick li .q{font-size:24px;color:var(--pencil);grid-column:2}
+.pick li i{grid-row:1/3;font:italic 500 40px/1 var(--f-latin);color:var(--seal)}
+.pick li .ans{grid-column:2;font-size:30px}
+.pick li .ans em{font-weight:700}
+.alt{font-size:26px;color:var(--pencil)}
+
+.verify{display:flex;flex-direction:column;gap:22px;flex:1}
+.vrow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.vrow .res{font-size:31px;display:flex;align-items:center;gap:18px}
+.vrow .res::before{content:"→";font:300 40px/1 var(--f-latin);color:var(--seal)}
+.vrow .res code{font:600 27px/1 var(--f-mono);color:var(--moss)}
+
+.trouble{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;flex:1}
+.trouble > div{padding:24px 0 0;border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:10px;min-width:0}
+.trouble .sym{font:600 32px/1.4 var(--f-display)}
+.trouble .sym .mono{font-size:26px;font-weight:600;color:var(--seal)}
+.trouble .fix{font-size:29px;color:var(--ink)}
+.trouble .who{font-size:22px;letter-spacing:.2em;color:var(--pencil)}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;flex:1}
+.check li{display:grid;grid-template-columns:96px 1fr 120px;align-items:center;gap:28px;padding:14px 0;border-bottom:2px dotted var(--rule)}
+.check .box{width:56px;height:56px;border:3px solid var(--ink)}
+.check b{font:600 40px/1.3 var(--f-display);display:block}
+.check small{font-size:26px;color:var(--pencil)}
+.check .seal.round{--rot:-12deg}
+.warn{font-size:30px;padding:16px 24px;border-left:6px solid var(--seal);background:#FBFAF6}
+
+/* ---------- end ---------- */
+.end{flex-direction:row;align-items:center;gap:100px}
+.end .vert{writing-mode:vertical-rl;font:900 170px/1.1 var(--f-display);letter-spacing:.14em}
+.end .body{display:flex;flex-direction:column;gap:36px;min-width:0}
+.end .next{font:600 50px/1.4 var(--f-display)}
+.end .bring{font-size:32px;padding:20px 28px;background:#FBFAF6;box-shadow:0 8px 18px -12px rgba(50,42,28,.45);align-self:flex-start}
+
+/* ---------- screenshots ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);gap:56px;flex:1;min-height:0}
+.txt-col ol.steps li{font-size:28px;padding-block:7px}
+.txt-col .code{font-size:22px}
+.split.narrow-shot{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.split.wide-left{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.txt-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.txt-col > p{font-size:30px}
+.txt-col p small{display:block;font-size:24px;color:var(--pencil);margin-top:6px}
+.txt-col .small{font-size:24px;color:var(--pencil)}
+.code.prompt{font-size:19px;line-height:1.6;word-break:break-word}
+.collage{position:relative;min-height:0;min-width:0}
+.shot{position:absolute;margin:0;box-sizing:border-box;background:#fff;padding:8px;
+  box-shadow:0 18px 30px -18px rgba(50,42,28,.6),0 1px 3px rgba(50,42,28,.14)}
+.shot img{display:block;width:100%;height:auto}
+.pick.one{grid-template-columns:1fr;gap:0;align-content:start}
+.pick.tight li{padding:9px 0}
+.pick.tight li .q{font-size:21px;line-height:1.35}
+.pick.tight li .ans{font-size:27px}
+.why.big{font-size:31px;gap:28px}
+.why.big li{line-height:1.5}
+.quote-line{font:600 40px/1.5 var(--f-display)}
+.split.shots-big{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+.shot{cursor:zoom-in}
+.shot::after{content:"點圖放大";position:absolute;right:10px;bottom:10px;font:400 16px/1 var(--f-hand);letter-spacing:.1em;
+  color:var(--paper);background:rgba(39,39,36,.75);padding:6px 10px;border-radius:3px;opacity:0;transition:opacity .25s}
+.shot:hover::after{opacity:1}
+#zoom[hidden]{display:none}
+#zoom{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(24,24,22,.9);cursor:zoom-out;padding:16px}
+#zoom img{max-width:min(96vw,100%);max-height:92vh;background:#fff;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+
+/* ---------- deck 2: chat mock, index card, chips ---------- */
+.who-lab{font:600 26px/1 var(--f-display);letter-spacing:.14em;color:var(--pencil)}
+.who-lab.red{color:var(--seal)}
+.tg{background:#DCE4CC var(--noise);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 14px 28px -18px rgba(50,42,28,.5);min-width:0}
+.tg .bar{font:600 22px/1 var(--f-display);display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid rgba(39,39,36,.14)}
+.tg .bar small{font:400 18px/1 var(--f-hand);color:var(--pencil)}
+.bub{max-width:86%;padding:10px 16px;border-radius:14px 14px 14px 4px;font:400 25px/1.5 var(--f-hand);background:#FBFAF6;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.07)}
+.bub.me{align-self:flex-end;background:#EEF6DF;border-radius:14px 14px 4px 14px}
+.bub ol{margin:4px 0;padding-left:1.4em}
+.tg.big .bub{font-size:27px}
+.split.demo{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.idx{margin:0;background:#FBFAF6;padding:26px 36px 30px;border-top:6px solid var(--seal);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 45px,rgba(47,76,102,.16) 45px 46px);
+  box-shadow:0 16px 30px -18px rgba(50,42,28,.55)}
+.idx .fn{font:400 19px/1 var(--f-mono);color:var(--pencil);margin-bottom:18px}
+.idx dt{font:italic 500 24px/1 var(--f-latin);color:var(--seal);margin-top:12px}
+.idx dd{margin:6px 0 0;font-size:29px;line-height:1.55}
+.code.msg{font-size:18px;line-height:1.55;align-self:start;box-sizing:border-box;max-height:min(100%,500px);overflow:auto;overscroll-behavior:contain}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.chip{font:600 26px/1 var(--f-mono);padding:10px 18px;border:2px solid var(--seal);color:var(--seal);rotate:var(--r,0deg);background:#FBFAF6}
+
+.txt-col > p{font-size:34px}
+.txt-col ol.steps li{font-size:32px;padding-block:10px}
+.why.big{font-size:34px}
+.bub{font-size:29px}
+.tg.big .bub{font-size:30px}
+.idx dd{font-size:33px}
+.trouble .sym{font-size:38px}
+.trouble .fix{font-size:32px}
+.chip{font-size:30px}
+
+/* ---------- chrome ---------- */
+.nav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;
+  display:flex;align-items:center;gap:4px;padding:6px;background:rgba(39,39,36,.86);color:var(--paper);border-radius:4px;
+  font:400 16px/1 var(--f-hand);transition:opacity .5s}
+body.idle .nav{opacity:0}
+.nav button{font:inherit;color:inherit;background:transparent;border:0;padding:9px 11px;cursor:pointer;border-radius:3px;letter-spacing:.08em}
+.nav button:hover{background:rgba(244,242,236,.12)}
+.nav .count{padding:0 10px;font:italic 500 19px/1 var(--f-latin);font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
+.nav .clock{padding:0 10px 0 12px;border-left:1px solid rgba(244,242,236,.2);font:500 16px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:#CFCABD}
+.thread{position:fixed;left:0;bottom:0;height:3px;background:var(--seal);z-index:9;transition:width .9s cubic-bezier(.6,.1,.2,1)}
+#notes{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;
+  width:min(560px,calc(100vw - 32px));max-height:40vh;overflow:auto;box-sizing:border-box;padding:18px 22px 20px;
+  background:rgba(39,39,36,.94);color:var(--paper);font:400 18px/1.7 var(--f-hand);border-radius:4px}
+#notes h4{margin:0 0 6px;font:italic 500 18px/1 var(--f-latin);color:#E7A58F;letter-spacing:.04em}
+.hint{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10;
+  font:400 16px/1 var(--f-hand);letter-spacing:.12em;color:var(--ink);background:rgba(244,242,236,.92);padding:10px 16px;border-radius:3px;
+  transition:opacity .8s;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.hint.gone{opacity:0;pointer-events:none}
+
+@media (max-width:640px){
+  .nav .clock,.nav .lbl{display:none}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .sheet.enter .a,.sheet.enter .a .draw,.sheet.enter .a.draw,.sheet.enter .a.stampin{animation:none}
+  .f,.f.ink,.f.stamp,.f .draw,.sheet,.thread{transition:none}
+}
+
+/* 第五梯次：關掉所有動畫與轉場 */
+*,*::before,*::after{animation:none!important;transition:none!important}
+</style>
+<style>
+.nav .toc{color:inherit;text-decoration:none;padding:9px 12px;margin-right:4px;border-right:1px solid rgba(244,242,236,.2);
+  letter-spacing:.08em;white-space:nowrap;border-radius:3px 0 0 3px}
+.nav .toc:hover{background:rgba(244,242,236,.12)}
+.nav .toc:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="world">
+<!-- ============ 00 封面 ============ -->
+<section class="sheet cover" data-row="0">
+  <div class="cover-main">
+    <p class="eyebrow a" style="--d:0"><i>Day One</i><span>黎明 VibeCoding 工作坊</span></p>
+    <h1 class="a" style="--d:1">SKILL</h1>
+    <svg class="under a" style="--d:2" viewBox="0 0 620 30" aria-hidden="true"><path class="draw" pathLength="1" d="M4 18 C 140 8, 250 26, 390 15 S 560 9, 616 19"/></svg>
+    <p class="sub a" style="--d:3">⑤ SKILL 用法<br>裝好四張卡，一句話就開工<small>teach your lobster a new trick</small></p>
+    <p class="meta a" style="--d:4">今天做出：一份簡報、一張圖、一份影片腳本</p>
+  </div>
+  <div class="cover-side">
+    <div class="manuscript a" style="--d:2" data-rows="9" aria-label="講過一次的事，下次一句話再跑"><span class="col" data-text="講過一次的事，"></span><span class="col sub" data-text="下次一句話再跑。"></span></div>
+    <div class="seal a stampin" style="--d:6;transform:rotate(-6deg)">黎明</div>
+  </div>
+  <aside class="notes">接在模型差異之後。順序：觀念、裝四張必備卡、用卡片做出一份簡報、一張圖、一份影片腳本，做得快的再做一個小遊戲，最後收斂。第二梯次讓大家自己去 ClawHub 找，效果不好，這次直接裝好、直接跑。</aside>
+</section>
+
+<!-- ============ 01 SKILL 是什麼 ============ -->
+<section class="sheet" data-row="0">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>What is a skill</i><span>先講清楚</span></p>
+    <h2 class="a" style="--d:1">SKILL 是一張寫好的工作卡</h2>
+  </header>
+  <div class="split">
+    <div class="txt-col">
+      <p class="f">你講過一次的做法，寫成一張卡收起來。</p>
+      <p class="f">下次說一句話，龍蝦就照著卡做完，不用再從頭交代。</p>
+      <p class="f dim">像店裡的 SOP：新人照著做，也不會漏步驟。</p>
+    </div>
+    <div class="collage">
+      <dl class="idx f" style="rotate:-1deg">
+        <div class="fn">skills/slides-motion/SKILL.md</div>
+        <dt>name</dt><dd>slides-motion</dd>
+        <dt>什麼時候用</dt><dd>有人說「做一份華麗簡報」</dd>
+        <dt>怎麼做</dt><dd>先列大綱給你看 → 一頁一個大字重點 → 換頁加動畫 → <em>把網頁檔傳給你</em></dd>
+      </dl>
+    </div>
+  </div>
+  <aside class="notes">右邊這張卡就是等一下要裝的四張之一，檔名叫 SKILL.md。重點只有一句：講過一次的流程存起來，下次一句話再跑。</aside>
+</section>
+
+<!-- ============ 02 有沒有 SKILL ============ -->
+<section class="sheet" data-row="0">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Before / after</i><span>差在哪裡</span></p>
+    <h2 class="a" style="--d:1">差別在：要不要每次重講</h2>
+  </header>
+  <div class="compare">
+    <div class="f" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <span class="who-lab">沒有 SKILL</span>
+      <div class="tg">
+        <p class="bub me">請你自我介紹</p>
+        <p class="bub me">分四段：是誰、會什麼、怎麼叫、先問什麼</p>
+        <p class="bub me">每段要有小標題</p>
+        <p class="bub me">不要開場白，不要太長</p>
+      </div>
+      <p class="dim" style="font-size:26px">每次重講一遍，漏一句格式就跑掉。</p>
+    </div>
+    <div class="f" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <span class="who-lab red">有 SKILL</span>
+      <div class="tg">
+        <p class="bub me">請你自我介紹</p>
+        <p class="bub">🦞 我是誰<br>　你的工作助理<br>🛠 我會做<br>　1 做簡報　2 畫圖　3 寫腳本<br>🙋 這樣叫我<br>　「做一份華麗簡報」<br>✋ 我會先問你<br>　寄出、刪除、付款之前</p>
+      </div>
+      <p style="font-size:26px">一句話，每次都是同一個格式。</p>
+    </div>
+  </div>
+  <aside class="notes">左邊是現在大家跟 AI 講話的樣子，右邊是存成自我介紹卡之後。對話內容是示意。等一下裝卡前後，大家會用同一句話親自比一次。</aside>
+</section>
+
+<!-- ============ 五張必備卡 ============ -->
+<section class="sheet" data-row="1">
+  <style>
+    .five{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;flex:1;min-height:0;align-content:center}
+    .five li{border-top:3px solid var(--ink);padding-top:12px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:start;min-width:0}
+    .five .ic{font-size:66px;line-height:1;grid-row:span 3}
+    .five b{font:600 46px/1.2 var(--f-display)}
+    .five small{font-size:29px;line-height:1.4;color:var(--pencil)}
+    .five .say{margin-top:8px;justify-self:start;font:400 27px/1.4 var(--f-hand,inherit);background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;padding:8px 12px;color:var(--ink)}
+    .five li.grp{border-top-color:var(--seal)}
+  </style>
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Four must-have skills</i><span>不用自己找，今天直接裝好</span></p>
+    <h2 class="a" style="--d:1">四張必備卡：簡報、圖、影片、遊戲</h2>
+  </header>
+  <ul class="five">
+    <li class="f"><span class="ic">📊</span><b>簡報卡</b><small>華麗的網頁簡報：大字、換頁有動畫</small><span class="say">「做一份華麗簡報：……」</span></li>
+    <li class="f"><span class="ic">🎨</span><b>生圖卡</b><small>先整理成六欄提示詞，再畫</small><span class="say">「幫我畫一張……」</span></li>
+    <li class="f"><span class="ic">🎬</span><b>影片卡</b><small>腳本、分鏡、每個鏡頭的影片提示詞</small><span class="say">「幫我做一支 15 秒影片……」</span></li>
+    <li class="f"><span class="ic">🎮</span><b>小遊戲卡</b><small>什麼類型都可以，先問清楚再做</small><span class="say">「幫我做一個小遊戲……」</span></li>
+  </ul>
+  <p class="lede f">原本覺得很難的東西，<em>一句話就開始做</em>。</p>
+  <aside class="notes">簡報卡做出來是黑白高對比、大字、換頁有動畫的網頁簡報，適合上台。生圖卡會先把你的話整理成主角、場景、風格、構圖、文字、不要的六欄，這就是提示工程。影片卡：先有腳本和分鏡，再拿去生成。小遊戲卡下午 ⑨ 做遊戲的人、明天早上做自己的小遊戲都會用到。</aside>
+</section>
+
+<!-- ============ 體驗一：沒裝卡 ============ -->
+<section class="sheet" data-row="1">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Try it first</i><span>裝卡之前</span></p>
+    <h2 class="a" style="--d:1">先試一次：還沒裝卡，它怎麼做？</h2>
+  </header>
+  <div class="split">
+    <div class="txt-col">
+      <ol class="steps">
+        <li class="f">傳 <span class="mono red">/new</span>，開新對話</li>
+        <li class="f">跟龍蝦說右邊那句</li>
+        <li class="f">看它的回覆分幾段、長什麼樣</li>
+        <li class="f">跟隔壁比一比：<b>一樣嗎？</b></li>
+      </ol>
+    </div>
+    <div class="tg big">
+      <div class="bar">龍蝦<small>還沒裝卡</small></div>
+      <p class="bub me f">請你自我介紹</p>
+      <p class="bub f">⋯⋯它回了什麼？</p>
+    </div>
+  </div>
+  <aside class="notes">一定要在裝卡之前做，裝了就回不去了。回覆是文字，很快就好。重點是每個人拿到的格式都不一樣：請兩三位把手機舉起來比一下。課前確認：主機的共用 SKILL 資料夾裡沒有先放自我介紹卡，不然這次就看不出差別。</aside>
+</section>
+
+<!-- ============ 怎麼裝 ============ -->
+<section class="sheet" data-row="1">
+  <style>.qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:18px 22px}.qrbox svg{width:340px;height:340px;display:block}.qrbox b{font:600 32px/1.2 var(--f-display)}.qrbox a{font-size:19px;color:var(--indigo);text-decoration:underline;text-underline-offset:3px;text-align:center;word-break:break-all;max-width:340px;line-height:1.4}</style>
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Install</i><span>先裝好</span></p>
+    <h2 class="a" style="--d:1">怎麼裝：掃這個，貼一則訊息</h2>
+  </header>
+  <div class="split">
+    <div class="txt-col">
+      <ol class="steps">
+        <li class="f">點開講師提供的連結</li>
+        <li class="f">按「一次裝好」的<b>複製安裝訊息</b>，貼給龍蝦<small>它問「要不要存」：看清楚再回</small></li>
+        <li class="f">等它回「全部已就緒」，傳 <span class="mono red">/new</span><small>新的 skill 在新對話才一定認得</small></li>
+        <li class="f">裝不起來：頁面下面一張一張複製、一張一張貼</li>
+      </ol>
+    </div>
+    <div class="qrbox f"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="SKILL 安裝頁 QR code"><rect width="100%" height="100%" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM35 13h1v1h-1zM37 13h1v1h-1zM39 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM37 14h1v1h-1zM38 14h1v1h-1zM39 14h1v1h-1zM40 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM40 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM36 16h1v1h-1zM37 16h1v1h-1zM38 16h1v1h-1zM39 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM33 17h1v1h-1zM35 17h1v1h-1zM39 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM36 18h1v1h-1zM37 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM39 19h1v1h-1zM4 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM37 21h1v1h-1zM38 21h1v1h-1zM39 21h1v1h-1zM4 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM34 22h1v1h-1zM38 22h1v1h-1zM39 22h1v1h-1zM40 22h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM40 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM36 24h1v1h-1zM38 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM37 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM37 26h1v1h-1zM39 26h1v1h-1zM40 26h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM39 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM38 28h1v1h-1zM39 28h1v1h-1zM40 28h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM35 29h1v1h-1zM37 29h1v1h-1zM4 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM38 30h1v1h-1zM39 30h1v1h-1zM40 30h1v1h-1zM4 31h1v1h-1zM7 31h1v1h-1zM8 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM30 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM39 31h1v1h-1zM40 31h1v1h-1zM4 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM21 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM37 32h1v1h-1zM38 32h1v1h-1zM39 32h1v1h-1zM40 32h1v1h-1zM12 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM39 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM14 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM39 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM37 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM23 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM38 36h1v1h-1zM39 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM18 37h1v1h-1zM19 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM26 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1zM38 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM16 38h1v1h-1zM18 38h1v1h-1zM19 38h1v1h-1zM20 38h1v1h-1zM23 38h1v1h-1zM25 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM30 38h1v1h-1zM32 38h1v1h-1zM37 38h1v1h-1zM39 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM19 39h1v1h-1zM22 39h1v1h-1zM23 39h1v1h-1zM24 39h1v1h-1zM25 39h1v1h-1zM26 39h1v1h-1zM31 39h1v1h-1zM32 39h1v1h-1zM33 39h1v1h-1zM34 39h1v1h-1zM36 39h1v1h-1zM40 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM17 40h1v1h-1zM18 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM23 40h1v1h-1zM26 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM34 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1z" fill="#000"/></svg><b>SKILL 安裝頁</b><a href="https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills.html" target="_blank" rel="noopener">arnold-leyan.github.io/vibecoding-workshop/batch4/skills.html</a></div>
+  </div>
+  <aside class="notes">大家直接掃投影片上的 QR，你不用切到別的網頁。群組裡也先置頂同一個網址當備案。共用主機上每隻龍蝦的 workspace 是分開的，所以每個人都要自己裝一次。主講課前要先用測試龍蝦把「一次裝好」跑過一次；龍蝦讀不到網址就改成一張一張貼，每張的安裝訊息都在 Telegram 一則訊息的長度內。</aside>
+</section>
+
+<!-- ============ 體驗二：裝好卡 ============ -->
+<section class="sheet" data-row="1">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Try it again</i><span>裝卡之後，傳 /new 再說一次</span></p>
+    <h2 class="a" style="--d:1">裝好再試一次：同一句話</h2>
+  </header>
+  <div class="compare">
+    <div class="f" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <span class="who-lab">沒裝卡：每個人都不一樣</span>
+      <div class="tg">
+        <p class="bub">嗨～我是你的 AI 助理，很高興認識你 😊</p>
+        <p class="bub">您好，我是一個 AI 模型，可以協助您處理各類任務，包括⋯⋯（一長串）</p>
+        <p class="bub">龍蝦報到 🦞 有事叫我！</p>
+      </div>
+    </div>
+    <div class="f" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <span class="who-lab red">裝了卡：格式都一樣</span>
+      <div class="tg">
+        <p class="bub">🦞 我是誰<br>　你的工作助理<br>🛠 我會做<br>　1 做簡報　2 畫圖　3 寫腳本<br>🙋 這樣叫我<br>　「做一份華麗簡報」<br>✋ 我會先問你<br>　寄出、刪除、付款之前</p>
+      </div>
+    </div>
+  </div>
+  <p class="lede f"><em>SKILL 讓它每次都照同一個格式回答</em>。</p>
+  <aside class="notes">兩邊都是示意，實際以大家手機上看到的為準。請大家把手機舉起來：內容可能不同，但四個標題和順序應該一樣。有人格式沒變：確認傳過 /new，再說一次「照自我介紹卡回答」。</aside>
+</section>
+
+<!-- ============ 命題 ============ -->
+<section class="sheet" data-row="1">
+  <style>
+    .task3 .three{margin-bottom:18px}
+    .task3 .three li{gap:10px;padding-top:16px}
+    .task3 .three p{font-size:26px}
+    .task3 .three small{display:block;margin-top:8px;font-size:23px;color:var(--pencil)}
+    .task3 .trysay{position:relative;margin-top:auto;background:#FBFAF6;border:1.5px solid var(--rule);border-left:6px solid var(--seal);border-radius:0 10px 10px 0;padding:14px 16px 56px;font-size:27px;line-height:1.5}
+    .task3 .trysay .copy{top:auto;bottom:10px;right:10px;color:var(--indigo);border:1.5px solid var(--indigo);background:transparent;border-radius:6px;padding:6px 12px;cursor:pointer}
+  </style>
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Hands-on</i><span>動手做</span></p>
+    <h2 class="a" style="--d:1">動手，做出三樣</h2>
+  </header>
+  <div class="task3" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <ol class="three">
+      <li class="f"><span class="num">壹</span><h3>一份簡報</h3><p>介紹你的部門。<small>它先列大綱，你說好再做</small></p><div class="trysay"><span class="txt">做一份華麗簡報：介紹我的部門，5 頁</span><button class="copy" type="button">複製</button></div></li>
+      <li class="f"><span class="num">貳</span><h3>一張圖</h3><p>部門歡迎海報。<small>看它整理的六欄，改一欄再畫一次</small></p><div class="trysay"><span class="txt">幫我畫一張圖：我部門的歡迎海報，直式</span><button class="copy" type="button">複製</button></div></li>
+      <li class="f"><span class="num">參</span><h3>一份影片腳本</h3><p>介紹黎明辦公室附近景點。<small>拿到分鏡和每鏡提示詞就算完成</small></p><div class="trysay"><span class="txt">幫我做一支 15 秒影片：介紹黎明辦公室附近景點，直式</span><button class="copy" type="button">複製</button></div></li>
+    </ol>
+  </div>
+  <aside class="notes">三樣可以同時丟給龍蝦，它在做簡報時你去想海報要什麼。主講巡場，同組互相看。最後每組挑一個最好的放大螢幕 1 分鐘。生圖要主機有生圖工具：課前先試過，沒有的話，卡片會自己改用程式碼畫或給提示詞。</aside>
+</section>
+
+<!-- ============ 08 裝之前看一眼 ============ -->
+<section class="sheet" data-row="2">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Before you install</i><span>資安預告</span></p>
+  </header>
+  <div class="only">
+    <p class="huge a" style="--d:1">裝之前，<br><em>看一眼。</em></p>
+    <div class="side">
+      <p class="f">SKILL 是別人寫的程式，裝了它，龍蝦就會照它動手。</p>
+      <p class="f">掃描有警告的、要你給密碼或金鑰的、要連工作帳號的，先不要裝。</p>
+      <p class="skip f">龍蝦問「要裝嗎？」「要存嗎？」的時候，<em>看清楚再回</em>。</p>
+    </div>
+  </div>
+  <aside class="notes">Skill Finder 已經設定成「你說好才安裝」，這一下就是煞車。這就是 ③ 講的：會動到東西之前，你要看一眼再說好。</aside>
+</section>
+
+<!-- ============ 回家再學 ============ -->
+<section class="sheet" data-row="2">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Later</i><span>回家再試</span></p>
+    <h2 class="a" style="--d:1">回家再學兩招：自己找、自己學</h2>
+  </header>
+  <div class="compare">
+    <div class="f" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <span class="who-lab">自己找：Skill Finder</span>
+      <div class="tg">
+        <p class="bub me">幫我找可以把會議紀錄整理成待辦清單的 skill</p>
+        <p class="bub">在 ClawHub 找到 3 個，安全掃描都過了。要裝第幾個？</p>
+      </div>
+    </div>
+    <div class="f" style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <span class="who-lab red">自己學：學起來</span>
+      <div class="tg">
+        <p class="bub me">同事分享了他整理報價單的做法（貼上），學起來做成 skill</p>
+        <p class="bub">整理成五步：收需求 → 查價目表 → 算折扣 → 出報價單 → 寄出前自查。要存起來嗎？</p>
+      </div>
+    </div>
+  </div>
+  <p class="lede f">兩張卡也在<em>安裝頁</em>上，想多學的人回家再裝。<br><a href="https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills.html" target="_blank" rel="noopener" style="font-size:23px;color:var(--indigo);text-decoration:underline;text-underline-offset:4px;word-break:break-all">arnold-leyan.github.io/vibecoding-workshop/batch4/skills.html</a></p>
+  <aside class="notes">第二梯次讓大家現場自己去找，效果不好，所以這次只介紹、不現場做。給範例讓它照著學，就是 iPAS 常考的少樣本提示。對話是示意。</aside>
+</section>
+
+<!-- ============ 收斂 ============ -->
+<section class="sheet" data-row="2">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><span>收斂</span></p>
+    <h2 class="a" style="--d:1">你的龍蝦，多了四張卡</h2>
+  </header>
+  <ol class="check">
+    <li><span class="box a" style="--d:2"></span><div><b>卡都裝好</b><small>回過「全部已就緒」，也傳過 /new</small></div><span class="seal round f stamp">好</span></li>
+    <li><span class="box a" style="--d:3"></span><div><b>一份簡報、一張圖、一份影片腳本</b><small>都是一句話叫它做的</small></div><span class="seal round f stamp" style="--rot:8deg">好</span></li>
+    <li><span class="box a" style="--d:4"></span><div><b>最好的一個貼到群組</b><small>每組挑一個上大螢幕</small></div><span class="seal round f stamp" style="--rot:-3deg">好</span></li>
+  </ol>
+  <p class="warn f">還沒做出來的：先問龍蝦、再問隊友，最後舉手。下午做影片、網頁就用這幾張卡。</p>
+  <aside class="notes">最後收斂，每組 1 分鐘放大螢幕。接著 ⑥ 排程。下午 ⑨ 團隊製作的影片負責人直接用影片卡。</aside>
+</section>
+
+<!-- ============ 10 下一段 ============ -->
+<section class="sheet end" data-row="2">
+  <div class="vert a" style="--d:0">接下來</div>
+  <div class="body">
+    <p class="next a" style="--d:2">⑥ 排程：<br>讓龍蝦時間到自己做事。</p>
+    <p class="bring f">SKILL 是一句話再跑，排程是時間到自己跑。</p>
+  </div>
+  <aside class="notes">不休息，直接接 ⑥ 排程。</aside>
+</section>
+
+</div>
+</div>
+
+<div class="thread" id="thread"></div>
+<div class="hint" id="hint">→ / 點擊　下一步　·　O　總覽　·　N　講者備忘　·　F　全螢幕</div>
+<div id="zoom" hidden><img alt=""></div>
+<div id="notes" hidden><h4 id="notesHd"></h4><div id="notesBody"></div></div>
+<nav class="nav" aria-label="簡報控制">
+  <a class="toc" href="./" aria-label="返回 Day 1 目錄">← 目錄</a>
+  <button type="button" id="bPrev" aria-label="上一步">‹</button>
+  <span class="count" id="count">1 / 20</span>
+  <button type="button" id="bNext" aria-label="下一步">›</button>
+  <button type="button" id="bOver"><span class="lbl">總覽</span><span aria-hidden="true" style="display:none">▦</span></button>
+  <button type="button" id="bNotes"><span class="lbl">備忘</span></button>
+  <button type="button" id="bFull"><span class="lbl">全螢幕</span></button>
+  <span class="clock" id="clock">--:--</span>
+</nav>
+
+<script>window.PREV_DECK='03-commands.html#p999';window.NEXT_DECK='05-schedule.html';</script>
+<script>
+(function(){
+  var world=document.getElementById('world'), vp=document.getElementById('viewport');
+  var sheets=[].slice.call(world.querySelectorAll('.sheet'));
+  var N=sheets.length, W0=1600, H0=900, GX=1880, GY=1240;
+  var reduce=true; /* 第五梯次：不要動畫，換頁直接切 */
+
+  /* ---- 稿紙 columns: split text into fixed-height squares ---- */
+  [].forEach.call(document.querySelectorAll('.manuscript'),function(m){
+    var rows=+m.dataset.rows||10;
+    [].forEach.call(m.querySelectorAll('.col'),function(col){
+      var ch=Array.from(col.dataset.text), html='';
+      for(var i=0;i<rows;i++) html+='<span class="c" aria-hidden="true">'+(ch[i]&&ch[i]!=='　'?ch[i]:'')+'</span>';
+      col.innerHTML=html;
+    });
+  });
+
+  /* ---- lay sheets on the desk: rows snake left-right ---- */
+  var col=0, dir=1, row=+sheets[0].dataset.row;
+  var pos=sheets.map(function(s,i){
+    var r=+s.dataset.row;
+    if(i>0){ if(r!==row){dir=-dir;row=r;} else col+=dir; }
+    var jx=((i*53)%9-4)*14, jy=((i*29)%7-3)*22, rot=((i*37)%9-4)*.34;
+    return {x:col*GX+jx, y:r*GY+jy, r:rot};
+  });
+  sheets.forEach(function(s,i){
+    var p=pos[i];
+    s.style.left=(p.x-W0/2)+'px'; s.style.top=(p.y-H0/2)+'px';
+    s.style.transform='rotate('+p.r+'deg)';
+    var f=document.createElement('div'); f.className='folio';
+    f.innerHTML='<span>'+(i<11?'⑤ SKILL 用法':'接下來')+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
+    s.appendChild(f);
+    if(i%3!==1){var t=document.createElement('div');t.className='tape'+(i%2?' blue':'');
+      t.style.setProperty('--tx',(240+(i*97)%980)+'px');t.style.setProperty('--tr',(((i*41)%11)-5)+'deg');s.appendChild(t);}
+    var auto=0, fr=[].slice.call(s.querySelectorAll('.f'));
+    fr.forEach(function(el){ el._step = el.dataset.step!=null ? +el.dataset.step : auto++; });
+    var steps=[]; fr.forEach(function(el){ if(steps.indexOf(el._step)<0) steps.push(el._step); });
+    steps.sort(function(a,b){return a-b});
+    s._frags=fr; s._steps=[]; s._at=0; /* 第五梯次：每頁內容一次全部顯示，不逐段按出 */
+  });
+  [].forEach.call(document.querySelectorAll('.type'),function(c){c.dataset.text=c.textContent;});
+
+  /* ---- typing ---- */
+  function fullText(c){clearInterval(c._iv);c.classList.remove('typing');c.textContent=c.dataset.text;}
+  function typeIn(el){
+    var cs=el.classList.contains('type')?[el]:[].slice.call(el.querySelectorAll('.type'));
+    cs.forEach(function(c){
+      if(reduce){fullText(c);return;}
+      var full=c.dataset.text,k=0; clearInterval(c._iv); c.textContent=''; c.classList.add('typing');
+      c._iv=setInterval(function(){k++;c.textContent=full.slice(0,k);
+        if(k>=full.length){clearInterval(c._iv);setTimeout(function(){c.classList.remove('typing')},700);}},28);
+    });
+  }
+  function setStep(s,k,animate){
+    s._at=k;
+    s._frags.forEach(function(el){
+      var on=s._steps.indexOf(el._step)<k, was=el.classList.contains('on');
+      el.classList.toggle('on',on);
+      if(on&&!was&&animate) typeIn(el);
+      else [].forEach.call(el.querySelectorAll('.type'),fullText);
+    });
+  }
+
+  /* ---- camera ---- */
+  var cam={x:0,y:0,s:1,r:0}, fit=1, raf=0, cur=0, overview=false, enterT=0;
+  function computeFit(){fit=Math.min(innerWidth/W0,innerHeight/H0)*.95;}
+  function apply(c){
+    world.style.transform='translate('+innerWidth/2+'px,'+innerHeight/2+'px) scale('+(fit*c.s)+') rotate('+(-c.r)+'deg) translate('+(-c.x)+'px,'+(-c.y)+'px)';
+  }
+  function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
+  function flyTo(t,dur){
+    cancelAnimationFrame(raf);
+    var a={x:cam.x,y:cam.y,s:cam.s,r:cam.r};
+    if(reduce||!dur){cam=t;apply(cam);return;}
+    var dist=Math.hypot(t.x-a.x,t.y-a.y), dip=Math.min(.3,Math.max(.03,dist/7000)), t0=performance.now();
+    (function step(now){
+      var u=Math.min(1,(now-t0)/dur), e=ease(u);
+      cam={x:a.x+(t.x-a.x)*e, y:a.y+(t.y-a.y)*e, r:a.r+(t.r-a.r)*e, s:(a.s+(t.s-a.s)*e)*(1-dip*Math.sin(Math.PI*u))};
+      apply(cam);
+      if(u<1) raf=requestAnimationFrame(step);
+    })(t0);
+  }
+  function durFor(p){var d=Math.hypot(p.x-cam.x,p.y-cam.y);return Math.round(450+Math.min(250,d/10));}
+
+  /* ---- navigation ---- */
+  var thread=document.getElementById('thread'), count=document.getElementById('count');
+  function ui(){
+    count.textContent=(cur+1)+' / '+N;
+    thread.style.width=((cur+1)/N*100)+'%';
+    var n=sheets[cur].querySelector('.notes');
+    document.getElementById('notesHd').textContent='p.'+(cur+1)+' · '+(sheets[cur].querySelector('h1,h2,.vert')||{}).textContent;
+    document.getElementById('notesBody').textContent=n?n.textContent:'';
+    try{history.replaceState(null,'','#p'+(cur+1));}catch(e){}
+  }
+  function go(i,opt){
+    opt=opt||{};
+    i=Math.max(0,Math.min(N-1,i));
+    if(overview){overview=false;document.body.classList.remove('overview');}
+    cur=i; var s=sheets[i];
+    sheets.forEach(function(x){x.classList.toggle('current',x===s);});
+    setStep(s,opt.back?s._steps.length:0,false);
+    var p=pos[i], dur=opt.instant?0:durFor(p);
+    flyTo({x:p.x,y:p.y,r:p.r,s:1},dur);
+    clearTimeout(enterT);
+    sheets.forEach(function(x){x.classList.remove('enter','pre');});
+    if(!opt.back&&!reduce){
+      s.classList.add('pre');
+      enterT=setTimeout(function(){s.classList.remove('pre');void s.offsetWidth;s.classList.add('enter');},opt.instant?120:dur*.3);
+    }
+    ui();
+  }
+  function next(){
+    if(overview){go(cur);return;}
+    var s=sheets[cur];
+    if(s._at<s._steps.length) setStep(s,s._at+1,true);
+    else if(cur<N-1) go(cur+1); else if(window.NEXT_DECK) location.href=window.NEXT_DECK;
+  }
+  function prev(){
+    if(overview){go(cur);return;}
+    var s=sheets[cur];
+    if(s._at>0) setStep(s,s._at-1,false);
+    else if(cur>0) go(cur-1,{back:true}); else if(window.PREV_DECK) location.href=window.PREV_DECK;
+  }
+  function showOverview(instant){
+    overview=true; document.body.classList.add('overview');
+    var xs=pos.map(function(p){return p.x}), ys=pos.map(function(p){return p.y});
+    var minX=Math.min.apply(0,xs)-W0/2-80, maxX=Math.max.apply(0,xs)+W0/2+80,
+        minY=Math.min.apply(0,ys)-H0/2-80, maxY=Math.max.apply(0,ys)+H0/2+80;
+    var s=Math.min(innerWidth/(maxX-minX),innerHeight/(maxY-minY))/fit;
+    flyTo({x:(minX+maxX)/2,y:(minY+maxY)/2,r:0,s:s},instant?0:1300);
+  }
+  function toggleOverview(){ if(overview) go(cur,{back:sheets[cur]._at>0}); else showOverview(); }
+  function toggleNotes(){var n=document.getElementById('notes');n.hidden=!n.hidden;}
+  function fullscreen(){
+    var d=document, el=d.documentElement;
+    try{
+      if(d.fullscreenElement){d.exitFullscreen&&d.exitFullscreen();}
+      else if(el.requestFullscreen){var p=el.requestFullscreen();if(p&&p.catch)p.catch(function(){});}
+    }catch(e){}
+  }
+
+  /* ---- input ---- */
+  var zoom=document.getElementById('zoom'), zoomImg=zoom.querySelector('img');
+  zoom.addEventListener('click',function(e){e.stopPropagation();zoom.hidden=true;});
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(!zoom.hidden){e.preventDefault();zoom.hidden=true;return;}
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){ if(e.target.closest&&e.target.closest('button')&&k!=='ArrowRight'&&k!=='PageDown'&&k!=='ArrowDown') return; e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+    else if(k==='Home'){go(0);}
+    else if(k==='End'){go(N-1,{back:true});}
+    else if(k==='o'||k==='O'||k==='Escape'){ if(k==='Escape'&&!overview) return; toggleOverview();}
+    else if(k==='n'||k==='N'){toggleNotes();}
+    else if(k==='f'||k==='F'){fullscreen();}
+    hint.classList.add('gone');
+  });
+  var swiped=false, tx=0, ty=0;
+  vp.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;swiped=false;},{passive:true});
+  vp.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;dx<0?next():prev();}},{passive:true});
+  vp.addEventListener('click',function(e){
+    if(swiped){swiped=false;return;}
+    if(overview){var s=e.target.closest('.sheet');if(s)go(sheets.indexOf(s));return;}
+    var sh=e.target.closest('.shot'); if(sh){var im=sh.querySelector('img');zoomImg.src=im.src;zoomImg.alt=im.alt;zoom.hidden=false;return;}
+    if(e.target.closest('button,a,.code')) return;
+    if(window.getSelection&&String(getSelection()).length) return;
+    next(); hint.classList.add('gone');
+  });
+  [].forEach.call(document.querySelectorAll('.copy'),function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var c=b.parentNode.querySelector('.type,.txt'), txt=c.dataset.text||c.textContent;
+      function done(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1600);}
+      function fallback(){if(c.classList.contains('type'))fullText(c);var r=document.createRange();r.selectNodeContents(c);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='已選取，按 Ctrl+C';setTimeout(function(){b.textContent='複製'},2200);}
+      try{navigator.clipboard.writeText(txt).then(done,fallback);}catch(err){fallback();}
+    });
+  });
+  document.getElementById('bPrev').onclick=prev;
+  document.getElementById('bNext').onclick=next;
+  document.getElementById('bOver').onclick=toggleOverview;
+  document.getElementById('bNotes').onclick=toggleNotes;
+  document.getElementById('bFull').onclick=fullscreen;
+
+  var hint=document.getElementById('hint'), idleT=0;
+  setTimeout(function(){hint.classList.add('gone')},6000);
+  function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){document.body.classList.add('idle')},2600);}
+  document.addEventListener('mousemove',wake); wake();
+
+  function tick(){var d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  tick(); setInterval(tick,15000);
+
+  addEventListener('resize',function(){computeFit(); if(overview) showOverview(true); else apply(cam);});
+
+  /* ---- start ---- */
+  computeFit();
+  var m=/^#p(\d+)$/.exec(location.hash||''), start=m?Math.min(N,Math.max(1,+m[1]))-1:0;
+  cam={x:pos[start].x,y:pos[start].y,s:1,r:pos[start].r};
+  go(start,{instant:true});
+})();
+</script>
+</body>
+</html>
