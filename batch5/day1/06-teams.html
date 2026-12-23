@@ -555,9 +555,11 @@ body.idle .nav{opacity:0}
     <div class="manuscript a" style="--d:2" data-rows="9" aria-label="一個景點，三種成品"><span class="col" data-text="一個景點，"></span><span class="col sub" data-text="三種成品。"></span></div>
     <div class="seal a stampin" style="--d:6;transform:rotate(-6deg)">黎明</div>
   </div>
-  <aside class="notes">15 分鐘分組：7 人分 3 組（3／2／2），2 人的兩組由網頁負責人兼做遊戲，主講多照顧一點；同組隊友就是彼此的助教。分好組就出發「龍蝦闖關」：在附近景點用手機打開闖關網站，十關各拍一張照片上傳，主講電腦上的 AI 審核蓋 OK。主講在群組喊「收隊」就往回走，在附近吃午餐，準時回座。闖關拍到的照片，就是下午影片、網頁、小遊戲的素材。</aside>
+  <aside class="notes">15 分鐘分組：10 人分 3 組（4／3／3），依講師名單換座位。各組分做影片、網頁、小遊戲，第一組另安排一人整合素材、測試作品；同組隊友就是彼此的助教。分好組就出發「龍蝦闖關」：在附近景點用手機打開闖關網站，十關各拍一張照片上傳，主講電腦上的 AI 審核蓋 OK。主講在群組喊「收隊」就往回走，在附近吃午餐，準時回座。闖關拍到的照片，就是下午影片、網頁、小遊戲的素材。</aside>
 </section>
 
+<section class="sheet" data-row="0"><header class="hd"><p class="eyebrow">⑦ 分組 · 10 人</p><h2>找到隊友，坐在一起</h2></header>
+<div style="font-size:48px;line-height:2.2"><div style="border-bottom:2px dotted var(--rule)"><b style="color:var(--seal)">第1組　</b>　4 人</div><div style="border-bottom:2px dotted var(--rule)"><b style="color:var(--seal)">第2組　</b>　3 人</div><div style="border-bottom:2px dotted var(--rule)"><b style="color:var(--seal)">第3組　</b>　3 人</div></div><p class="lede">各組分工：影片、網頁、小遊戲。第一組另安排一人整合與測試。</p><aside class="notes">依講師名單換座位。</aside></section>
 <!-- ============ 02 時間表看板 ============ -->
 <section class="sheet" data-row="0">
   <header class="hd">
@@ -710,7 +712,7 @@ body.idle .nav{opacity:0}
     s.style.left=(p.x-W0/2)+'px'; s.style.top=(p.y-H0/2)+'px';
     s.style.transform='rotate('+p.r+'deg)';
     var f=document.createElement('div'); f.className='folio';
-    f.innerHTML='<span>'+(i<2?'⑦ 分組':'⑧ 龍蝦闖關')+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
+    f.innerHTML='<span>'+(i<3?'⑦ 分組':'⑧ 龍蝦闖關')+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
     s.appendChild(f);
     if(i%3!==1){var t=document.createElement('div');t.className='tape'+(i%2?' blue':'');
       t.style.setProperty('--tx',(240+(i*97)%980)+'px');t.style.setProperty('--tr',(((i*41)%11)-5)+'deg');s.appendChild(t);}
