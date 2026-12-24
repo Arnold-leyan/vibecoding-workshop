@@ -14,11 +14,11 @@
 <summary>已報名？查詢／修改報名單</summary>
 <p>請輸入上次登記的 Email 和送出後取得的報名編號，不用重新匯款。待對帳時可修改，已對帳或遺失編號請洽 <a href="https://line.me/R/ti/p/%40leyan">LINE @leyan</a>。</p>
 <form id="lookup" method="post" autocomplete="off" style="padding:14px 0">
-<label>原報名 Email<input type="email" name="original" required maxlength="150" autocomplete="off"></label>
-<label>報名編號<input type="text" name="receipt" required maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
+<label>原報名 Email（必填）<input type="email" name="original" required maxlength="150" autocomplete="off"></label>
+<label>報名編號（必填）<input type="text" name="receipt" required maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
 <button class="cta" type="submit">查詢我的報名單</button><p role="alert" id="lookMsg"></p></form></details><span class="tag">兩日課程・每人</span><h2>匯款後登記</h2>
 <div class="mint" style="padding:18px;margin:12px 0"><span id="original">原價</span> <b class="price" id="amount">NT$18,000</b><p id="paid" role="status"></p></div>
-<form id="gate" method="post"><label>樂衍邀請碼<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上樂衍邀請碼" required></label>
+<form id="gate" method="post"><label>樂衍邀請碼（必填）<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上樂衍邀請碼" required></label>
 <button class="cta" type="submit">驗證邀請碼，查看優惠價及收款帳號</button><p role="alert" id="err" style="color:#96321a"></p><p style="margin-top:12px">還沒有邀請碼？<a href="https://line.me/R/ti/p/%40leyan">聯絡 LINE 客服 @leyan</a></p></form>
 <form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。待對帳期間可用 Email 和報名編號修改梯次。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇上課日期</option></select></label>
 <div class="mint" style="padding:18px;margin:16px 0 24px" id="bankInfo">
@@ -26,10 +26,10 @@
 <label for="bankNo">收款帳號</label><input id="bankNo" type="text" readonly value="079001035831" style="font-weight:700;font-size:22px;letter-spacing:.05em;margin-bottom:8px">
 <button id="copyBank" type="button" class="cta">複製帳號</button><p id="copyStatus" role="status"></p>
 <p style="margin:14px 0 6px;color:#85420d;font-weight:700">請先完成匯款，再填寫下方報名資料。</p><small>請先選擇尚有名額的梯次再匯款。成功送出登記才保留名額。已匯款者請勿重複付款。下方請填您轉出帳號的末五碼。</small></div>
-<h2>填寫報名資料</h2><p id="transferReminder" style="padding:12px 16px;margin-bottom:16px;background:#fff4df;color:#783b0a;border-left:4px solid #bc670e"><strong>完成匯款後，才能填寫報名資料。</strong><br>請備妥您匯款時使用的轉出帳號末五碼。</p><label>姓名<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
-<label>電子郵件（寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
+<h2>填寫報名資料</h2><p id="transferReminder" style="padding:12px 16px;margin-bottom:16px;background:#fff4df;color:#783b0a;border-left:4px solid #bc670e"><strong>完成匯款後，才能填寫報名資料。</strong><br>請備妥您匯款時使用的轉出帳號末五碼。</p><label>姓名（必填）<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
+<label>電子郵件（必填，用於寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
-<label>診所名稱<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
+<label>診所名稱（必填）<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
 <label>推薦業務姓名（選填）<input type="text" name="sales_name" maxlength="60" autocomplete="off" placeholder="若無推薦業務，請留白"></label>
 <label for="lineID">LINE ID（必填）</label><small id="lineHelp" style="display:block">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。請填個人 ID，不是暱稱或電話號碼。</small><input id="lineID" name="line_id" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="lineHelp" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" title="請填寫個人 LINE ID，勿填暱稱或加上 @" placeholder="例如 clinic_01">
 <fieldset style="min-width:0"><legend class="tag">匯款與發票資料</legend>
@@ -41,7 +41,7 @@
 <label for="topic">③ 如果這兩天能做出一個回去就用得上的工具，你希望它幫你做什麼？（自由填寫，選填）</label>
 <small id="example" style="display:block;margin:8px 0">例如：「每週把幾份報表合在一起，標出跟上週差最多的項目。」還沒想好也沒關係，上課時可以一起找題目。</small>
 <textarea id="topic" name="topic" maxlength="250" aria-describedby="example" placeholder="限 250 字，請勿填寫病患個資。"></textarea></fieldset>
-<label style="font-weight:400"><input name="consent" type="checkbox" required> 我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
+<label style="font-weight:400"><input name="consent" type="checkbox" required>（必填）我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
 <button id="cancelEdit" type="button" hidden style="padding:10px">取消修改並離開</button><p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出登記 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
 <div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保存報名編號，勿公開分享。待對帳期間可用登記的 Email 和此編號修改資料，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p></div></section>
 <section><b>報名問題與協助</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
