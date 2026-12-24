@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>查詢／修改報名資料｜診所 AI 助理實作工作坊｜樂衍・2027 年 1 月黎明小聚</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf6f6;color:#203237;font:17px/1.65 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:800px;margin:auto;background:white;box-shadow:0 10px 60px #164e5514}header{aspect-ratio:689/402;overflow:hidden}img{width:100%;display:block}section,footer{padding:24px 6%}h1,h2,p{margin:0}h1,h2{font:700 clamp(23px,4vw,30px)/1.4 "Noto Serif TC","Songti TC",serif;color:#162b33}h2{margin-bottom:12px}b,a,.price{color:#0568b7}small,footer{font-size:15px;color:#475e65}a{ text-underline-offset:4px}.row,.pair{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.rule{border-bottom:1px solid #bfd9d9;padding-bottom:18px;margin-bottom:18px}.tag{font-size:15px;color:#006c69;letter-spacing:.1em;font-weight:bold}.price{font-weight:750;font-size:clamp(21px,4.9vw,34px);line-height:1.4}.mint{background:#effafa;border-left:9px solid #0cb7ac}.mint strong{font-size:25px;color:#0064b3}.cta{background:#0569b6;color:white;padding:13px 20px;border-radius:10px;font:bold 18px system-ui;text-align:center;text-decoration:none;border:0;display:block;cursor:pointer;width:100%}fieldset{padding:0;border:none;margin:16px 0}legend,label{font-weight:650}legend{margin-bottom:8px}.slot{border:1px solid #a5c9cc;border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center}.slot:has(:checked){background:#e8faf8;border:2px solid #008982;padding:13px 9px}.slot b{font-size:clamp(22px,5vw,34px)}input{accent-color:#007972}input[type=text],textarea{font:inherit;border:1px solid #93b6bc;border-radius:9px;padding:12px;width:100%;display:block;margin:6px 0 16px;color:inherit;background:white}textarea{height:9em}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ec9a33}#send{background:#007954}summary{cursor:pointer;color:#006969;font-weight:bold;padding:15px 0}footer{text-align:center;background:#effafa}#draft{margin-top:20px}#copy{color:#0063aa;background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}details{border-top:1px solid #bfd9d9}address{font-style:normal;margin:8px 0 18px}@media(max-width:520px){body{font-size:16px}.row{gap:4px}section{padding:20px 5%}.pair{gap:8px}.pair small{font-size:13px}.slot{font-size:15px}}
+</style>
+<style>article{flex:1 1 240px}article p{margin-top:8px}input[type=email],select{display:block;width:100%;padding:12px;border:1px solid #93b6bc;border-radius:9px;margin:6px 0 16px;font:inherit;background:white;color:inherit}button:disabled{opacity:.6}#join{scroll-margin-top:12px}#feedback{color:#9b341e}input[type=checkbox]{width:18px;height:18px}#receipt{overflow-wrap:anywhere}nav a{text-decoration:none}</style></head><body><main><nav class="row" style="padding:16px 6%"><b>樂衍｜黎明工作坊</b><a href="./">返回課程報名頁</a></nav><section><div id="edit"><p class="tag">2027 年 1 月｜診所 AI 工作坊</p><h1>查詢／修改報名資料</h1><p id="hint" style="margin:14px 0">請輸入原報名 Email。待對帳期間可修改資料，不必重新匯款。</p><form id="lookup" method="post" autocomplete="off" style="padding:14px 16px">
+<label>原報名 Email（必填）<input type="email" name="original" required maxlength="150" autocomplete="off"></label>
+<label id="ridRow" hidden>報名編號（必填）<input type="text" name="receipt" disabled maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
+<button class="cta" type="submit">查詢我的報名單</button><small id="help">若本分頁沒有近期回執，下一步需用報名編號核對。遺失編號請洽 <a href="https://line.me/R/ti/p/%40leyan">LINE @leyan</a>。</small><p role="alert" id="lookMsg"></p></form></div><form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。待對帳期間可至查詢頁修改梯次。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇上課日期</option></select></label>
+<h2>修改報名資料</h2><label>姓名（必填）<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
+<label>電子郵件（必填，用於寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
+<input type="hidden" name="kind" value="診所">
+<label>診所/公司名稱（選填）<input type="text" name="org" autocomplete="organization" maxlength="100"></label>
+<label>推薦業務姓名（選填）<input type="text" name="sales_name" maxlength="60" autocomplete="off" placeholder="若無推薦業務，請留白"></label>
+<label for="lineID">LINE ID（必填）</label><small id="lineHelp" style="display:block">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。請填個人 ID，不是暱稱或電話號碼。</small><input id="lineID" name="line_id" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="lineHelp" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" title="請填寫個人 LINE ID，勿填暱稱或加上 @" placeholder="例如 clinic_01">
+<fieldset style="min-width:0"><legend class="tag">匯款與發票資料</legend>
+<label>匯款帳號末五碼（必填）<input name="last5" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required placeholder="轉出帳號最後 5 位，請勿填完整帳號"></label>
+<label>發票類型（必填）<select name="invoice_type" required><option value="">請選擇</option><option value="個人">個人（免填抬頭及統編）</option><option value="單位">診所／單位（需統編）</option></select></label>
+<label id="titleRow" hidden>發票抬頭（必填）<input type="text" name="invoice_title" disabled maxlength="100" pattern=".*\S.*" placeholder="請填診所或單位完整抬頭"></label>
+<label id="taxRow" hidden>統一編號（必填）<input name="tax_id" type="text" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="8 位數字" disabled></label></fieldset>
+<fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><fieldset style="min-width:0"><legend>② 到目前為止，你用 AI 做過哪些事？（可複選，必填）</legend><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="還沒用過，想從頭學">還沒用過，想從頭學</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="問問題、查資料">問問題、查資料</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="寫文章、整理文件或分析報表">寫文章、整理文件或分析報表</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做圖片、影片或簡報">做圖片、影片或簡報</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做網站、遊戲或工作小工具">做網站、遊戲或工作小工具</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="讓 AI 自動完成一連串工作">讓 AI 自動完成一連串工作</label></fieldset>
+<label for="topic">③ 如果這兩天能做出一個回去就用得上的工具，你希望它幫你做什麼？（自由填寫，選填）</label>
+<small id="example" style="display:block;margin:8px 0">例如：「每週把幾份報表合在一起，標出跟上週差最多的項目。」還沒想好也沒關係，上課時可以一起找題目。</small>
+<textarea id="topic" name="topic" maxlength="250" aria-describedby="example" placeholder="限 250 字，請勿填寫病患個資。"></textarea></fieldset>
+<label style="font-weight:400"><input name="consent" type="checkbox" required>（必填）我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
+<button id="cancelEdit" type="button" hidden style="padding:10px">取消修改並離開</button><p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出登記 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
+<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已更新原報名單</h2><p id="summary"></p><p>請截圖保存報名編號，勿公開分享。待對帳期間可修改資料。本分頁 30 分鐘內只需輸入報名 Email，其他情況請備妥報名編號，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p><a class="cta" style="margin-top:16px" href="lookup.html">查詢／修改報名資料</a><a href="https://line.me/R/ti/p/%40leyan" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:16px;padding:12px 8px;border-radius:10px;text-align:center;font-weight:700;background:#087847;color:white;text-decoration:none">聯絡樂衍官方 LINE @leyan</a></div></section>
+<section><b>報名問題與協助</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
+<footer>樂衍有限公司｜課堂以實作教學為主，實際串接費用另計。</footer></main>
+<script>
+const f=document.querySelector('#registration'),btn=f.querySelector('button.cta:not(#copyBank)'),msg=document.querySelector('#feedback'),box=document.querySelector('#receipt');
+const by=id=>document.getElementById(id);
+let verified='',editing=null;
+const panel=by('edit'),lookup=by('lookup'),notice=by('lookMsg'),search=lookup.querySelector('button');
+function recent(){
+ try{const x=JSON.parse(sessionStorage.getItem('ai27.last'));if(x&&x.until>Date.now()&&/^AI27-[A-F0-9]{12}$/.test(x.rid))return x.rid;sessionStorage.removeItem('ai27.last')}catch{}
+ return ''
+}
+function manual(){by('ridRow').hidden=false;const n=lookup.elements.receipt;n.disabled=false;n.required=true;n.focus()}
+lookup.onsubmit=async e=>{
+ e.preventDefault();if(search.disabled||panel.hidden)return;
+ const auth=Object.fromEntries(new FormData(lookup));if(by('ridRow').hidden){
+  auth.receipt=recent();
+  if(!auth.receipt){manual();notice.textContent='這個分頁沒有近期回執，請補上報名編號核對身分。';return}
+ }
+ search.disabled=true;notice.textContent='查詢中…';
+ try{
+ const r=await fetch('https://agent-1.tail6d8223.ts.net:8443/api/ai-2027-01',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,action:'lookup'}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(r.status===403){manual();notice.textContent='Email 或報名編號不符。請確認輸入的是送出後取得的編號，不是邀請碼。';return}
+ if(r.status===423){notice.textContent='這筆報名已不在待對帳階段，請洽 LINE @leyan 修改。';return}
+ if(!r.ok)throw Error();
+ const {record:x,version,slots,full}=await r.json();
+ const el=f.elements;
+ for(const key of ['name','email','org','sales_name','last5','invoice_type','invoice_title','tax_id','line_id'])el[key].value=x[key]||'';
+ syncInvoice();
+ for(const item of slots){const locked=full.includes(item)&&item!==x.session;const opt=new Option(item+(locked?'（已額滿）':''),item);opt.disabled=locked;el.session.add(opt)}
+ el.session.value=x.session;by('selectSlot').hidden=slots.length===1;
+ const answers=(x.wish||'').split('｜希望工具幫忙：'),parts=answers.shift().split('｜用過 AI 做：');
+ el.frequency.value=parts[0].replace('使用頻率：','');
+ for(const item of choices)item.checked=(parts[1]||'').includes(item.value);
+ pick(choices[0]);const topic=answers.join('｜希望工具幫忙：');el.topic.value=topic==='未填'?'':topic;
+ editing={...auth,version};lookup.reset();panel.hidden=true;
+ by('slot').textContent='原梯次：'+x.session+'｜待對帳。變更信箱後，請用新信箱查詢。';
+ f.hidden=false;btn.disabled=false;btn.textContent='儲存修改';
+ by('cancelEdit').hidden=false;f.scrollIntoView?.();notice.textContent='';
+ }catch{notice.textContent='暫時無法查詢，請稍後再試或洽 LINE @leyan。'}
+ finally{search.disabled=false}
+};
+by('cancelEdit').onclick=()=>location.reload();
+window.addEventListener('pagehide',()=>{if(editing){f.reset();f.hidden=true;editing=null;lookup.reset()}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&panel.hidden&&f.hidden&&box.hidden)location.reload()});
+function syncInvoice(){
+ const unit=f.elements.invoice_type.value==='單位',tax=f.elements.tax_id;
+ const title=f.elements.invoice_title;
+ by('titleRow').hidden=!unit;title.disabled=!unit;title.required=unit;if(!unit)title.value='';
+ by('taxRow').hidden=!unit;tax.disabled=!unit;tax.required=unit;if(!unit)tax.value='';
+}
+f.elements.invoice_type.addEventListener('change',syncInvoice);window.addEventListener('pageshow',syncInvoice);syncInvoice();
+const choices=Array.from(f.querySelectorAll('input[name=ability]'));
+function pick(box){
+ if(box.checked){if(box===choices[0])choices.slice(1).forEach(x=>x.checked=false);else choices[0].checked=false}
+ choices[0].setCustomValidity(choices.some(x=>x.checked)?'':'第②題請至少勾選一項。');
+}
+choices.forEach(x=>x.addEventListener('change',()=>pick(x)));
+pick(choices[0]);
+f.onsubmit=async e=>{
+ e.preventDefault();if(btn.disabled||!editing)return;
+ const data=Object.fromEntries(new FormData(f));data.consent=f.elements.consent.checked;if(editing)Object.assign(data,editing,{action:'update'});else return;
+ const selected=choices.filter(x=>x.checked).map(x=>x.value);
+ if(!data.frequency||!selected.length||(choices[0].checked&&selected.length>1)){msg.textContent='請確認課前小調查前兩題。';return;}
+ data.wish=['使用頻率：'+data.frequency,'用過 AI 做：'+selected.join('、'),'希望工具幫忙：'+(data.topic.trim()||'未填')].join('｜');
+ delete data.frequency;delete data.ability;delete data.topic;
+ btn.disabled=true;btn.textContent='送出中…';msg.textContent='';
+ try{
+ const r=await fetch('https://agent-1.tail6d8223.ts.net:8443/api/ai-2027-01',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
+ if(editing&&[403,412,423].includes(r.status)){msg.textContent='資料或對帳狀態已變更，未儲存。請重新查詢或洽 LINE @leyan。';return}
+ if(r.status===403){msg.textContent='邀請碼已使用或無效，請洽 LINE 客服核對。';return} if(r.status===409 && (await r.clone().json().catch(()=>null))?.error==='full'){msg.textContent='此梯次已額滿。請勿再次匯款，請聯絡 LINE 客服協助處理。';return}
+ if(r.status===409){msg.textContent='此信箱已有報名紀錄。請用原 Email 和報名編號查詢或修改。';return}
+ if(r.status===400){msg.textContent='請確認必填欄位、匯款帳號末五碼及發票資料是否正確。';return}
+ if(r.status!==(editing?200:201))throw Error();
+ const result=await r.json();if(!/^AI27-[A-F0-9]{12}$/.test(result.id))throw Error();
+ document.querySelector('#summary').textContent='2027 年 '+data.session+'｜優惠價 NT$16,200｜報名編號：'+result.id+'｜待對帳';verified='';
+ try{sessionStorage.setItem('ai27.last',JSON.stringify({rid:result.id,until:Date.now()+1800000}))}catch{}
+ if(editing){box.querySelector('h2').textContent='已更新原報名單';editing=null}f.reset();f.hidden=true;box.hidden=false;box.focus();
+ }catch{msg.textContent='尚未確認是否收件，請先洽 LINE @leyan 核對，避免重複報名。'}
+ finally{btn.disabled=false;btn.textContent=editing?'儲存修改':'送出登記 →'}
+};
+</script></body></html>

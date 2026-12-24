@@ -11,21 +11,15 @@
 <section><div class="row"><span class="tag">診所專班・每梯最多 16 人</span><strong>09:00–17:00</strong></div>
 <h1 style="margin-top:12px">1 月 8–9 日 或 1 月 16–17 日</h1>
 <address><strong>黎明小聚</strong>　臺中市南屯區干城街 115 巷 4 弄 16 號</address>
-<a class="cta" href="#join">已取得邀請碼？前往登記 ↓</a><a class="cta" style="margin-top:12px;background:#006861" href="#edit" id="editEntry">已報名？查詢／修改報名資料</a></section>
+<a class="cta" href="#join">已取得邀請碼？前往登記 ↓</a><a class="cta" style="margin-top:12px;background:#006861" href="lookup.html" id="editEntry">已報名？查詢／修改報名資料</a></section>
 <section><h2>從診所每天的交班和報表開始</h2><p class="rule">交班時怕漏掉待辦，或是每週都得重新整理診所營運報表？帶著這樣的問題來，練習把步驟交代給 AI，再親手檢查結果。課堂請用模擬資料，不帶病患個資。</p>
 <div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 取得樂衍邀請碼。輸入後，自行選擇尚有名額的梯次，完成匯款後，才能填寫報名資料。收到報名編號後，請等候客服對帳。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
 <section class="mint"><div class="row"><div><b>樂晴系統客戶</b><p>樂晴 MCP 服務 ＋ LINE 超好約</p></div><strong>免費體驗 1 個月</strong></div></section>
-<section id="join"><details id="edit" class="mint" style="padding:0;margin-bottom:24px">
-<summary class="cta" style="background:#006861">查詢／修改報名資料</summary>
-<p>請輸入上次登記的 Email 和送出後取得的報名編號，不用重新匯款。待對帳時可修改，已對帳或遺失編號請洽 <a href="https://line.me/R/ti/p/%40leyan">LINE @leyan</a>。</p>
-<form id="lookup" method="post" autocomplete="off" style="padding:14px 16px">
-<label>原報名 Email（必填）<input type="email" name="original" required maxlength="150" autocomplete="off"></label>
-<label>報名編號（必填）<input type="text" name="receipt" required maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
-<button class="cta" type="submit">查詢我的報名單</button><p role="alert" id="lookMsg"></p></form></details><span class="tag">兩日課程・每人</span><h2>匯款後登記</h2>
+<section id="join"><a href="lookup.html" style="display:block;margin-bottom:20px">已報名？查詢／修改報名資料 →</a><span class="tag">兩日課程・每人</span><h2>匯款後登記</h2>
 <div class="mint" style="padding:18px;margin:12px 0"><span id="original">原價</span> <b class="price" id="amount">NT$18,000</b><p id="paid" role="status"></p></div>
 <form id="gate" method="post"><label>樂衍邀請碼（必填）<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上樂衍邀請碼" required></label>
 <button class="cta" type="submit">驗證邀請碼，查看優惠價及收款帳號</button><p role="alert" id="err" style="color:#96321a"></p><p style="margin-top:12px">還沒有邀請碼？<a href="https://line.me/R/ti/p/%40leyan">聯絡 LINE 客服 @leyan</a></p></form>
-<form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。待對帳期間可用 Email 和報名編號修改梯次。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇上課日期</option></select></label>
+<form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。待對帳期間可至查詢頁修改梯次。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇上課日期</option></select></label>
 <div class="mint" style="padding:18px;margin:16px 0 24px" id="bankInfo">
 <h2>匯款資訊</h2><p>臺灣銀行（004）黎明分行<br>戶名：樂衍有限公司</p>
 <label for="bankNo">收款帳號</label><input id="bankNo" type="text" readonly value="079001035831" style="font-weight:700;font-size:22px;letter-spacing:.05em;margin-bottom:8px">
@@ -48,50 +42,15 @@
 <textarea id="topic" name="topic" maxlength="250" aria-describedby="example" placeholder="限 250 字，請勿填寫病患個資。"></textarea></fieldset>
 <label style="font-weight:400"><input name="consent" type="checkbox" required>（必填）我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
 <button id="cancelEdit" type="button" hidden style="padding:10px">取消修改並離開</button><p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出登記 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
-<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保存報名編號，勿公開分享。待對帳期間可用登記的 Email 和此編號修改資料，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p><a class="cta" style="margin-top:16px" href="?view=lookup#edit" target="_blank" rel="noopener noreferrer">查詢／修改報名資料</a><a href="https://line.me/R/ti/p/%40leyan" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:16px;padding:12px 8px;border-radius:10px;text-align:center;font-weight:700;background:#087847;color:white;text-decoration:none">聯絡樂衍官方 LINE @leyan</a></div></section>
+<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保存報名編號，勿公開分享。待對帳期間可修改資料。本分頁 30 分鐘內只需輸入報名 Email，其他情況請備妥報名編號，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p><a class="cta" style="margin-top:16px" href="lookup.html">查詢／修改報名資料</a><a href="https://line.me/R/ti/p/%40leyan" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:16px;padding:12px 8px;border-radius:10px;text-align:center;font-weight:700;background:#087847;color:white;text-decoration:none">聯絡樂衍官方 LINE @leyan</a></div></section>
 <section><b>報名問題與協助</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
 <footer>樂衍有限公司｜課堂以實作教學為主，實際串接費用另計。</footer></main>
 <script>
 const f=document.querySelector('#registration'),btn=f.querySelector('button.cta:not(#copyBank)'),msg=document.querySelector('#feedback'),box=document.querySelector('#receipt');
 const by=id=>document.getElementById(id),gate=by('gate'),input=by('invite'),check=gate.querySelector('button');
 let verified='',editing=null;
-const panel=by('edit'),lookup=by('lookup'),notice=by('lookMsg'),search=lookup.querySelector('button');
-function showLookup(){if(location.hash==='#edit'&&!panel.hidden){panel.open=true;panel.scrollIntoView?.()}}
-by('editEntry').onclick=e=>{
- if(panel.hidden){e.currentTarget.target='_blank';e.currentTarget.rel='noopener noreferrer';return}
- panel.open=true;panel.scrollIntoView?.()
-};
-showLookup();window.addEventListener('hashchange',showLookup);
-lookup.onsubmit=async e=>{
- e.preventDefault();if(check.disabled||search.disabled||gate.hidden)return;
- const auth=Object.fromEntries(new FormData(lookup));search.disabled=true;check.disabled=true;notice.textContent='查詢中…';
- try{
- const r=await fetch('https://agent-1.tail6d8223.ts.net:8443/api/ai-2027-01',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...auth,action:'lookup'}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
- if(r.status===403){notice.textContent='Email 或報名編號不符。請確認輸入的是送出後取得的編號，不是邀請碼。';return}
- if(r.status===423){notice.textContent='這筆報名已不在待對帳階段，請洽 LINE @leyan 修改。';return}
- if(!r.ok)throw Error();
- const {record:x,version,slots,full}=await r.json();
- const el=f.elements;
- for(const key of ['name','email','org','sales_name','last5','invoice_type','invoice_title','tax_id','line_id'])el[key].value=x[key]||'';
- syncInvoice();
- for(const item of slots){const locked=full.includes(item)&&item!==x.session;const opt=new Option(item+(locked?'（已額滿）':''),item);opt.disabled=locked;el.session.add(opt)}
- el.session.value=x.session;by('selectSlot').hidden=slots.length===1;
- const answers=(x.wish||'').split('｜希望工具幫忙：'),parts=answers.shift().split('｜用過 AI 做：');
- el.frequency.value=parts[0].replace('使用頻率：','');
- for(const item of choices)item.checked=(parts[1]||'').includes(item.value);
- pick(choices[0]);const topic=answers.join('｜希望工具幫忙：');el.topic.value=topic==='未填'?'':topic;
- editing={...auth,version};lookup.reset();panel.hidden=true;gate.hidden=true;
- by('transferReminder').hidden=true;by('bankInfo').hidden=true;by('original').parentElement.hidden=true;
- gate.parentElement.querySelector('h2').textContent='修改報名資料';
- by('slot').textContent='原梯次：'+x.session+'｜待對帳。變更信箱後，請用新信箱與原編號查詢。';
- f.hidden=false;btn.disabled=false;btn.textContent='儲存修改';
- by('cancelEdit').hidden=false;f.scrollIntoView?.();notice.textContent='';
- }catch{notice.textContent='暫時無法查詢，請稍後再試或洽 LINE @leyan。'}
- finally{search.disabled=false;check.disabled=false}
-};
-by('cancelEdit').onclick=()=>location.reload();
-window.addEventListener('pagehide',()=>{if(editing){f.reset();f.hidden=true;editing=null;lookup.reset()}});
-window.addEventListener('pageshow',e=>{if(e.persisted&&gate.hidden&&f.hidden&&box.hidden)location.reload()});
+function route(){if(location.hash==='#edit'||new URLSearchParams(location.search).get('view')==='lookup')location.replace('lookup.html')}
+route();window.addEventListener('hashchange',route);
 by('copyBank').onclick=async()=>{
  const num=by('bankNo'),out=by('copyStatus');
  try{await navigator.clipboard.writeText(num.value);out.textContent='已複製 12 位帳號，不含銀行代碼 004。'}
@@ -109,7 +68,7 @@ gate.onsubmit=async e=>{
  if(available.every(item=>full.includes(item))){by('err').textContent='可登記的梯次均已額滿，請勿匯款。已匯款請聯絡 LINE 客服。';return}
  for(const item of available){const opt=new Option(item+(full.includes(item)?'（已額滿）':''),item);opt.disabled=full.includes(item);f.elements.session.add(opt)}
  by('selectSlot').hidden=!shared;
- verified=code;panel.hidden=true;lookup.reset();gate.hidden=true;input.value='';f.elements.session.value=shared?'':session;by('slot').textContent=shared?'請自行選擇上課日期，已額滿的梯次無法選取。':'已確認梯次：2027 年 '+session;
+ verified=code;gate.hidden=true;input.value='';f.elements.session.value=shared?'':session;by('slot').textContent=shared?'請自行選擇上課日期，已額滿的梯次無法選取。':'已確認梯次：2027 年 '+session;
  by('original').innerHTML='<s>原價 NT$18,000</s>　優惠價';
  by('paid').textContent='已折抵 NT$1,800｜邀請碼僅確認優惠，匯款後再填表。';
  const start=performance.now();
@@ -149,6 +108,7 @@ f.onsubmit=async e=>{
  if(r.status!==(editing?200:201))throw Error();
  const result=await r.json();if(!/^AI27-[A-F0-9]{12}$/.test(result.id))throw Error();
  document.querySelector('#summary').textContent='2027 年 '+data.session+'｜優惠價 NT$16,200｜報名編號：'+result.id+'｜待對帳';verified='';
+ try{sessionStorage.setItem('ai27.last',JSON.stringify({rid:result.id,until:Date.now()+1800000}))}catch{}
  if(editing){box.querySelector('h2').textContent='已更新原報名單';editing=null}f.reset();f.hidden=true;box.hidden=false;box.focus();
  }catch{msg.textContent='尚未確認是否收件，請先洽 LINE @leyan 核對，避免重複報名。'}
  finally{btn.disabled=false;btn.textContent=editing?'儲存修改':'送出登記 →'}
