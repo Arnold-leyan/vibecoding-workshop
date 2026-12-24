@@ -21,7 +21,7 @@
 <label>電子郵件<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="用於聯繫課程事宜"></label>
 <input type="hidden" name="kind" value="診所">
 <label>診所名稱<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
-<label>想讓 AI 幫忙什麼？（選填）<textarea name="wish" maxlength="400" style="height:6em" placeholder="例如：整理每週營運報表。請勿填寫病患或客戶個資。"></textarea></label>
+<fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><label>② 如果要請 AI 把幾段交班訊息整理成待辦清單，哪個最像你？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="ability" required><option value="">請選擇</option><option>不知道怎麼開始</option><option>有範例可以照著做</option><option>能自己說明需求，請 AI 整理</option><option>能對照原文找出漏項，再請 AI 修正</option></select></label><label>③ 上課時，你最想先試哪一件事？（選填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="topic"><option value="">可略過</option><option>整理交班訊息與待辦</option><option>彙整報表、找出漏填項目</option><option>草擬診所公告或常見問題回覆</option><option>做一個能重複使用的小工具</option><option>還沒想好，想先看示範</option></select></label></fieldset>
 <label style="font-weight:400"><input name="consent" type="checkbox" required> 我同意樂衍有限公司將以上資料用於本次報名、課程安排及聯繫。</label>
 <p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出報名 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
 <div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保留編號，並聯絡樂衍確認名額與費用。確認前請勿匯款。</p></div></section>
@@ -33,6 +33,9 @@ btn.disabled=false;
 f.onsubmit=async e=>{
  e.preventDefault();if(btn.disabled)return;
  const data=Object.fromEntries(new FormData(f));data.consent=f.elements.consent.checked;
+ if(!data.frequency||!data.ability){msg.textContent='請完成課前小調查的前兩題。';return;}
+ data.wish=['使用頻率：'+data.frequency,'交班整理：'+data.ability,'想試的工作：'+(data.topic||'未填')].join('｜');
+ delete data.frequency;delete data.ability;delete data.topic;
  btn.disabled=true;btn.textContent='送出中…';msg.textContent='';
  try{
  const r=await fetch('https://agent-1.tail6d8223.ts.net:8443/api/ai-2027-01',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
