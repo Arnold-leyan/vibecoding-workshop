@@ -2,28 +2,65 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eaf6f6;color:#203237;font:17px/1.65 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:800px;margin:auto;background:white;box-shadow:0 10px 60px #164e5514}header{aspect-ratio:689/402;overflow:hidden}img{width:100%;display:block}section,footer{padding:24px 6%}h1,h2,p{margin:0}h1,h2{font:700 clamp(23px,4vw,30px)/1.4 "Noto Serif TC","Songti TC",serif;color:#162b33}h2{margin-bottom:12px}b,a,.price{color:#0568b7}small,footer{font-size:15px;color:#475e65}a{ text-underline-offset:4px}.row,.pair{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.rule{border-bottom:1px solid #bfd9d9;padding-bottom:18px;margin-bottom:18px}.tag{font-size:15px;color:#006c69;letter-spacing:.1em;font-weight:bold}.price{font-weight:750;font-size:clamp(21px,4.9vw,34px);line-height:1.4}.mint{background:#effafa;border-left:9px solid #0cb7ac}.mint strong{font-size:25px;color:#0064b3}.cta{background:#0569b6;color:white;padding:13px 20px;border-radius:10px;font:bold 18px system-ui;text-align:center;text-decoration:none;border:0;display:block;cursor:pointer;width:100%}fieldset{padding:0;border:none;margin:16px 0}legend,label{font-weight:650}legend{margin-bottom:8px}.slot{border:1px solid #a5c9cc;border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center}.slot:has(:checked){background:#e8faf8;border:2px solid #008982;padding:13px 9px}.slot b{font-size:clamp(22px,5vw,34px)}input{accent-color:#007972}input[type=text],textarea{font:inherit;border:1px solid #93b6bc;border-radius:9px;padding:12px;width:100%;display:block;margin:6px 0 16px;color:inherit;background:white}textarea{height:9em}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ec9a33}#send{background:#007954}summary{cursor:pointer;color:#006969;font-weight:bold;padding:15px 0}footer{text-align:center;background:#effafa}#draft{margin-top:20px}#copy{color:#0063aa;background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0}details{border-top:1px solid #bfd9d9}address{font-style:normal;margin:8px 0 18px}@media(max-width:520px){body{font-size:16px}.row{gap:4px}section{padding:20px 5%}.pair{gap:8px}.pair small{font-size:13px}.slot{font-size:15px}}
 </style>
-<style>article{flex:1 1 240px}article p{margin-top:8px}input[type=email],select{display:block;width:100%;padding:12px;border:1px solid #93b6bc;border-radius:9px;margin:6px 0 16px;font:inherit;background:white;color:inherit}button:disabled{opacity:.6}#join{scroll-margin-top:12px}#feedback{color:#9b341e}input[type=checkbox]{width:18px;height:18px}#receipt{overflow-wrap:anywhere}nav a{text-decoration:none}</style></head><body><main><nav class="row" style="padding:16px 6%"><b>樂衍｜黎明工作坊</b><a href="./">返回課程報名頁</a></nav><section><div id="edit"><p class="tag">2027 年 1 月｜診所 AI 工作坊</p><h1>查詢／修改報名資料</h1><p id="hint" style="margin:14px 0">請輸入原報名 Email。待對帳期間可修改資料，不必重新匯款。</p><form id="lookup" method="post" autocomplete="off" style="padding:14px 16px">
-<label>原報名 Email（必填）<input type="email" name="original" required maxlength="150" autocomplete="off"></label>
-<label id="ridRow" hidden>報名編號（必填）<input type="text" name="receipt" disabled maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
-<button class="cta" type="submit">查詢我的報名單</button><small id="help">若本分頁沒有近期回執，下一步需用報名編號核對。遺失編號請洽 <a href="https://line.me/R/ti/p/%40leyan">LINE @leyan</a>。</small><p role="alert" id="lookMsg"></p></form></div><form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。待對帳期間可至查詢頁修改梯次。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇上課日期</option></select></label>
-<h2>修改報名資料</h2><label>姓名（必填）<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
-<label>電子郵件（必填，用於寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
+<style>article{flex:1 1 240px}article p{margin-top:8px}input[type=email],select{display:block;width:100%;padding:12px;border:1px solid #93b6bc;border-radius:9px;margin:6px 0 16px;font:inherit;background:white;color:inherit}button:disabled{opacity:.6}#join{scroll-margin-top:12px}#feedback{color:#9b341e}input[type=checkbox]{width:18px;height:18px}#receipt{overflow-wrap:anywhere}nav a{text-decoration:none}</style><style>
+[hidden]{display:none!important}
+body{background:#e7f2f3;color:#173745;font-size:17px;overflow-wrap:anywhere}
+main{max-width:860px}nav.row{padding:10px 5%!important}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+section{padding:30px 6%}section+section{border-top:1px solid #dae9ec}
+h1,h2{font-family:inherit;letter-spacing:.01em;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,32px)}h2{font-size:clamp(21px,3vw,26px)}
+.dates,.actions,.rule.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dates{margin:16px 0 12px}.dates div{background:#edf8f7;border-radius:14px;padding:14px;color:#075e5d}
+.dates b{display:block;font-size:clamp(19px,3.8vw,26px);letter-spacing:.02em;color:#123c4a}
+.dates small{display:block;font-size:14px}.actions{margin-top:18px}
+.cta{min-height:50px;line-height:1.45;display:flex;align-items:center;justify-content:center;padding:13px 12px;font-size:17px;background:#0563aa}
+.secondary{background:white;color:#00645e;border:1.5px solid #087a74}
+button:not(:disabled),select{cursor:pointer}.cta:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid #b45509!important;outline-offset:3px}
+#video{background:#f3f9fa;padding-bottom:24px!important}
+#video video{box-shadow:0 6px 22px #153b481c}
+.rule.row{align-items:stretch!important}.rule article{background:#f2f7fb;padding:18px;border-radius:14px}
+.mint{border:1px solid #b5dfdb;border-radius:14px;background:#effaf8}
+#join,#edit,#receipt,#details,form{scroll-margin-top:18px}
+.steps{display:flex;list-style:none;gap:6px;padding:0;margin:14px 0 22px}
+.steps li{flex:1;font-size:15px;font-weight:650;text-align:center;color:#4c626d;border-top:4px solid #ccdcdf;padding-top:9px}
+.steps .on{border-color:#008579;color:#00645e}.steps [aria-current]{color:#075891;border-color:#0563aa}
+#gate,#registration{margin-top:20px}fieldset{min-inline-size:0;margin:24px 0 16px}
+#registration>fieldset,#details>fieldset{border-top:1px solid #bbd8db;padding-top:12px}
+legend.tag{font-size:19px;letter-spacing:0;padding-right:10px}
+label{display:block}label:has(input[type=checkbox]){display:flex;gap:10px;align-items:flex-start;border:1px solid #d1e2e5;padding:11px;border-radius:10px;margin:7px 0;cursor:pointer}
+label:has(input:checked){background:#ebf8f5;border-color:#13867c}input[type=checkbox]{width:21px;height:21px;margin:3px 0;flex:none}
+input:not([type=checkbox]),select,textarea{font-size:16px!important;min-height:48px;min-width:0;max-width:100%;width:100%;border-color:#819fa7}
+textarea{height:7em}#bankNo{font-size:22px!important;font-variant-numeric:tabular-nums}
+#invite{letter-spacing:.03em}#slot,#hint,#help,small{color:#415d68}
+#slot{margin-bottom:12px}#summary{padding:12px 0;font-weight:650;font-variant-numeric:tabular-nums}
+#err:not(:empty),#feedback:not(:empty),#lookMsg:not(:empty){background:#fff5e8;padding:12px;border-radius:9px;margin-top:12px}
+#cancelEdit{border:none;background:white;text-decoration:underline;color:#30546b;min-height:44px}
+.flag{display:inline-block;font:600 13px/1.6 system-ui;margin-left:6px;padding:1px 6px;border-radius:5px;background:#eaf2fb;color:#164f80;vertical-align:middle}
+.opt{background:#eef2f2;color:#465b62}#lookup{padding:12px 0!important}
+@media(max-width:580px){body{font-size:16px}section{padding:22px 5%}.actions,.rule.row{grid-template-columns:1fr;gap:10px}.dates{gap:8px}.dates div{padding:12px 10px}.steps li{font-size:14px}#bankInfo,#receipt{padding:14px!important}nav.row{font-size:15px}.mint strong{font-size:20px}}
+</style></head><body><main><nav class="row" style="padding:16px 6%"><b>樂衍｜黎明工作坊</b><a href="./">返回課程報名頁</a></nav><section><div id="edit"><p class="tag">2027 年 1 月｜診所 AI 工作坊</p><h1>查詢／修改報名資料</h1><p id="hint" style="margin:14px 0">請輸入原報名 Email。待對帳期間可修改資料，不必重新匯款。</p><form id="lookup" method="post" autocomplete="off" style="padding:14px 16px">
+<label>原報名 Email<span class="flag">必填</span><input type="email" name="original" required maxlength="150" autocomplete="off"></label>
+<label id="ridRow" hidden>報名編號<span class="flag">必填</span><input type="text" name="receipt" disabled maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
+<button class="cta" type="submit">查詢我的報名單</button><small id="help">原報名分頁 30 分鐘內只需 Email，其他情況請備妥報名編號。遺失編號請洽 <a href="https://line.me/R/ti/p/%40leyan">LINE @leyan</a>。</small><p role="alert" id="lookMsg"></p></form></div><form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>修改原單不會重複占位，也不用再匯款。</p><label id="selectSlot">上課梯次<span class="flag">必填</span><select name="session" required><option value="">請選擇上課日期</option></select></label>
+<h2>修改報名資料</h2><label>姓名<span class="flag">必填</span><input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
+<label>電子郵件<span class="flag">必填</span> <small>用於寄送發票及課程聯繫</small><input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
-<label>診所/公司名稱（選填）<input type="text" name="org" autocomplete="organization" maxlength="100"></label>
-<label>推薦業務姓名（選填）<input type="text" name="sales_name" maxlength="60" autocomplete="off" placeholder="若無推薦業務，請留白"></label>
-<label for="lineID">LINE ID（必填）</label><small id="lineHelp" style="display:block">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。請填個人 ID，不是暱稱或電話號碼。</small><input id="lineID" name="line_id" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="lineHelp" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" title="請填寫個人 LINE ID，勿填暱稱或加上 @" placeholder="例如 clinic_01">
+<label>診所/公司名稱<span class="flag opt">選填</span><input type="text" name="org" autocomplete="organization" maxlength="100"></label>
+<label>推薦業務姓名<span class="flag opt">選填</span><input type="text" name="sales_name" maxlength="60" autocomplete="off" placeholder="若無推薦業務，請留白"></label>
+<label for="lineID">LINE ID<span class="flag">必填</span></label><small id="lineHelp" style="display:block">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。請填個人 ID，不是暱稱或電話號碼。</small><input id="lineID" name="line_id" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="lineHelp" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" title="請填寫個人 LINE ID，勿填暱稱或加上 @" placeholder="例如 clinic_01">
 <fieldset style="min-width:0"><legend class="tag">匯款與發票資料</legend>
-<label>匯款帳號末五碼（必填）<input name="last5" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required placeholder="轉出帳號最後 5 位，請勿填完整帳號"></label>
-<label>發票類型（必填）<select name="invoice_type" required><option value="">請選擇</option><option value="個人">個人（免填抬頭及統編）</option><option value="單位">診所／單位（需統編）</option></select></label>
-<label id="titleRow" hidden>發票抬頭（必填）<input type="text" name="invoice_title" disabled maxlength="100" pattern=".*\S.*" placeholder="請填診所或單位完整抬頭"></label>
-<label id="taxRow" hidden>統一編號（必填）<input name="tax_id" type="text" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="8 位數字" disabled></label></fieldset>
-<fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><fieldset style="min-width:0"><legend>② 到目前為止，你用 AI 做過哪些事？（可複選，必填）</legend><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="還沒用過，想從頭學">還沒用過，想從頭學</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="問問題、查資料">問問題、查資料</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="寫文章、整理文件或分析報表">寫文章、整理文件或分析報表</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做圖片、影片或簡報">做圖片、影片或簡報</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做網站、遊戲或工作小工具">做網站、遊戲或工作小工具</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="讓 AI 自動完成一連串工作">讓 AI 自動完成一連串工作</label></fieldset>
-<label for="topic">③ 如果這兩天能做出一個回去就用得上的工具，你希望它幫你做什麼？（自由填寫，選填）</label>
+<label>匯款帳號末五碼<span class="flag">必填</span><input name="last5" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required placeholder="轉出帳號最後 5 位，請勿填完整帳號"></label>
+<label>發票類型<span class="flag">必填</span><select name="invoice_type" required><option value="">請選擇</option><option value="個人">個人（免填抬頭及統編）</option><option value="單位">診所／單位（需統編）</option></select></label>
+<label id="titleRow" hidden>發票抬頭<span class="flag">必填</span><input type="text" name="invoice_title" disabled maxlength="100" pattern=".*\S.*" placeholder="請填診所或單位完整抬頭"></label>
+<label id="taxRow" hidden>統一編號<span class="flag">必填</span><input name="tax_id" type="text" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="8 位數字" disabled></label></fieldset>
+<fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？<span class="flag">必填</span><select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><fieldset style="min-width:0"><legend>② 到目前為止，你用 AI 做過哪些事？（可複選）<span class="flag">必填</span></legend><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="還沒用過，想從頭學">還沒用過，想從頭學</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="問問題、查資料">問問題、查資料</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="寫文章、整理文件或分析報表">寫文章、整理文件或分析報表</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做圖片、影片或簡報">做圖片、影片或簡報</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做網站、遊戲或工作小工具">做網站、遊戲或工作小工具</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="讓 AI 自動完成一連串工作">讓 AI 自動完成一連串工作</label></fieldset>
+<label for="topic">③ 如果這兩天能做出一個回去就用得上的工具，你希望它幫你做什麼？<span class="flag opt">選填</span></label>
 <small id="example" style="display:block;margin:8px 0">例如：「每週把幾份報表合在一起，標出跟上週差最多的項目。」還沒想好也沒關係，上課時可以一起找題目。</small>
 <textarea id="topic" name="topic" maxlength="250" aria-describedby="example" placeholder="限 250 字，請勿填寫病患個資。"></textarea></fieldset>
-<label style="font-weight:400"><input name="consent" type="checkbox" required>（必填）我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
+<label style="font-weight:400"><input name="consent" type="checkbox" required><span class="flag">必填</span>我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
 <button id="cancelEdit" type="button" hidden style="padding:10px">取消修改並離開</button><p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出登記 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
-<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已更新原報名單</h2><p id="summary"></p><p>請截圖保存報名編號，勿公開分享。待對帳期間可修改資料。本分頁 30 分鐘內只需輸入報名 Email，其他情況請備妥報名編號，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p><a class="cta" style="margin-top:16px" href="lookup.html">查詢／修改報名資料</a><a href="https://line.me/R/ti/p/%40leyan" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:16px;padding:12px 8px;border-radius:10px;text-align:center;font-weight:700;background:#087847;color:white;text-decoration:none">聯絡樂衍官方 LINE @leyan</a></div></section>
+<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已更新原報名單</h2><p id="summary"></p><button type="button" class="cta secondary" id="copyId">複製報名編號</button><p id="idStatus" role="status"></p><p>請保存編號，勿公開分享。待對帳期間可修改資料。本分頁 30 分鐘內只需輸入報名 Email，其他情況請備妥報名編號，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p><a class="cta" style="margin-top:16px" href="lookup.html">查詢／修改報名資料</a><a href="https://line.me/R/ti/p/%40leyan" target="_blank" rel="noopener noreferrer" style="display:block;margin-top:16px;padding:12px 8px;border-radius:10px;text-align:center;font-weight:700;background:#087847;color:white;text-decoration:none">聯絡樂衍官方 LINE @leyan</a></div></section>
 <section><b>報名問題與協助</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
 <footer>樂衍有限公司｜課堂以實作教學為主，實際串接費用另計。</footer></main>
 <script>
@@ -36,6 +73,7 @@ function recent(){
  return ''
 }
 function manual(){by('ridRow').hidden=false;const n=lookup.elements.receipt;n.disabled=false;n.required=true;n.focus()}
+if(!recent()){by("ridRow").hidden=false;lookup.elements.receipt.disabled=false;lookup.elements.receipt.required=true}
 lookup.onsubmit=async e=>{
  e.preventDefault();if(search.disabled||panel.hidden)return;
  const auth=Object.fromEntries(new FormData(lookup));if(by('ridRow').hidden){
@@ -98,9 +136,10 @@ f.onsubmit=async e=>{
  if(r.status===400){msg.textContent='請確認必填欄位、匯款帳號末五碼及發票資料是否正確。';return}
  if(r.status!==(editing?200:201))throw Error();
  const result=await r.json();if(!/^AI27-[A-F0-9]{12}$/.test(result.id))throw Error();
+ by('copyId').onclick=async()=>{try{await navigator.clipboard.writeText(result.id);by('idStatus').textContent='已複製報名編號'}catch{by('idStatus').textContent='請長按複製：'+result.id}};
  document.querySelector('#summary').textContent='2027 年 '+data.session+'｜優惠價 NT$16,200｜報名編號：'+result.id+'｜待對帳';verified='';
  try{sessionStorage.setItem('ai27.last',JSON.stringify({rid:result.id,until:Date.now()+1800000}))}catch{}
- if(editing){box.querySelector('h2').textContent='已更新原報名單';editing=null}f.reset();f.hidden=true;box.hidden=false;box.focus();
+ if(editing){box.querySelector('h2').textContent='已更新原報名單';editing=null}f.reset();f.hidden=true;box.hidden=false;box.focus();box.scrollIntoView?.();
  }catch{msg.textContent='尚未確認是否收件，請先洽 LINE @leyan 核對，避免重複報名。'}
  finally{btn.disabled=false;btn.textContent=editing?'儲存修改':'送出登記 →'}
 };
