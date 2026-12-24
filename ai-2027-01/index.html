@@ -34,7 +34,7 @@
 <h2>填寫報名資料</h2><p id="transferReminder" style="padding:12px 16px;margin-bottom:16px;background:#fff4df;color:#783b0a;border-left:4px solid #bc670e"><strong>完成匯款後，才能填寫報名資料。</strong><br>請備妥您匯款時使用的轉出帳號末五碼。</p><label>姓名（必填）<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
 <label>電子郵件（必填，用於寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
-<label>診所名稱（必填）<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
+<label>診所/公司名稱（選填）<input type="text" name="org" autocomplete="organization" maxlength="100"></label>
 <label>推薦業務姓名（選填）<input type="text" name="sales_name" maxlength="60" autocomplete="off" placeholder="若無推薦業務，請留白"></label>
 <label for="lineID">LINE ID（必填）</label><small id="lineHelp" style="display:block">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。請填個人 ID，不是暱稱或電話號碼。</small><input id="lineID" name="line_id" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="lineHelp" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" title="請填寫個人 LINE ID，勿填暱稱或加上 @" placeholder="例如 clinic_01">
 <fieldset style="min-width:0"><legend class="tag">匯款與發票資料</legend>
