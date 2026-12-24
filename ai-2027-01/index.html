@@ -21,7 +21,10 @@
 <label>電子郵件<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="用於聯繫課程事宜"></label>
 <input type="hidden" name="kind" value="診所">
 <label>診所名稱<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
-<fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><label>② 如果要請 AI 把幾段交班訊息整理成待辦清單，哪個最像你？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="ability" required><option value="">請選擇</option><option>不知道怎麼開始</option><option>有範例可以照著做</option><option>能自己說明需求，請 AI 整理</option><option>能對照原文找出漏項，再請 AI 修正</option></select></label><label>③ 上課時，你最想先試哪一件事？（選填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="topic"><option value="">可略過</option><option>整理交班訊息與待辦</option><option>彙整報表、找出漏填項目</option><option>草擬診所公告或常見問題回覆</option><option>做一個能重複使用的小工具</option><option>還沒想好，想先看示範</option></select></label></fieldset>
+<fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><fieldset style="min-width:0"><legend>② 到目前為止，你用 AI 做過哪些事？（可複選，必填）</legend><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="還沒用過，想從頭學">還沒用過，想從頭學</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="問問題、查資料">問問題、查資料</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="寫文章、整理文件或分析報表">寫文章、整理文件或分析報表</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做圖片、影片或簡報">做圖片、影片或簡報</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做網站、遊戲或工作小工具">做網站、遊戲或工作小工具</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="讓 AI 自動完成一連串工作">讓 AI 自動完成一連串工作</label></fieldset>
+<label for="topic">③ 如果這兩天能做出一個回去就用得上的工具，你希望它幫你做什麼？（自由填寫，選填）</label>
+<small id="example" style="display:block;margin:8px 0">例如：「每週把幾份報表合在一起，標出跟上週差最多的項目。」還沒想好也沒關係，上課時可以一起找題目。</small>
+<textarea id="topic" name="topic" maxlength="250" aria-describedby="example" placeholder="限 250 字，請勿填寫病患個資。"></textarea></fieldset>
 <label style="font-weight:400"><input name="consent" type="checkbox" required> 我同意樂衍有限公司將以上資料用於本次報名、課程安排及聯繫。</label>
 <p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出報名 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
 <div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保留編號，並聯絡樂衍確認名額與費用。確認前請勿匯款。</p></div></section>
@@ -30,11 +33,19 @@
 <script>
 const f=document.querySelector('form'),btn=f.querySelector('button'),msg=document.querySelector('#feedback'),box=document.querySelector('#receipt');
 btn.disabled=false;
+const choices=Array.from(f.querySelectorAll('input[name=ability]'));
+function pick(box){
+ if(box.checked){if(box===choices[0])choices.slice(1).forEach(x=>x.checked=false);else choices[0].checked=false}
+ choices[0].setCustomValidity(choices.some(x=>x.checked)?'':'第②題請至少勾選一項。');
+}
+choices.forEach(x=>x.addEventListener('change',()=>pick(x)));
+pick(choices[0]);
 f.onsubmit=async e=>{
  e.preventDefault();if(btn.disabled)return;
  const data=Object.fromEntries(new FormData(f));data.consent=f.elements.consent.checked;
- if(!data.frequency||!data.ability){msg.textContent='請完成課前小調查的前兩題。';return;}
- data.wish=['使用頻率：'+data.frequency,'交班整理：'+data.ability,'想試的工作：'+(data.topic||'未填')].join('｜');
+ const selected=choices.filter(x=>x.checked).map(x=>x.value);
+ if(!data.frequency||!selected.length||(choices[0].checked&&selected.length>1)){msg.textContent='請確認課前小調查前兩題。';return;}
+ data.wish=['使用頻率：'+data.frequency,'用過 AI 做：'+selected.join('、'),'希望工具幫忙：'+(data.topic.trim()||'未填')].join('｜');
  delete data.frequency;delete data.ability;delete data.topic;
  btn.disabled=true;btn.textContent='送出中…';msg.textContent='';
  try{
