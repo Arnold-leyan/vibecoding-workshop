@@ -8,7 +8,7 @@
 <address><strong>黎明小聚</strong>　臺中市南屯區干城街 115 巷 4 弄 16 號</address>
 <a class="cta" href="#join">已取得邀請碼？前往登記 ↓</a></section>
 <section><h2>從診所每天的交班和報表開始</h2><p class="rule">交班時怕漏掉待辦，或是每週都得重新整理診所營運報表？帶著這樣的問題來，練習把步驟交代給 AI，再親手檢查結果。課堂請用模擬資料，不帶病患個資。</p>
-<div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 取得樂衍邀請碼。輸入後，自行選擇尚有名額的梯次，依頁面資訊匯款，再填表送出。收到報名編號後，請等候客服對帳。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
+<div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 取得樂衍邀請碼。輸入後，自行選擇尚有名額的梯次，完成匯款後，才能填寫報名資料。收到報名編號後，請等候客服對帳。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
 <section class="mint"><div class="row"><div><b>樂晴系統客戶</b><p>樂晴 MCP 服務 ＋ LINE 超好約</p></div><strong>免費體驗 1 個月</strong></div></section>
 <section id="join"><details id="edit" class="mint" style="padding:0 16px;margin-bottom:24px">
 <summary>已報名？查詢／修改報名單</summary>
@@ -25,8 +25,8 @@
 <h2>匯款資訊</h2><p>臺灣銀行（004）黎明分行<br>戶名：樂衍有限公司</p>
 <label for="bankNo">收款帳號</label><input id="bankNo" type="text" readonly value="079001035831" style="font-weight:700;font-size:22px;letter-spacing:.05em;margin-bottom:8px">
 <button id="copyBank" type="button" class="cta">複製帳號</button><p id="copyStatus" role="status"></p>
-<small>請先選擇尚有名額的梯次再匯款。成功送出登記才保留名額。已匯款者請勿重複付款。下方請填您轉出帳號的末五碼。</small></div>
-<h2>填寫學員資料</h2><label>姓名<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
+<p style="margin:14px 0 6px;color:#85420d;font-weight:700">請先完成匯款，再填寫下方報名資料。</p><small>請先選擇尚有名額的梯次再匯款。成功送出登記才保留名額。已匯款者請勿重複付款。下方請填您轉出帳號的末五碼。</small></div>
+<h2>填寫報名資料</h2><p id="transferReminder" style="padding:12px 16px;margin-bottom:16px;background:#fff4df;color:#783b0a;border-left:4px solid #bc670e"><strong>完成匯款後，才能填寫報名資料。</strong><br>請備妥您匯款時使用的轉出帳號末五碼。</p><label>姓名<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
 <label>電子郵件（寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
 <label>診所名稱<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
@@ -72,7 +72,7 @@ lookup.onsubmit=async e=>{
  for(const item of choices)item.checked=(parts[1]||'').includes(item.value);
  pick(choices[0]);const topic=answers.join('｜希望工具幫忙：');el.topic.value=topic==='未填'?'':topic;
  editing={...auth,version};lookup.reset();panel.hidden=true;gate.hidden=true;
- by('bankInfo').hidden=true;by('original').parentElement.hidden=true;
+ by('transferReminder').hidden=true;by('bankInfo').hidden=true;by('original').parentElement.hidden=true;
  gate.parentElement.querySelector('h2').textContent='修改報名資料';
  by('slot').textContent='原梯次：'+x.session+'｜待對帳。變更信箱後，請用新信箱與原編號查詢。';
  f.hidden=false;btn.disabled=false;btn.textContent='儲存修改';
