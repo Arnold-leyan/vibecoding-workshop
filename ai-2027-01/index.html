@@ -8,24 +8,30 @@
 <address><strong>黎明小聚</strong>　臺中市南屯區干城街 115 巷 4 弄 16 號</address>
 <a class="cta" href="#join">已取得邀請碼？前往登記 ↓</a></section>
 <section><h2>從診所每天的交班和報表開始</h2><p class="rule">交班時怕漏掉待辦，或是每週都得重新整理診所營運報表？帶著這樣的問題來，練習把步驟交代給 AI，再親手檢查結果。課堂請用模擬資料，不帶病患個資。</p>
-<div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 確認梯次與費用，依客服通知匯款。核帳後，客服會傳給您登記邀請碼。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
+<div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 確認梯次與費用，取得匯款資訊及邀請碼。請先完成匯款，再輸入邀請碼填寫資料；收到報名編號後，請等候客服對帳。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
 <section class="mint"><div class="row"><div><b>樂晴系統客戶</b><p>樂晴 MCP 服務 ＋ LINE 超好約</p></div><strong>免費體驗 1 個月</strong></div></section>
-<section id="join"><span class="tag">兩日課程・每人</span><h2>付款後登記</h2>
+<section id="join"><span class="tag">兩日課程・每人</span><h2>匯款後登記</h2>
 <div class="mint" style="padding:18px;margin:12px 0"><span id="original">原價</span> <b class="price" id="amount">NT$18,000</b><p id="paid" role="status"></p></div>
 <form id="gate" method="post"><label>客服邀請碼<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上 LINE 客服提供的邀請碼" required></label>
 <button class="cta" type="submit">驗證邀請碼，查看優惠價</button><p role="alert" id="err" style="color:#96321a"></p><p style="margin-top:12px">還沒有邀請碼？<a href="https://line.me/R/ti/p/%40leyan">聯絡 LINE 客服 @leyan</a></p></form>
 <form method="post" id="registration" hidden><h2>填寫學員資料</h2><p id="slot"></p><p>每個信箱限登記一次。梯次有誤請先聯絡客服。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇客服確認的梯次</option></select></label>
 <label>姓名<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
-<label>電子郵件<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="用於聯繫課程事宜"></label>
+<label>電子郵件（寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
 <label>診所名稱<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
+<label>LINE 顯示名稱（必填）<input name="line_name" type="text" required maxlength="80" pattern=".*\S.*" placeholder="與官方 LINE 聯繫時使用的暱稱，非 ID"></label>
+<fieldset style="min-width:0"><legend class="tag">匯款與發票資料</legend>
+<label>匯款帳號末五碼（必填）<input name="last5" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required placeholder="轉出帳號最後 5 位，請勿填完整帳號"></label>
+<label>發票類型（必填）<select name="invoice_type" required><option value="">請選擇</option><option value="個人">個人（不填統編）</option><option value="單位">診所／單位（需統編）</option></select></label>
+<label>發票抬頭（必填）<input type="text" name="invoice_title" required maxlength="100" pattern=".*\S.*" placeholder="個人姓名或單位完整抬頭"></label>
+<label id="taxRow" hidden>統一編號（必填）<input name="tax_id" type="text" maxlength="8" pattern="[0-9]{8}" inputmode="numeric" placeholder="8 位數字" disabled></label></fieldset>
 <fieldset style="min-width:0"><legend class="tag">課前小調查｜沒用過 AI 也歡迎參加</legend><label>① 最近一個月，你多常使用 ChatGPT、Gemini 這類 AI 工具？（必填）<select style="min-width:0;max-width:100%;text-overflow:ellipsis" name="frequency" required><option value="">請選擇</option><option>從來沒用過</option><option>以前用過，最近一個月沒用</option><option>最近一個月用了幾次</option><option>每週都用，但不是每天</option><option>幾乎每天都用</option></select></label><fieldset style="min-width:0"><legend>② 到目前為止，你用 AI 做過哪些事？（可複選，必填）</legend><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="還沒用過，想從頭學">還沒用過，想從頭學</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="問問題、查資料">問問題、查資料</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="寫文章、整理文件或分析報表">寫文章、整理文件或分析報表</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做圖片、影片或簡報">做圖片、影片或簡報</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="做網站、遊戲或工作小工具">做網站、遊戲或工作小工具</label><label style="display:flex;align-items:center;gap:9px;min-height:44px;font-weight:400"><input style="flex:none" type="checkbox" name="ability" value="讓 AI 自動完成一連串工作">讓 AI 自動完成一連串工作</label></fieldset>
 <label for="topic">③ 如果這兩天能做出一個回去就用得上的工具，你希望它幫你做什麼？（自由填寫，選填）</label>
 <small id="example" style="display:block;margin:8px 0">例如：「每週把幾份報表合在一起，標出跟上週差最多的項目。」還沒想好也沒關係，上課時可以一起找題目。</small>
 <textarea id="topic" name="topic" maxlength="250" aria-describedby="example" placeholder="限 250 字，請勿填寫病患個資。"></textarea></fieldset>
-<label style="font-weight:400"><input name="consent" type="checkbox" required> 我同意樂衍有限公司將以上資料用於本次報名、課程安排及聯繫。</label>
+<label style="font-weight:400"><input name="consent" type="checkbox" required> 我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
 <p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出登記 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
-<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保留編號，請勿重複匯款。</p></div></section>
+<div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請保留報名編號，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p></div></section>
 <section><b>名額確認與轉梯諮詢</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
 <footer>樂衍有限公司｜課堂以實作教學為主，實際串接費用另計。</footer></main>
 <script>
@@ -44,13 +50,18 @@ gate.onsubmit=async e=>{
  by('selectSlot').hidden=!shared;
  verified=code;gate.hidden=true;input.value='';f.elements.session.value=shared?'':session;by('slot').textContent=shared?'請選擇與客服約定的上課梯次。':'已確認梯次：2027 年 '+session;
  by('original').innerHTML='<s>原價 NT$18,000</s>　優惠價';
- by('paid').textContent=shared?'已折抵 NT$1,800｜送出後待客服核對，請勿重複匯款。':'已折抵 NT$1,800｜已核帳，無須再次匯款。';
+ by('paid').textContent='已折抵 NT$1,800｜邀請碼僅確認優惠，匯款後再填表。';
  const start=performance.now();
  function tick(t){const k=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,(t-start)/720));by('amount').textContent='NT$'+Math.round(fee+(18000-fee)*(1-k)**3).toLocaleString('en-US');if(k<1)requestAnimationFrame(tick)}
  f.hidden=false;btn.disabled=false;tick(start);
  }catch{by('err').textContent='目前無法驗證，請稍後再試或洽 LINE 客服。'}
  finally{input.readOnly=false;check.disabled=false}
 };
+function syncInvoice(){
+ const unit=f.elements.invoice_type.value==='單位',tax=f.elements.tax_id;
+ by('taxRow').hidden=!unit;tax.disabled=!unit;tax.required=unit;if(!unit)tax.value='';
+}
+f.elements.invoice_type.addEventListener('change',syncInvoice);window.addEventListener('pageshow',syncInvoice);syncInvoice();
 const choices=Array.from(f.querySelectorAll('input[name=ability]'));
 function pick(box){
  if(box.checked){if(box===choices[0])choices.slice(1).forEach(x=>x.checked=false);else choices[0].checked=false}
@@ -69,10 +80,10 @@ f.onsubmit=async e=>{
  try{
  const r=await fetch('https://agent-1.tail6d8223.ts.net:8443/api/ai-2027-01',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
  if(r.status===403){msg.textContent='邀請碼已使用或無效，請洽 LINE 客服核對。';return} if(r.status===409){msg.textContent='此信箱已有報名紀錄。如需確認或改梯次，請洽 LINE @leyan。';return}
- if(r.status===400){msg.textContent='請確認姓名、診所名稱、信箱及梯次是否填寫完整。';return}
+ if(r.status===400){msg.textContent='請確認必填欄位、匯款帳號末五碼及發票資料是否正確。';return}
  if(r.status!==201)throw Error();
  const result=await r.json();if(!/^AI27-[A-F0-9]{12}$/.test(result.id))throw Error();
- document.querySelector('#summary').textContent='2027 年 '+data.session+'｜優惠價 NT$16,200｜報名編號：'+result.id+(result.shared?'｜待客服核對':'');verified='';
+ document.querySelector('#summary').textContent='2027 年 '+data.session+'｜優惠價 NT$16,200｜報名編號：'+result.id+'｜待對帳';verified='';
  f.hidden=true;box.hidden=false;box.focus();
  }catch{msg.textContent='尚未確認是否收件，請先洽 LINE @leyan 核對，避免重複報名。'}
  finally{btn.disabled=false;btn.textContent='送出登記 →'}
