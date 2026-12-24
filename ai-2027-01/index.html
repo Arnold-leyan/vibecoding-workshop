@@ -8,7 +8,7 @@
 <address><strong>黎明小聚</strong>　臺中市南屯區干城街 115 巷 4 弄 16 號</address>
 <a class="cta" href="#join">已取得邀請碼？前往登記 ↓</a></section>
 <section><h2>從診所每天的交班和報表開始</h2><p class="rule">交班時怕漏掉待辦，或是每週都得重新整理診所營運報表？帶著這樣的問題來，練習把步驟交代給 AI，再親手檢查結果。課堂請用模擬資料，不帶病患個資。</p>
-<div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 確認梯次與費用，取得匯款資訊及邀請碼。輸入邀請碼查看收款帳號，確認名額並完成匯款後再填表；收到報名編號後，請等候客服對帳。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
+<div class="row rule" style="align-items:start"><article><b>DAY 01　和 AI 做出第一版</b><p>練習說明需求、分組實作，再把每天重複的工作拆成 AI 可以協助的步驟。</p></article><article><b>DAY 02　打造自己的工作小工具</b><p>從交接清單或報表摘要開始，用模擬資料試跑，請同學試用，再修正容易漏掉的地方。</p></article></div><p class="rule">請先洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a> 取得樂衍邀請碼。輸入後，自行選擇尚有名額的梯次，依頁面資訊匯款，再填表送出。收到報名編號後，請等候客服對帳。</p><div class="row"><strong>iPAS 證照講師帶課</strong><span>課前一對一設定</span><span>課後一個月 LINE 答疑</span></div></section>
 <section class="mint"><div class="row"><div><b>樂晴系統客戶</b><p>樂晴 MCP 服務 ＋ LINE 超好約</p></div><strong>免費體驗 1 個月</strong></div></section>
 <section id="join"><details id="edit" class="mint" style="padding:0 16px;margin-bottom:24px">
 <summary>已報名？查詢／修改報名單</summary>
@@ -20,12 +20,12 @@
 <div class="mint" style="padding:18px;margin:12px 0"><span id="original">原價</span> <b class="price" id="amount">NT$18,000</b><p id="paid" role="status"></p></div>
 <form id="gate" method="post"><label>樂衍邀請碼<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上樂衍邀請碼" required></label>
 <button class="cta" type="submit">驗證邀請碼，查看優惠價及收款帳號</button><p role="alert" id="err" style="color:#96321a"></p><p style="margin-top:12px">還沒有邀請碼？<a href="https://line.me/R/ti/p/%40leyan">聯絡 LINE 客服 @leyan</a></p></form>
-<form method="post" id="registration" hidden><h2>確認上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。梯次有誤請先聯絡客服。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇客服確認的梯次</option></select></label>
+<form method="post" id="registration" hidden><h2>上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。待對帳期間可用 Email 和報名編號修改梯次。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇上課日期</option></select></label>
 <div class="mint" style="padding:18px;margin:16px 0 24px" id="bankInfo">
 <h2>匯款資訊</h2><p>臺灣銀行（004）黎明分行<br>戶名：樂衍有限公司</p>
 <label for="bankNo">收款帳號</label><input id="bankNo" type="text" readonly value="079001035831" style="font-weight:700;font-size:22px;letter-spacing:.05em;margin-bottom:8px">
 <button id="copyBank" type="button" class="cta">複製帳號</button><p id="copyStatus" role="status"></p>
-<small>請先向 LINE 客服確認名額再匯款。已匯款者請勿重複付款。下方請填您轉出帳號的末五碼。</small></div>
+<small>請先選擇尚有名額的梯次再匯款。成功送出登記才保留名額。已匯款者請勿重複付款。下方請填您轉出帳號的末五碼。</small></div>
 <h2>填寫學員資料</h2><label>姓名<input type="text" name="name" autocomplete="name" required maxlength="40" pattern=".*\S.*"></label>
 <label>電子郵件（寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
@@ -44,7 +44,7 @@
 <label style="font-weight:400"><input name="consent" type="checkbox" required> 我同意樂衍有限公司將以上資料用於本次報名、匯款對帳、開立及寄送發票、課程安排與聯繫。</label>
 <button id="cancelEdit" type="button" hidden style="padding:10px">取消修改並離開</button><p id="feedback" role="alert"></p><button class="cta" style="margin-top:18px" disabled>送出登記 →</button><noscript>請開啟 JavaScript 後再報名。</noscript></form>
 <div class="mint" hidden id="receipt" tabindex="-1" style="padding:20px"><h2>已收到報名資料</h2><p id="summary"></p><p>請截圖保存報名編號，勿公開分享。待對帳期間可用登記的 Email 和此編號修改資料，無須重複匯款。確認入帳後，工作人員將透過 LINE 傳送上課資料，發票另寄至您填寫的電子信箱。</p></div></section>
-<section><b>名額確認與轉梯諮詢</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
+<section><b>報名問題與協助</b><p>請洽 <a href="https://line.me/R/ti/p/%40leyan">官方 LINE @leyan</a>，已報名者請提供報名編號。</p></section>
 <footer>樂衍有限公司｜課堂以實作教學為主，實際串接費用另計。</footer></main>
 <script>
 const f=document.querySelector('#registration'),btn=f.querySelector('button.cta:not(#copyBank)'),msg=document.querySelector('#feedback'),box=document.querySelector('#receipt');
@@ -100,7 +100,7 @@ gate.onsubmit=async e=>{
  if(available.every(item=>full.includes(item))){by('err').textContent='可登記的梯次均已額滿，請勿匯款。已匯款請聯絡 LINE 客服。';return}
  for(const item of available){const opt=new Option(item+(full.includes(item)?'（已額滿）':''),item);opt.disabled=full.includes(item);f.elements.session.add(opt)}
  by('selectSlot').hidden=!shared;
- verified=code;panel.hidden=true;lookup.reset();gate.hidden=true;input.value='';f.elements.session.value=shared?'':session;by('slot').textContent=shared?'請選擇與客服約定的上課梯次。':'已確認梯次：2027 年 '+session;
+ verified=code;panel.hidden=true;lookup.reset();gate.hidden=true;input.value='';f.elements.session.value=shared?'':session;by('slot').textContent=shared?'請自行選擇上課日期，已額滿的梯次無法選取。':'已確認梯次：2027 年 '+session;
  by('original').innerHTML='<s>原價 NT$18,000</s>　優惠價';
  by('paid').textContent='已折抵 NT$1,800｜邀請碼僅確認優惠，匯款後再填表。';
  const start=performance.now();
@@ -135,7 +135,7 @@ f.onsubmit=async e=>{
  const r=await fetch('https://agent-1.tail6d8223.ts.net:8443/api/ai-2027-01',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});
  if(editing&&[403,412,423].includes(r.status)){msg.textContent='資料或對帳狀態已變更，未儲存。請重新查詢或洽 LINE @leyan。';return}
  if(r.status===403){msg.textContent='邀請碼已使用或無效，請洽 LINE 客服核對。';return} if(r.status===409 && (await r.clone().json().catch(()=>null))?.error==='full'){msg.textContent='此梯次已額滿。請勿再次匯款，請聯絡 LINE 客服協助處理。';by('bankInfo').hidden=true;return}
- if(r.status===409){msg.textContent='此信箱已有報名紀錄。如需確認或改梯次，請洽 LINE @leyan。';return}
+ if(r.status===409){msg.textContent='此信箱已有報名紀錄。請用原 Email 和報名編號查詢或修改。';return}
  if(r.status===400){msg.textContent='請確認必填欄位、匯款帳號末五碼及發票資料是否正確。';return}
  if(r.status!==(editing?200:201))throw Error();
  const result=await r.json();if(!/^AI27-[A-F0-9]{12}$/.test(result.id))throw Error();
