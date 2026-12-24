@@ -19,7 +19,7 @@
 <label>電子郵件（寄送發票及課程聯繫）<input type="email" name="email" autocomplete="email" required maxlength="150" placeholder="請填寫可收取電子發票的信箱"></label>
 <input type="hidden" name="kind" value="診所">
 <label>診所名稱<input type="text" name="org" autocomplete="organization" required maxlength="100" pattern=".*\S.*"></label>
-<label>LINE 顯示名稱（必填）<input name="line_name" type="text" required maxlength="80" pattern=".*\S.*" placeholder="與官方 LINE 聯繫時使用的暱稱，非 ID"></label>
+<label for="lineID">LINE ID（必填）</label><small id="lineHelp" style="display:block">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。請填個人 ID，不是暱稱或電話號碼。</small><input id="lineID" name="line_id" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="lineHelp" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" title="請填寫個人 LINE ID，勿填暱稱或加上 @" placeholder="例如 clinic_01">
 <fieldset style="min-width:0"><legend class="tag">匯款與發票資料</legend>
 <label>匯款帳號末五碼（必填）<input name="last5" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required placeholder="轉出帳號最後 5 位，請勿填完整帳號"></label>
 <label>發票類型（必填）<select name="invoice_type" required><option value="">請選擇</option><option value="個人">個人（不填統編）</option><option value="單位">診所／單位（需統編）</option></select></label>
