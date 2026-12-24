@@ -15,10 +15,10 @@
 <p>請輸入上次登記的 Email 和送出後取得的報名編號，不用重新匯款。待對帳時可修改，已對帳或遺失編號請洽 <a href="https://line.me/R/ti/p/%40leyan">LINE @leyan</a>。</p>
 <form id="lookup" method="post" autocomplete="off" style="padding:14px 0">
 <label>原報名 Email<input type="email" name="original" required maxlength="150" autocomplete="off"></label>
-<label>報名編號<input type="text" name="receipt" required maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非客服邀請碼"></label>
+<label>報名編號<input type="text" name="receipt" required maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="AI27- 開頭，非樂衍邀請碼"></label>
 <button class="cta" type="submit">查詢我的報名單</button><p role="alert" id="lookMsg"></p></form></details><span class="tag">兩日課程・每人</span><h2>匯款後登記</h2>
 <div class="mint" style="padding:18px;margin:12px 0"><span id="original">原價</span> <b class="price" id="amount">NT$18,000</b><p id="paid" role="status"></p></div>
-<form id="gate" method="post"><label>客服邀請碼<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上 LINE 客服提供的邀請碼" required></label>
+<form id="gate" method="post"><label>樂衍邀請碼<input type="text" id="invite" maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="請貼上樂衍邀請碼" required></label>
 <button class="cta" type="submit">驗證邀請碼，查看優惠價及收款帳號</button><p role="alert" id="err" style="color:#96321a"></p><p style="margin-top:12px">還沒有邀請碼？<a href="https://line.me/R/ti/p/%40leyan">聯絡 LINE 客服 @leyan</a></p></form>
 <form method="post" id="registration" hidden><h2>確認上課梯次</h2><p id="slot"></p><p>每個信箱限登記一次。梯次有誤請先聯絡客服。</p><label id="selectSlot">上課梯次（必填）<select name="session" required><option value="">請選擇客服確認的梯次</option></select></label>
 <div class="mint" style="padding:18px;margin:16px 0 24px" id="bankInfo">
