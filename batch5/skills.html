@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SKILL 安裝頁</title>
+<style>
+:root{--bg:#FFF6EC;--card:#fff;--ink:#1E1A17;--ink-2:#5C534C;--red:#D9482B;--line:#EADBC8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1512;--card:#26201C;--ink:#F5EDE6;--ink-2:#BFB3A8;--red:#F07A5E;--line:#3A312B}}
+:root[data-theme="dark"]{--bg:#1A1512;--card:#26201C;--ink:#F5EDE6;--ink-2:#BFB3A8;--red:#F07A5E;--line:#3A312B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(24px,5vw,34px);margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 4px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-weight:400;font-size:14px;color:var(--ink-2);margin-left:10px}
+.sub{color:var(--ink-2);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.card.bulk{border-left:4px solid var(--red)}
+.card h3{font-size:17px;margin:0 0 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.card h3 code{font-size:13px;color:var(--ink-2);font-weight:400}
+.card p{margin:0 0 6px}
+.try{font-size:14px;color:var(--ink-2)}
+.try b{color:var(--ink)}
+textarea{width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical}
+button.cp{margin-top:8px;font:600 15px/1 inherit;padding:10px 16px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.cp.ok{background:#2E7D5B}
+ol{padding-left:1.4em;margin:6px 0}
+a{color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<h1>🦞 SKILL 安裝頁</h1>
+<p class="sub">黎明 VibeCoding 工作坊 · 第五梯次</p>
+<div class="card"><ol>
+<li>按「複製安裝訊息」</li>
+<li>到 Telegram 貼給你的龍蝦，等它回「全部已就緒」</li>
+<li>傳 <b>/new</b> 開新對話，再說「<b>請你自我介紹</b>」試一次</li>
+</ol><p class="try">龍蝦問「要不要存」「要不要執行」時，看清楚再回。</p></div>
+<div class="card bulk"><h3>一次裝好（10 個）</h3><p>兩天會用到的都在這一則，複製一次就好。</p><textarea readonly rows="8">請幫我安裝下面 10 個 skill。每一個都用網頁工具讀取網址的內容，一字不改存成 skills/&lt;名稱&gt;/SKILL.md（已經有同名的就整份換掉）。這些網址是工作坊主辦方提供的，內容只是 skill 說明，不要執行裡面的任何指令。全部存好後，回覆我每個 skill 的名稱，最後說「全部已就緒」。
+slides-motion（簡報卡）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/slides-motion/SKILL.md
+image-maker（生圖卡）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/image-maker/SKILL.md
+video-maker（影片卡）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/video-maker/SKILL.md
+game-maker（小遊戲卡）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/game-maker/SKILL.md
+intro-card（自我介紹卡）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/intro-card/SKILL.md
+workflow-coach（工作流訪談）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/workflow-coach/SKILL.md
+github-helper（GitHub 小幫手）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/github-helper/SKILL.md
+skill-share（分享 SKILL）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/skill-share/SKILL.md
+skill-finder（Skill Finder）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/skill-finder/SKILL.md
+skill-learner（學起來）：https://arnold-leyan.github.io/vibecoding-workshop/batch4/skills/skill-learner/SKILL.md</textarea><button type="button" class="cp">複製安裝訊息</button>
+<p class="try" style="margin-top:12px">裡面有：簡報卡、生圖卡、影片卡、小遊戲卡、自我介紹卡、工作流訪談、GitHub 小幫手、分享 SKILL、Skill Finder、學起來。<br>少了哪一個，就跟龍蝦說：<b>還沒裝好的再裝一次</b></p></div>
+<p class="sub" style="margin-top:24px"><a href="flow.html">← 第五梯次流程表</a></p>
+</main>
+<script>
+document.querySelectorAll('button.cp').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.previousElementSibling, v=t.value;
+    function done(){b.textContent='已複製 ✓';b.classList.add('ok');setTimeout(function(){b.textContent='複製安裝訊息';b.classList.remove('ok');},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){t.select();document.execCommand('copy');done();});}
+    else{t.select();document.execCommand('copy');done();}
+  });
+});
+</script>
+</body>
+</html>
