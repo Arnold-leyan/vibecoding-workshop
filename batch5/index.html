@@ -9,4 +9,44 @@ body{margin:0;background:#faf6ea;color:#113e35;font:17px/1.65 system-ui,sans-ser
 <p>2026 年 12 月 28–29 日　09:00–17:00<br>干城街辦公室</p>
 <nav><a href="day1/"><small>↗</small>DAY 01　12.28（一）<b>打造你的 AI 助理</b>從第一個指令到拆解工作流程 · 9 章</a>
 <a href="day2/"><small>↗</small>DAY 02　12.29（二）<b>把想法做成網頁</b>從前端實作到作品發表與分享 · 7 章</a></nav>
-<footer><a href="flow.html">兩天課程流程表</a><a href="https://youtu.be/CoNYlr3SpVY">Telegram 機器人教學</a><a href="https://github.com/signup">註冊 GitHub</a><a href="overview.html">活動與報名</a></footer></main></html>
+<footer><a href="flow.html">兩天課程流程表</a><a href="https://youtu.be/CoNYlr3SpVY">Telegram 機器人教學</a><a href="https://github.com/signup">註冊 GitHub</a><a href="overview.html">活動與報名</a></footer></main><style>
+#lessonVideo{background:#101614;color:white;border:none;border-radius:14px;padding:10px;width:min(94vw,1200px);max-width:96vw;box-sizing:border-box}
+#lessonVideo::backdrop{background:#000c}
+#lessonVideo header{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 12px;gap:10px}
+#lessonVideo button,#lessonVideo a{position:static;font:16px sans-serif;color:white;cursor:pointer}
+#lessonVideo button{background:#325f52;padding:10px 16px;border:0;border-radius:8px}
+#lessonVideo iframe{display:block;width:100%;height:min(73dvh,52vw);border:none}
+#lessonVideo.vertical iframe{height:76dvh}
+</style>
+<script>
+(()=>{
+const box=document.createElement('dialog');
+box.id='lessonVideo';box.setAttribute('aria-label','課程影片');
+box.innerHTML='<header><a target="_blank" rel="noopener">無法播放？到 YouTube 看</a><button type="button">關閉 ×</button></header>';
+document.body.append(box);
+const close=()=>{box.querySelector('iframe')?.remove();box.close()};
+box.querySelector('button').onclick=close;
+box.oncancel=e=>{e.preventDefault();close()};
+box.onclick=e=>{if(e.target===box)close()};
+window.addEventListener('keydown',e=>{if(box.open){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();close()}}},true);
+document.querySelectorAll('a[href]').forEach(a=>{
+ const u=new URL(a.href,location.href);
+ const short=/^(www[.])?youtube[.]com$/.test(u.hostname)&&u.pathname.startsWith('/shorts/');
+ if(!short&&u.hostname!=='youtu.be')return;
+ const id=u.pathname.split('/').pop();
+ if(!/^[a-zA-Z0-9_-]{11}$/.test(id))return;
+ a.removeAttribute('target');
+ a.onclick=e=>{
+ e.preventDefault();e.stopPropagation();
+ box.classList.toggle('vertical',short);
+ box.querySelector('a').href=u.href;
+ const f=document.createElement('iframe');
+ f.title=a.textContent.trim();f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+ f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src='https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0&autoplay=1'+(id==='OBgKYId_YdY'?'&start=304&end=400':'');
+ box.append(f);box.showModal();
+ };
+});
+})();
+</script>
+</html>
