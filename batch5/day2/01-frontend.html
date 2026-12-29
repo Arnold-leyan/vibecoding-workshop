@@ -877,6 +877,37 @@ body.idle .nav{opacity:0}
   <aside class="notes">先丟問題，衝刺時再看答案。缺了哪一塊（資料沒地方存、別人看不到、要有後端），衝刺的前 10 分鐘就補上。這張圖就是下午交件那張工作流圖片的底稿，影片裡也要講。</aside>
 </section>
 
+<!-- ============ Telegram 話題 ============ -->
+<section class="sheet" data-row="2">
+  <header class="hd">
+    <p class="eyebrow a" style="--d:0"><i>Topics</i><span>衝刺前，先把對話分開</span></p>
+    <h2 class="a" style="--d:1">一件事，開一個話題</h2>
+  </header>
+  <div class="split demo" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)">
+    <div class="txt-col">
+      <span class="who-lab">第一次，先打開功能</span>
+      <ol class="steps tight">
+        <li class="f">Telegram 找 <b>@BotFather</b>，按左下角<b>「開啟」</b><small>英文介面是 Open</small></li>
+        <li class="f">選你的 bot → <b>Bot Settings</b> → <b>Threads Settings</b></li>
+        <li class="f">打開 <b>Threaded Mode</b></li>
+      </ol>
+      <span class="who-lab red" style="margin-top:14px">之後，這樣新增話題</span>
+      <ol class="steps tight">
+        <li class="f">回到龍蝦，點上面的<b>「新聊天」</b></li>
+        <li class="f">打第一句話，話題就開好了<small>龍蝦會照第一句幫你取名字</small></li>
+      </ol>
+    </div>
+    <div class="tg big f">
+      <div class="bar">你的龍蝦<small>示意</small></div>
+      <div style="display:flex;gap:10px;font:600 24px/1 var(--f-display);border-bottom:2px solid rgba(39,39,36,.14);padding-bottom:12px"><span style="padding:9px 14px;border:2px solid var(--seal);color:var(--seal);border-radius:999px">新聊天</span><span style="padding:9px 14px;background:#2F4C66;color:#fff;border-radius:999px">我的工作流</span><span style="padding:9px 14px;background:#FBFAF6;border-radius:999px">小遊戲</span></div>
+      <p class="bub me">我們來做我的工作流：把報修訊息整理成待辦清單</p>
+      <p class="bub">好，先給我一份樣本，名字改代號。</p>
+      <div style="font-size:25px;line-height:1.5">每個話題是分開的對話，不會混在一起。</div>
+    </div>
+  </div>
+  <aside class="notes">約 3 分鐘，衝刺前每個人開好「我的工作流」這個話題。昨天有同事已經這樣用了，可以請他給大家看一下手機。要從 BotFather 的小程式（左下角「開啟」）進去才有 Threads Settings，打 /mybots 的文字選單不一定看得到。bot 是大家自己建的，所以要用自己的帳號設定。同一頁如果有「Disallow users to create new threads」（不讓使用者新增話題），不要打開。設定完看不到「新聊天」：離開龍蝦的對話再進來一次，還是沒有就更新 Telegram。話題分開的是對話內容，SKILL、記憶和檔案還是同一份。跟 /new 的差別：/new 是把現在這段換新的；話題是好幾段對話並排放著，隨時切回去。弄不好的人不要卡住，照舊用 /new 就好。</aside>
+</section>
+
 <section class="sheet end" data-row="2">
   <div class="vert a" style="--d:0">衝刺</div>
   <div class="body">
@@ -953,7 +984,7 @@ body.idle .nav{opacity:0}
     s.style.left=(p.x-W0/2)+'px'; s.style.top=(p.y-H0/2)+'px';
     s.style.transform='rotate('+p.r+'deg)';
     var f=document.createElement('div'); f.className='folio';
-    f.innerHTML='<span>'+(i<1?'Day 2 · 網路與 Tailscale':(i<2?'Day 2 · 從昨天接著走':(i<4?'Day 2 · 複習':(i<7?'Day 2 · 第一段：網路':(i<12?'Day 2 · 第一段：Tailscale':(i<14?'Day 2 · 第二段：動手':(i<15?'Day 2 · 回頭看':'接下來')))))))+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
+    f.innerHTML='<span>'+(i<1?'Day 2 · 網路與 Tailscale':(i<2?'Day 2 · 從昨天接著走':(i<4?'Day 2 · 複習':(i<7?'Day 2 · 第一段：網路':(i<12?'Day 2 · 第一段：Tailscale':(i<14?'Day 2 · 第二段：動手':(i<15?'Day 2 · 回頭看':(i<16?'Day 2 · 衝刺前準備':'接下來'))))))))+'</span><span><i>'+String(i+1).padStart(2,'0')+'</i> / '+N+'</span>';
     s.appendChild(f);
     if(i%3!==1){var t=document.createElement('div');t.className='tape'+(i%2?' blue':'');
       t.style.setProperty('--tx',(240+(i*97)%980)+'px');t.style.setProperty('--tr',(((i*41)%11)-5)+'deg');s.appendChild(t);}
